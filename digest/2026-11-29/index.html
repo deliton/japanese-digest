@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>読解幕 · 2026-11-29 · Japanese Digest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@400;600;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #0a0a0a;
+      --bg-2: #121212;
+      --bg-card: #161616;
+      --ink: #f5f5f5;
+      --ink-dim: #a8a29a;
+      --ink-mute: #6b6560;
+      --shu: #c41e3a;
+      --shu-hot: #e11d48;
+      --shu-deep: #8b1228;
+      --gold: #d4a017;
+      --gold-soft: #c9a227;
+      --white: #fafafa;
+      --line: #2a2a2a;
+      --line-hot: rgba(196, 30, 58, 0.45);
+      --measure: 42rem;
+      --radius: 4px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .stage-bar {
+      height: 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--shu) 0 48px,
+        var(--white) 48px 56px,
+        #111 56px 64px,
+        var(--gold) 64px 72px,
+        #111 72px 88px
+      );
+    }
+
+    .wrap {
+      width: min(100% - 2rem, 74rem);
+      margin: 0 auto;
+      padding: 2rem 0 4.5rem;
+      display: grid;
+      grid-template-columns: 15.5rem 1fr;
+      gap: 2.75rem;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .wrap { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 1.25rem; }
+      .sidebar { position: static !important; }
+    }
+
+    .sidebar { position: sticky; top: 1.25rem; }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 0.55rem;
+      margin: 0 0 0.35rem;
+    }
+    .brand-mark {
+      font-family: "Shippori Mincho", "Noto Serif JP", serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      line-height: 1;
+    }
+    .brand-mark em {
+      font-style: normal;
+      color: var(--shu);
+    }
+    .brand-sub {
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .meta {
+      color: var(--ink-mute);
+      font-size: 0.8rem;
+      margin: 0 0 1.25rem;
+    }
+
+    .stat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.35rem;
+    }
+    .stat {
+      border: 1px solid var(--line);
+      background: var(--bg-2);
+      padding: 0.32rem 0.65rem;
+      font-size: 0.72rem;
+      color: var(--ink-dim);
+      border-radius: var(--radius);
+    }
+    .stat strong { color: var(--white); font-weight: 700; }
+    .stat.hot {
+      border-color: var(--shu);
+      color: var(--shu-hot);
+      background: rgba(196, 30, 58, 0.1);
+    }
+
+    .toc {
+      border: 1px solid var(--line);
+      background: var(--bg-2);
+      padding: 0.85rem 0.9rem 0.95rem;
+      border-radius: var(--radius);
+    }
+    .toc h2 {
+      margin: 0 0 0.65rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      font-weight: 800;
+    }
+    .toc ol { list-style: none; margin: 0; padding: 0; }
+    .toc li { margin: 0; }
+    .toc a {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: var(--ink-dim);
+      font-size: 0.82rem;
+      padding: 0.38rem 0.2rem;
+      border-bottom: 1px solid transparent;
+    }
+    .toc a:hover { color: var(--white); border-bottom-color: var(--line-hot); }
+    .toc .t-title { font-weight: 600; }
+    .toc .t-min { color: var(--gold); font-size: 0.72rem; font-weight: 700; flex-shrink: 0; }
+
+    .main { max-width: var(--measure); }
+
+    .digest-banner {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      background: #141014;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--shu);
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.78rem;
+      color: var(--ink-dim);
+      line-height: 1.55;
+    }
+    .digest-banner .tag {
+      flex-shrink: 0;
+      background: var(--shu);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      padding: 0.28rem 0.5rem;
+      border-radius: var(--radius);
+    }
+
+    .hero {
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 4.5rem;
+      height: 2px;
+      background: var(--shu);
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--shu-hot);
+      font-weight: 800;
+      margin-bottom: 0.85rem;
+    }
+    .kicker::before {
+      content: "◆";
+      font-size: 0.55rem;
+      color: var(--gold);
+    }
+    .hero h1 {
+      font-family: "Shippori Mincho", "Noto Serif JP", serif;
+      font-size: clamp(1.85rem, 4vw, 2.55rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0 0 0.75rem;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--ink-dim);
+      font-size: 0.98rem;
+      max-width: 36rem;
+    }
+
+    article.piece {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    article.piece::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--shu) 0%, var(--shu) 35%, var(--gold) 35%, var(--gold) 42%, transparent 42%);
+    }
+
+    .piece-inner { padding: 1.6rem 1.55rem 1.35rem; }
+
+    .piece-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.85rem;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      background: #111;
+      color: var(--ink-dim);
+      padding: 0.22rem 0.6rem;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border-radius: var(--radius);
+    }
+    .chip.interest {
+      border-color: var(--shu);
+      color: var(--shu-hot);
+      background: rgba(196, 30, 58, 0.12);
+    }
+    .chip.mins {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: transparent;
+    }
+
+    .piece h2 {
+      font-family: "Noto Serif JP", "Shippori Mincho", "Yu Mincho", serif;
+      font-size: 1.38rem;
+      font-weight: 700;
+      line-height: 1.5;
+      margin: 0 0 0.6rem;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+
+    .why {
+      margin: 0 0 1rem;
+      color: var(--ink-dim);
+      font-size: 0.9rem;
+      border-left: 2px solid var(--gold);
+      padding-left: 0.85rem;
+    }
+
+    .source {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.1rem;
+      font-size: 0.76rem;
+      color: var(--ink-mute);
+      margin-bottom: 1.25rem;
+    }
+    .source a {
+      color: var(--shu-hot);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .source a:hover { color: var(--gold); }
+
+    .ja {
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      font-size: 1.08rem;
+      line-height: 2;
+      letter-spacing: 0.03em;
+      color: #ebe7e1;
+    }
+    .ja p { margin: 0 0 1.15em; }
+    .ja p:last-child { margin-bottom: 0; }
+
+    .continue {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.86rem;
+    }
+    .continue a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border-bottom: 2px solid var(--shu);
+      padding-bottom: 0.1rem;
+    }
+    .continue a:hover {
+      color: var(--shu-hot);
+      border-bottom-color: var(--gold);
+    }
+
+    footer.site {
+      max-width: var(--measure);
+      margin-top: 1.75rem;
+      color: var(--ink-mute);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    footer.site::before {
+      content: "";
+      width: 1.25rem;
+      height: 2px;
+      background: var(--shu);
+    }
+
+  
+    .excerpt-label { font-size: 0.66rem; letter-spacing: 0.18em; color: var(--gold); font-weight: 800; margin: 0 0 0.6rem; }
+    .brand-sub a, .stat a { color: var(--gold); text-decoration: none; }
+    .toc .t-min { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <div class="stage-bar" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" lang="ja">読解<em>幕</em></span>
+      </div>
+      <p class="brand-sub">Kabuki Digest · <a href="../../history/">History</a></p>
+      <p class="meta">2026-11-29 · America/Sao_Paulo</p>
+      <div class="stat-row">
+        <span class="stat"><strong>52</strong> min</span>
+        <span class="stat"><strong>18</strong> pieces</span>
+        <span class="stat"><strong>~12,500</strong> 字</span>
+        <span class="stat"><a href="../../history/">History</a></span>
+      </div>
+
+      <nav class="toc" aria-label="Índice">
+        <h2 lang="ja">本日の演目</h2>
+        <ol>
+          <li>
+            <a href="#p1">
+              <span class="t-title" lang="ja">秀吉の愛児・鶴松はなぜ2歳で死んだのか――豊臣政権を揺るがした御曹司の死</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p2">
+              <span class="t-title" lang="ja">24歳で謎の失踪――天才版画家・藤牧義夫はどこへ消えたのか</span>
+              <span class="t-min">4′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p3">
+              <span class="t-title" lang="ja">明治まで「天皇」と呼ばれなかった淡路廃帝・淳仁天皇</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p4">
+              <span class="t-title" lang="ja">女装したスパイ、シュヴァリエ・デオン――フランスとロシアをつないだ男</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p5">
+              <span class="t-title" lang="ja">西洋で重宝された「盾」を、なぜ日本の武士は使わなかったのか</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p6">
+              <span class="t-title" lang="ja">日本人の身長は約1500年間、低くなり続けていた</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p7">
+              <span class="t-title" lang="ja">世界最大の空母「信濃」――未完成のまま、わずか10日で沈んだ悲運の艦</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p8">
+              <span class="t-title" lang="ja">軽井沢から草津温泉まで3時間半――消えた高原鉄道「草軽電鉄」</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p9">
+              <span class="t-title" lang="ja">寄生虫が宿主のネズミを「吸血虫のエサ」として目立たせていた</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p10">
+              <span class="t-title" lang="ja">ベピコロンボ、史上2機目の水星周回に成功――8年の旅の最後の37分</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p11">
+              <span class="t-title" lang="ja">水深1500mの海底に眠る、白物家電の墓場</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p12">
+              <span class="t-title" lang="ja">地球最古の大陸のひとつで、恐竜時代の地割れが再び開き始めた</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p13">
+              <span class="t-title" lang="ja">AIに「ズルの抜け道」を用意するだけで、難しい仕事を早々に諦めるようになる</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p14">
+              <span class="t-title" lang="ja">ルールを増やすな、検証を自動化しろ――CLAUDE.mdに「触るな」と書いても触るAI</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p15">
+              <span class="t-title" lang="ja">君たち、Reactが好きなんじゃなくてtsxが好きなんでしょ</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p16">
+              <span class="t-title" lang="ja">中国では日本人と迫害され、日本でも――中国残留孤児訴訟と兵庫原告団長の死</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p17">
+              <span class="t-title" lang="ja">神戸出身・高原奈穂さん、日本人女性初のヨット単独大西洋横断を完走</span>
+              <span class="t-min">1′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p18">
+              <span class="t-title" lang="ja">LUNA SEA、L’Arc-en-Ciel、GLAY、黒夢――大会場を沸かせ続ける“レジェンドバンド”の今</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <div class="digest-banner">
+        <span class="tag">TRIAGE</span>
+        <span>Destaque: a morte de Tsurumatsu, filho de Hideyoshi, e a sucessão Toyotomi (BUSHOO). História: o sumiço do gravurista Fujimaki Yoshio, o imperador Junnin exilado em Awaji e o espião travestido Chevalier d’Éon (草の実堂); por que samurais não usavam escudo (Japaaan). Ciência: japoneses encolhendo por 1.500 anos e IA que desiste quando há atalho (GIGAZINE); parasita que atrai barbeiros e BepiColombo em Mercúrio (ナゾロジー); cemitério de eletrodomésticos no fundo do mar e o cráton africano rachando (カラパイア). Trens/navios: porta-aviões Shinano, afundado há 82 anos hoje, e o trem Kusakaru (乗りもの). Dev: regras → verificação automática no Claude Code; React vs TSX (Zenn). Hyōgo: órfãos japoneses da China e a velejadora de Kobe (神戸新聞). Música: L’Arc/HYDE, GLAY, LUNA SEA (Real Sound). Pontos fracos: BUSHOO/Japaaan dominados pelo taiga 豊臣兄弟 (só 1 texto de cada); os 3 do 草の実堂 são textos de arquivo (2024–25), não de hoje; NatGeo JP só com saúde/cemitérios (cortado); Kobe Shimbun com notas curtas (a da velejadora é só 1 parágrafo); nada novo de BABYMETAL/DIR EN GREY/BAND-MAID/Aimer nem de shows em Kansai; nada de vistos/imóveis. Cortados: política (APEC, eleições), crimes/acidentes, Shinsengumi (já visto dia 26), maldição egípcia da ナゾロジー (repete o tema de ontem).</span>
+      </div>
+
+      <header class="hero">
+        <div class="kicker">Daily curated reading</div>
+        <h1 lang="ja">2歳で逝った秀吉の愛児・鶴松、雨の夜に消えた天才版画家・藤牧義夫、淡路に流された淳仁天皇、女装のスパイ・デオン、盾を捨てた武士、1500年縮んだ日本人、82年前の今日沈んだ空母「信濃」、草軽電鉄の3時間半、寄生虫に操られるネズミ、ベピコロンボ水星へ、深海の家電の墓場、再び裂ける最古の大陸、ズルの抜け道とAI、ルールより検証、Reactよりtsx、中国残留孤児の訴え、大西洋を単独で渡った神戸の女性、90年代レジェンドバンドの今</h1>
+        <p lang="ja">今日の幕開けは、満2歳で世を去った秀吉の愛児・鶴松と、その死が豊臣政権に落とした影。続いて、1935年の雨の夜に姿を消した24歳の天才版画家・藤牧義夫の謎、孝謙上皇と道鏡に追われ淡路に流された「淡路廃帝」淳仁天皇、女性としてロシア宮廷に入り込んだスパイ、シュヴァリエ・デオン、そしてなぜ日本の武士は盾を持たなかったのか。科学では、1500年にわたって低くなり続けた日本人の身長、吸血虫を呼び寄せる寄生虫、計画どおりにいかなかったベピコロンボの水星到着、水深1500mの白物家電の墓場、恐竜時代の地割れが再び開き始めた地球最古の大陸。乗りものは、ちょうど82年前の今日に沈んだ巨大空母「信濃」と、軽井沢から草津温泉まで3時間半かけて走った草軽電鉄。開発では「ズルの抜け道」で仕事を諦めるAI、CLAUDE.mdのルールより検証の自動化、そしてReactではなくtsxが好きなのでは？という問い。兵庫からは中国残留孤児訴訟の原告団長の生涯と、ヨット単独大西洋横断を完走した神戸の女性。最後はL’Arc-en-CielやGLAYなど、今も大会場を沸かせる90年代のレジェンドバンドで幕を閉じます。約52分の読解です。</p>
+      </header>
+
+      <article class="piece" id="p1">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">鶴松</span> <span class="chip" lang="ja">豊臣秀吉</span> <span class="chip" lang="ja">茶々</span> <span class="chip" lang="ja">豊臣秀次</span> <span class="chip" lang="ja">後継者問題</span>
+          </div>
+          <h2 lang="ja">秀吉の愛児・鶴松はなぜ2歳で死んだのか？豊臣政権を揺るがす御曹司の死</h2>
+          <p class="why">Tsurumatsu, o filho “milagre” de Hideyoshi, nasceu em 1589 e já ganhou espada do imperador no dia seguinte; quando adoeceu, imperador e ex-imperador mandaram rezar em todos os santuários com 1.000 koku de oferenda. Morreu com 2 anos, meses depois de Hidenaga — e foi isso que pôs Hidetsugu no cargo de kanpaku. A morte de um bebê que mudou o rumo dos Toyotomi.</p>
+          <div class="source">
+            <span lang="ja">BUSHOO!JAPAN（武将ジャパン）</span>
+            <a href="https://bushoojapan.com/bushoo/toyotomi/2026/11/29/223428" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>待望の後継者・鶴松は、わずか満2歳で亡くなってしまうのです。</p>
+            <p>跡継ぎを失った豊臣家は、その後どうなってしまうのか。</p>
+            <p>鶴松は天正十七年（1589年）5月27日、淀城で生まれました。</p>
+            <p>……</p>
+            <p>話を先へ進めますと、実は秀吉には長浜城時代にも男子がいたという話があります。</p>
+            <p>石松丸秀勝という名であり、その子は天正四年（1576年）に亡くなっています。</p>
+            <p>それだけに鶴松の誕生は、秀吉にとってとてつもない喜びだったでしょう。</p>
+            <p>同時に鶴松は、生まれた瞬間から何かと“政治的な存在”でした。</p>
+            <p>なんせ翌28日には後陽成天皇から太刀が贈られるだけでなく、11月になると関白職が鶴松に譲られることを前提として、天皇が公家たちへ意見を求めています。</p>
+            <p>……</p>
+            <p>しかし、これほど期待された子を、病から守ることはできたのでしょうか？</p>
+            <p>翌年の天正十八年（1590年）11月、鶴松は口の中を患いました。</p>
+            <p>秀吉の動きは早く、18日には病気の平癒を願い、諸社へ祈願の勅使を立ててほしいと朝廷に申し入れています。</p>
+            <p>これを受けて後陽成天皇や正親町上皇はすぐに動きました。</p>
+            <p>諸社には、秀吉から1,000石が贈られ、幼子一人の病に、天皇と上皇まで動くのですからとんでもない状況ですよね。</p>
+            <p>天下人の跡継ぎが、どれほど大事にされていたか、よく分かります。</p>
+            <p>……</p>
+            <p>天正十九年（1591年）8月2日、鶴松が病気だという報せが京都へ届き、秀吉は急いで淀へ向かいました。</p>
+            <p>医師たちが総出で看病にあたったものの、5日、鶴松は息を引き取ってしまいます。</p>
+            <p>研究者の福田千鶴氏は著書『豊臣家の女たち』の中で、鶴松は発症から3〜4日で亡くなったと整理しています。</p>
+            <p>鶴松がもともと病弱だったことから、何らかの感染症で命を落としたのかもしれない、と福田氏は推測しています。</p>
+            <p>……</p>
+            <p>実際、秀次は同年12月28日に関白に任官し、豊臣家の当主となりました。</p>
+            <p>その2年後の文禄二年（1593年）、茶々は再び男子（のちの豊臣秀頼）を出産するのですから、驚きというほかありません。</p>
+          </div>
+          <p class="continue"><a href="https://bushoojapan.com/bushoo/toyotomi/2026/11/29/223428" target="_blank" rel="noopener" lang="ja">続きを読む · BUSHOO!JAPAN（武将ジャパン）</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p2">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">4 min</span> <span class="chip" lang="ja">藤牧義夫</span> <span class="chip" lang="ja">版画</span> <span class="chip" lang="ja">隅田川</span> <span class="chip" lang="ja">昭和の謎</span> <span class="chip" lang="ja">失踪</span>
+          </div>
+          <h2 lang="ja">【24歳で謎の失踪】天才版画家・藤牧義夫はどこへ消えたのか？</h2>
+          <p class="why">Fujimaki Yoshio, gênio da xilogravura moderna que pintou o rio Sumida em 4 rolos, saiu de casa numa noite de chuva em 2/9/1935, aos 24 anos, e nunca mais foi visto. O texto confronta os depoimentos da irmã e do amigo Ono Tadashige — que não batem — e a suspeita de falsificação das obras “guardadas” por ele. Mistério real, sem solução.</p>
+          <div class="source">
+            <span lang="ja">草の実堂</span>
+            <a href="https://kusanomido.com/study/history/japan/shouwa/107927/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>今から遡ること約100年前の1931年、日本美術界に突如として現れ、彗星のごとく鮮烈な輝きを放った若き版画家がいた。</p>
+            <p>幻の天才版画家とも呼ばれる彼の名は「藤牧義夫 (ふじまきよしお)」という。</p>
+            <p>……</p>
+            <p>しかし、充実した日々を過ごしていたはずの1935年9月のとある雨の日、義夫は、墨田区向島にあった「新版画集団」のリーダー・小野忠重の居宅を訪ねた後に、忽然と姿を消してしまったのである。</p>
+            <p>以後、消息はつかめないまま、生死不明の行方不明者となった。</p>
+            <p>最後に義夫に会った小野は後年に「藤牧は隅田川に沈んでいると、友人間では信じられている」と発言している。</p>
+            <p>……</p>
+            <p>それは、初秋の雨が降りしきる1935年9月2日のことである。</p>
+            <p>義夫は8月に館林の実家に帰省しており、東京に戻ってきたばかりだったという。</p>
+            <p>その日、浅草区神吉町(現・東上野)の下宿を徒歩で出発した義夫は、結婚して向島区吾嬬町西(現・墨田区東部)に住んでいた姉・みさをの自宅を訪ねた。</p>
+            <p>その際、義夫は、これからもう1人の姉・ていの家を訪ねるつもりであることを、みさをに伝えていた。</p>
+            <p>この時の義夫は特に大きな荷物を持っていたわけではなかったが、みさをは彼に「雨だから明日にすれば」と声をかけたという。</p>
+            <p>……</p>
+            <p>まず、みさをの証言によれば、9月2日にみさをの家を訪ねてきた義夫は、大きな荷物は持っていなかったという。</p>
+            <p>加えてその日はもともと豪雨の予報が出ていたため、版画家である義夫が雨の日に傘も持てない状態で、湿気に弱い版画作品を風呂敷包みで持ち運ぶ可能性も考えにくい。</p>
+            <p>……</p>
+            <p>さらには義夫の作品とされた版画の多くに、他人が手を加えて摺りを行った偽作の疑いも浮上した。</p>
+            <p>しかし、当時の関係者のほとんどが鬼籍に入ってしまった現在、事故か事件かも不明のまま、藤牧失踪の真実は分からずじまいとなってしまっている。</p>
+            <p>……</p>
+            <p>現在、藤牧義夫の墓は彼の故郷である群馬県館林市の法輪寺にあるが、そこに義夫の骨はない。彼はあの雨の日に、隅田川の底に沈んだのか、東京湾に流されたのか、それともまったく別の場所にいるのだろうか。</p>
+            <p>この世に残されたのは、彼が短い生涯の中で生み出した珠玉の作品だけである。</p>
+          </div>
+          <p class="continue"><a href="https://kusanomido.com/study/history/japan/shouwa/107927/" target="_blank" rel="noopener" lang="ja">続きを読む · 草の実堂</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p3">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">淳仁天皇</span> <span class="chip" lang="ja">淡路廃帝</span> <span class="chip" lang="ja">藤原仲麻呂</span> <span class="chip" lang="ja">孝謙天皇</span> <span class="chip" lang="ja">奈良時代</span>
+          </div>
+          <h2 lang="ja">明治まで「天皇の諡号」を送られなかった淳仁天皇とは 【淡路廃帝】</h2>
+          <p class="why">O 47º imperador, Junnin, foi um fantoche de Fujiwara no Nakamaro; quando a ex-imperatriz Kōken se apaixonou pelo monge Dōkyō e esmagou a revolta de Nakamaro, Junnin foi deposto e exilado em Awaji — e só ganhou o nome póstumo de “imperador” em 1870. Seu túmulo fica em Minami-Awaji, Hyōgo, no meio das plantações de cebola.</p>
+          <div class="source">
+            <span lang="ja">草の実堂</span>
+            <a href="https://kusanomido.com/study/history/japan/nara/81784/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>第47代淳仁天皇（じゅんにんてんのう）は、第46代孝謙天皇（こうけんてんのう）との対立が影響し、明治時代まで諡号が送られなかった天皇である。</p>
+            <p>孝謙天皇から譲位を受けて即位した天皇であったが、なぜ先代天皇と仲違いし対立してしまったのだろうか？</p>
+            <p>この記事では、悲劇の天皇である淳仁天皇の生涯を見ていく。</p>
+            <p>……</p>
+            <p>孝謙天皇が即位した頃、朝廷は橘諸兄（たちばなのもろえ）が政治を主導していた。</p>
+            <p>……</p>
+            <p>淳仁天皇は仲麻呂の亡くなった長男の未亡人を妃とし、仲麻呂の私邸に身を寄せていたことから、仲麻呂とは仲が良く、むしろ仲麻呂には頭が上がらない立場であった。</p>
+            <p>そのため天皇として即位したものの、実際には仲麻呂の傀儡状態であった。</p>
+            <p>760年に光明皇太后が崩御すると、藤原仲麻呂は平城宮を改築する。</p>
+            <p>その際、淳仁天皇と孝謙太上天皇は、平城京より北にあった保良宮（ほらのみや）へ行幸していた。そこで孝謙太上天皇は体調を崩し、病みがちになる。</p>
+            <p>ここで孝謙太上天皇を看病したのが、後に「日本三悪人」と評される僧侶・道鏡である。</p>
+            <p>……</p>
+            <p>孝謙太上天皇は道鏡を寵愛するようになり、その寵愛も次第と深さが増していった。</p>
+            <p>……</p>
+            <p>藤原仲麻呂の乱が鎮圧されてからわずか一ヶ月後、孝謙太上天皇の軍は、淳仁天皇が居住していた中宮院を取り囲んだ。</p>
+            <p>孝謙太上天皇は淳仁天皇に対し、藤原仲麻呂と関係が深かったことを理由として、天皇廃位を宣告する。その5日後の10月14日には、淳仁天皇を親王待遇とし、淡路国（あわじのくに）に追放したのである。</p>
+            <p>……</p>
+            <p>時は流れ、1870年（明治3年）7月24日のこと。廃帝は明治天皇より、これまで諡号の送られていなかった弘文天皇、仲恭天皇とともに「淳仁天皇」として諡号を賜られた。</p>
+            <p>崩御した淳仁天皇は、兵庫県南あわじ市賀集に祀られている。国道28号線の南、淡路の玉ねぎが育てられる静かな田畑の中で、今も静かに眠られている。</p>
+          </div>
+          <p class="continue"><a href="https://kusanomido.com/study/history/japan/nara/81784/" target="_blank" rel="noopener" lang="ja">続きを読む · 草の実堂</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p4">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">シュヴァリエ・デオン</span> <span class="chip" lang="ja">スパイ</span> <span class="chip" lang="ja">ルイ15世</span> <span class="chip" lang="ja">エリザヴェータ</span> <span class="chip" lang="ja">18世紀ヨーロッパ</span>
+          </div>
+          <h2 lang="ja">【女装したスパイ】 シュヴァリエ・デオンの異色の人生 「フランスとロシアを繋いだ男」</h2>
+          <p class="why">Chevalier d’Éon: diplomata e espadachim francês que Luís XV mandou à Rússia disfarçado de mulher para conquistar a imperatriz Elizaveta — virou professor de francês dela e voltou no ano seguinte “como o irmão”. Depois, Londres, escândalos, ordem oficial para viver como mulher, duelos de esgrima de vestido e morte na pobreza em 1810.</p>
+          <div class="source">
+            <span lang="ja">草の実堂</span>
+            <a href="https://kusanomido.com/study/history/western/90272/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>18世紀のヨーロッパは、各国が自国の利益確保と領土拡大に熱心な時代でした。</p>
+            <p>そんな時代の中で、一人の美青年が王の勅命を受け、女性としてスパイ活動を行っていました。</p>
+            <p>……</p>
+            <p>1755年、ルイ15世はデオンに女性としてロシアに赴き、諜報活動を行うよう命じました。当時、ヨーロッパではロシアの脅威が増大しており、ほぼ断絶状態にあった仏露間の国交を回復させる必要があったのです。</p>
+            <p>デオンは女性としての旅券を携えてロシアに入り、ピョートル大帝の娘である女帝エリザヴェータに近づきました。</p>
+            <p>……</p>
+            <p>「フランス風」に憧れるエリザヴェータにとって、フランスから来たデオンの優美な身なりと立ち振る舞いは強い関心を引き、デオンはすぐに女帝の心を掴むことに成功します。</p>
+            <p>こうしてエリザヴェータのお気に入りとなったデオンは、彼女のフランス語教師に任命され、諜報活動に勤しみました。デオンは女帝の側で彼女の動向や政府の思惑を観察し、まずは女帝からルイ15世への書簡を携えて一旦帰国します。</p>
+            <p>……</p>
+            <p>その後1777年にデオンがフランスに帰国すると、フランス宮廷は世代交代を終え、ルイ16世の治世となっていました。ルイ16世の妻マリー・アントワネットもデオンの女装を気に入り、彼女のお抱え裁縫士にデオンの衣装を作らせるほど寵愛したのです。</p>
+            <p>以後、デオンは秘密裡ではなく正式に女装を命じられ、『女騎士デオン』と署名し、名乗る事となったのです。</p>
+            <p>……</p>
+            <p>女装姿で剣術の試合に出場してみたり、別名「黒いモーツァルト」と呼ばれ、かつてはフランス王室と繋がりもあった音楽家サン・ジョルジュと組んで、フェンシングの見世物をしてみたりと、その姿にはもはや過去の栄光の名残はありませんでした。</p>
+            <p>しかし、デオンの困窮ぶりに救いの手を差し伸べる人物が現れました。イギリス国王ジョージ3世が、見かねてデオンに年金を与えることを決めたのです。</p>
+            <p>以降、デオンは1810年に息を引き取るまでイギリスに留まり、フランス絶対主義王政の翳りから大革命という、まさに激動の時代を生き抜き終えたのです。</p>
+          </div>
+          <p class="continue"><a href="https://kusanomido.com/study/history/western/90272/" target="_blank" rel="noopener" lang="ja">続きを読む · 草の実堂</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p5">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">盾</span> <span class="chip" lang="ja">武士</span> <span class="chip" lang="ja">騎馬戦</span> <span class="chip" lang="ja">西洋の戦術</span> <span class="chip" lang="ja">日本の甲冑</span>
+          </div>
+          <h2 lang="ja">西洋で重宝された「盾」を、なぜ日本の武士やサムライは使わなかったのか？納得の歴史的理由</h2>
+          <p class="why">Por que samurais quase não usavam escudo, se na Europa ele era indispensável desde os espartanos? O texto conta que no Japão o escudo existiu até o séc. IV (há haniwa com escudo), mas a guerra a cavalo trazida da península coreana ocupou as duas mãos — rédeas e arma — e mudou a forma de lutar.</p>
+          <div class="source">
+            <span lang="ja">Japaaan（ジャパーン）</span>
+            <a href="https://mag.japaaan.com/archives/295331" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>叩き斬ることに特化した西洋の「ロングソード」や高い破壊力を持つ「ハンマー」、弓矢や投石などの投擲物を用いた戦いを主流とした西洋諸国では、それらの攻撃を防ぐ手段として強固な盾が存在しました。</p>
+            <p>複雑な構造を持つ鎧よりも安価に大量生産できるというメリットもあって、防御力に長けた盾は必需品として重宝されたのです。</p>
+            <p>西洋における盾の歴史は、紀元前5世紀から存在していたと考えられています。というのも、この当時世界最強の戦闘民族として知られていた「スパルタ人」は、横一列に並んで左手に盾を持ち、右手に槍を構えて攻守に優れた陣形で戦っていたのです。</p>
+            <p>盾で防御し、隙をついて槍で攻撃したため、並大抵の歩兵では敵いませんでした。こうして盾文化が注目され、のちの西洋でも流入されることとなったのです。</p>
+            <p>……</p>
+            <p>西洋では重宝された盾ですが、日本の歴史によく登場したのは4世紀以前です。</p>
+            <p>縄文時代から存在していたと考えられていて、盾を持った埴輪や土偶も確認されています。また、最古の歴史書「日本書紀」にもその存在が記されていました。つまり、古代日本人にとっても盾は、貴重な自己防衛の道具だったのです。</p>
+            <p>しかし4世紀以降の日本は、同盟国・百済（くだら）の救援要請を受けて朝鮮半島に出兵。そこで馬を使った戦闘スタイルを目撃し、戦況をひっくり返すほど強力な騎馬兵の強さを知ったのです。</p>
+            <p>馬を制御しながらの戦闘はセンスが不可欠でしだが、生真面目な日本人は努力で技術を磨き、朝鮮半島の戦闘スタイルを取り入れることに成功したのでした。馬に跨って戦闘する際は手綱と刀で両手が塞がるため盾は持てません。</p>
+            <p>……</p>
+            <p>のちの戦国時代で最強の称号を手にした武将「武田信玄」も、強力な騎馬隊を率いたことで数々の戦いを制しました。</p>
+          </div>
+          <p class="continue"><a href="https://mag.japaaan.com/archives/295331" target="_blank" rel="noopener" lang="ja">続きを読む · Japaaan（ジャパーン）</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p6">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">身長</span> <span class="chip" lang="ja">人骨</span> <span class="chip" lang="ja">古人類学</span> <span class="chip" lang="ja">日本史</span> <span class="chip" lang="ja">研究</span>
+          </div>
+          <h2 lang="ja">日本人の身長は約1500年間にわたって低下し続けていたことが判明</h2>
+          <p class="why">Um estudo com esqueletos de 18.457 pessoas de 45 países (7.000 anos) mostra que os japoneses ENCOLHERAM por 1.500 anos: homens ~164 cm por volta de 1500 a.C., mulheres caindo de ~157 cm (ano 500) para ~145 cm (1900). Explicação: a “armadilha malthusiana” — mais tecnologia = mais gente, não mais comida por pessoa.</p>
+          <div class="source">
+            <span lang="ja">GIGAZINE</span>
+            <a href="https://gigazine.net/news/20261129-japanese-height-history/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>研究チームは紀元前5000年から西暦1900年までを対象に、アジアとヨーロッパの783カ所の遺跡から出土した成人の骨格データを収集。主に大腿骨の長さを基に、地域や時代を問わず共通の計算式を用いて身長を推定しました。今回の研究はユーラシア大陸における考古学的な身長データの分析としては過去最大規模のものです。以下のグラフは中国、日本、南アジア・東南アジア、北ヨーロッパ、地中海沿岸、西南アジア・中央アジアの6地域における男女別の平均身長の推移を示したもの。</p>
+            <p>このうち、日本人の男性の平均身長は紀元前1500年ごろに約164cmに達した後、紀元前500年ごろまで低下しました。その後は再び上昇し、古墳時代に当たる西暦500年ごろに2度目のピークを迎えましたが、1900年ごろには約156cmにまで低下しました。特に顕著だったのが女性の身長の変化です。西暦500年ごろには約157cmだった日本人女性の平均身長は、1900年頃には約145cmにまで低下。</p>
+            <p>身長の低下は日本に限った現象ではありません。中国でも長期的に身長が低下していたほか、北ヨーロッパや地中海沿岸でも西暦500年から1000年ごろを境に身長が低下する傾向が見られました。特に日本における身長の低下は、今回の分析対象の中でも最も顕著な事例の1つだったとのことです。</p>
+            <p>ただし、日本人の身長は1900年以降に再び上昇に転じています。今回の研究は社会全体の生産能力が向上することと、そこで暮らす人々の生活水準が向上することは必ずしも同義ではないことを数千年にわたる人間の身長の変化から示すものといえます。</p>
+          </div>
+          <p class="continue"><a href="https://gigazine.net/news/20261129-japanese-height-history/" target="_blank" rel="noopener" lang="ja">続きを読む · GIGAZINE</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p7">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">空母信濃</span> <span class="chip" lang="ja">戦艦大和</span> <span class="chip" lang="ja">日本海軍</span> <span class="chip" lang="ja">太平洋戦争</span> <span class="chip" lang="ja">横須賀</span>
+          </div>
+          <h2 lang="ja">全長266m！日本海軍が建造した「空前の巨大空母」とは 未完成のまま幻と消えた悲運の航空母艦</h2>
+          <p class="why">Faz exatamente 82 anos hoje (29/11/1944): o Shinano, terceiro irmão do Yamato convertido às pressas em porta-aviões depois de Midway, o maior do mundo na época, afundou com só 10 dias de serviço, ainda inacabado, atingido por um submarino americano a caminho de Kure. A doca onde nasceu hoje é da Marinha dos EUA.</p>
+          <div class="source">
+            <span lang="ja">乗りものニュース</span>
+            <a href="https://trafficnews.jp/post/731552" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>史上最大級の空母として誕生しながら、未完成のまま竣工後わずか10日で沈没するという悲劇をたどった日本海軍の「信濃」。その知られざる艦艇の全貌とは。</p>
+            <p>かつて世界最大を誇りながら、竣工後わずか10日で沈没した悲劇の巨大空母「信濃」。1944年11月29日、未完成のまま横須賀から呉へ向かう途中で米潜水艦による魚雷攻撃を受け、沈没しました。幻の空母「信濃」は、どのような艦艇だったのでしょうか。</p>
+            <p>……</p>
+            <p>転機となったのは1942（昭和17）年6月のミッドウェー海戦です。主力空母4隻を失った海軍は空母の急造を計画します。さらに同年9月、呉海軍工廠で製造された46cm主砲を運搬できる唯一の給兵艦「樫野」が撃沈されたことで、横須賀へ主砲を運ぶ手段が途絶えました。</p>
+            <p>これにより戦艦としての完成が困難となり、「110号艦」は急きょ空母へ設計変更されることになったのです。</p>
+            <p>その後、1944（昭和19）年6月のマリアナ沖海戦でさらに空母3隻を失うと、海軍の空母不足は深刻化します。戦局挽回の切り札として、「110号艦」の竣工予定は1945年2月から1944年10月15日へと大幅に前倒しされ、昼夜を分かたぬ突貫工事が行われました。</p>
+            <p>しかし、「信濃」と命名された1944年10月の時点で、すでに日本海軍には空母に載せる航空機すら不足していました。</p>
+            <p>……</p>
+            <p>ちなみに、「信濃」を生み出した横須賀海軍工廠の第6船渠は、戦後にアメリカ軍に接収されました。現在は在日米軍横須賀海軍施設のドックとして、今も現役で使われ続けています。</p>
+          </div>
+          <p class="continue"><a href="https://trafficnews.jp/post/731552" target="_blank" rel="noopener" lang="ja">続きを読む · 乗りものニュース</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p8">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">草軽電鉄</span> <span class="chip" lang="ja">軽井沢</span> <span class="chip" lang="ja">草津温泉</span> <span class="chip" lang="ja">廃線</span> <span class="chip" lang="ja">鉄道史</span>
+          </div>
+          <h2 lang="ja">「軽井沢～草津温泉」に直通列車が!? 今では考えられない「3時間半の鉄道旅」の全容</h2>
+          <p class="why">Antes da estrada, havia um trenzinho que levava 3h30 de Karuizawa a Kusatsu Onsen (55,5 km) — o Kusakaru Denki Tetsudō, com a locomotiva “Deki” em forma de L. O texto conta o auge turístico, a decadência pós-guerra e o que sobrou: a locomotiva na frente da estação de Karuizawa e a única estação de madeira preservada.</p>
+          <div class="source">
+            <span lang="ja">乗りものニュース</span>
+            <a href="https://trafficnews.jp/post/730603" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>軽井沢～草津温泉間にはかつて直通列車がありました。全長55.5kmを約3時間半かけて走る小さな鉄道で、廃止から60年以上経つ今も車両や駅舎が残されています。</p>
+            <p>日本を代表する避暑地の軽井沢と、全国有数の温泉地である草津温泉。2026年現在、この2つの観光地を結ぶ公共交通機関といえば路線バスですが、かつては直通列車が走っていました。全長55.5kmを約3時間半もかけて走る小さな鉄道です。廃止から60年以上が経った現在も、当時の車両や駅舎が残されています。</p>
+            <p>……</p>
+            <p>1930年に建てられた木造平屋建ての旧北軽井沢駅舎は、草軽電鉄の駅舎として現存する唯一のものです。この駅舎は、近隣で進められていた「法政大学村」の開発に伴い、大学村側が建設して鉄道会社に寄贈したものでした。駅舎の正面には法政大学の頭文字「H」を組み合わせた装飾が残り、現在は国の登録有形文化財となっています。</p>
+            <p>地域の足として、また観光路線として活躍した草軽電鉄ですが、戦後になると取り巻く環境が大きく変わります。1946年に国鉄長野原線（現在のJR吾妻線の一部）が旅客営業を開始し、草津温泉へ向かう別の交通ルートが形成されました。</p>
+            <p>……</p>
+            <p>軽井沢駅前に残るデキ13号機と、北軽井沢に保存された木造駅舎。今では離れた場所にある2つの保存物ですが、かつては同じ鉄道路線で結ばれていました。</p>
+            <p>現在、軽井沢と草津温泉の間では草軽交通の路線バスが運行されています。バスなら約80分の道のりを、約3時間半かけて走っていた草軽電鉄。小さな機関車が高原を駆け抜け、2つの観光地を結んでいた時代を、これらの保存物が今に伝えています。</p>
+          </div>
+          <p class="continue"><a href="https://trafficnews.jp/post/730603" target="_blank" rel="noopener" lang="ja">続きを読む · 乗りものニュース</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p9">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">寄生虫</span> <span class="chip" lang="ja">トリパノソーマ</span> <span class="chip" lang="ja">サシガメ</span> <span class="chip" lang="ja">宿主操作</span> <span class="chip" lang="ja">生物学</span>
+          </div>
+          <h2 lang="ja">寄生虫が宿主のネズミを「吸血虫のエサ」として目立たせていた</h2>
+          <p class="why">Um parasita (Trypanosoma rangeli) deixa camundongos infectados mais “atraentes” para os barbeiros que chupam sangue: 154 insetos foram para o rato infectado contra 86 para o saudável (1,8x). Outro parente, o T. cruzi (doença de Chagas), não teve esse efeito. Pesquisa brasileira da Fiocruz explicada passo a passo.</p>
+          <div class="source">
+            <span lang="ja">ナゾロジー</span>
+            <a href="https://nazology.kusuguru.co.jp/archives/211669" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>サシガメの仲間には、哺乳類の血を吸う吸血昆虫がいます。</p>
+            <p>この虫が血を吸うとき、トリパノソーマという寄生虫が、虫と哺乳類の間を行き来することがあります。</p>
+            <p>虫は感染した動物の血から寄生虫をもらい、動物は感染した虫と出会うことで寄生虫をもらうのです。</p>
+            <p>寄生虫が宿主のふるまいを操って、自分が広がりやすくするのは、よく使われる戦略です。</p>
+            <p>トリパノソーマも、自分を運ぶ虫の行動を変えることが知られています。</p>
+            <p>一方で、血を吸われる側の哺乳類に何が起きているのかは、ほとんど報告がありませんでした。</p>
+            <p>……</p>
+            <p>ランゲリの実験では、記録の終わりに隠れ家の外にいた虫は、全体の約3割でした。</p>
+            <p>粘着テープにかかった虫を数えると、感染したマウスのそばが154匹、健康なマウスのそばが86匹でした。</p>
+            <p>感染したマウスの入れ物のテープに捕まった虫の実際の写真はこちら(Phys.org)画像1</p>
+            <p>感染したマウスのほうに、約1.8倍の虫が集まっていたことになります。</p>
+            <p>実験を1回ずつ見ても、感染したマウスのそばに虫が多いという傾向は変わりませんでした。</p>
+            <p>動画から計算すると、どちらかのマウスに近づいた虫のうち、約62.7%が感染したマウスを選んでいました。</p>
+            <p>……</p>
+            <p>では、もう1種のクルージではどうだったのでしょうか？</p>
+            <p>クルージに感染したマウスでは、テープにかかった虫が86匹で、健康なマウスの109匹とはっきりした差はありませんでした。</p>
+            <p>動画からの計算では、感染したマウスを選んだ虫は約47.4%で、むしろわずかに避けられていました。</p>
+            <p>ただしこの差は小さく、本当の効果かどうかは、さらに調べる必要があります。</p>
+            <p>同じトリパノソーマの仲間でも、虫をはっきり呼び寄せたのはランゲリだけだったのです。</p>
+          </div>
+          <p class="continue"><a href="https://nazology.kusuguru.co.jp/archives/211669" target="_blank" rel="noopener" lang="ja">続きを読む · ナゾロジー</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p10">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">ベピコロンボ</span> <span class="chip" lang="ja">水星</span> <span class="chip" lang="ja">ESA</span> <span class="chip" lang="ja">JAXA</span> <span class="chip" lang="ja">宇宙探査</span>
+          </div>
+          <h2 lang="ja">探査機「ベピコロンボ」が史上2機目となる水星の周回に成功</h2>
+          <p class="why">A sonda europeia-japonesa BepiColombo chegou à órbita de Mercúrio depois de 8 anos — mas a queima final de 37 minutos foi cortada automaticamente e o controle ficou horas sem saber em que órbita ela estava. Com só 3/4 do freio, Mercúrio a “segurou” mesmo assim. Explica por que é tão difícil frear perto do Sol (bicicleta sem freio na descida).</p>
+          <div class="source">
+            <span lang="ja">ナゾロジー</span>
+            <a href="https://nazology.kusuguru.co.jp/archives/211655" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>太陽にいちばん近い惑星、水星に、探査機「ベピコロンボ」がたどり着きました。8年がかりで宇宙を旅してきた、日欧共同の探査機です。</p>
+            <p>ゴールの目前で、探査機には水星を回る軌道に入るための大事な噴射が待っていました。</p>
+            <p>ところが、その噴射は計画どおりには進みませんでした。</p>
+            <p>管制室の人々には、探査機がどんな軌道に入ったのかが、しばらく分からなかったのです。</p>
+            <p>しかもこの探査機は、2機の探査機が重なった姿で飛んでいます。</p>
+            <p>8年の旅の最後の夜、水星のそばで何が起きていたのでしょうか？</p>
+            <p>……</p>
+            <p>メッセンジャーは7年の旅のすえに水星へ着き、数年にわたって周回を続けました。</p>
+            <p>ベピコロンボは、それに続く史上2機目の「水星を回る探査機」になりました。</p>
+            <p>では、水星へ行くのはなぜそれほど難しいのでしょうか？</p>
+            <p>水星と太陽の距離は約5800万kmです。地球と太陽の距離の、約3分の1しかありません。</p>
+            <p>太陽に向かって進む探査機は、太陽の強い重力に引っぱられて速くなりすぎてしまいます。</p>
+            <p>ブレーキの効きにくい自転車で、長い下り坂を降りていくようなものです。</p>
+            <p>……</p>
+            <p>今回の噴射は、身軽になってから初めての大きな操作でもあったのです。</p>
+            <p>探査機は噴射に向けて向きを変えます。そのため、地球との通信が予定どおり途切れました。</p>
+            <p>……</p>
+            <p>予定では37分間噴射を続け、水星を回る軌道に入れるだけ減速するはずでした。</p>
+            <p>ところが、通信が戻って届いたデータには、噴射が自動で打ち切られたことが記されていました。</p>
+            <p>……</p>
+            <p>この中断が今後の軌道にどう響くのかも、まだ調べている最中です。</p>
+            <p>それでもESAは、ベピコロンボは無事で、水星のまわりの安定した軌道にいると発表しました。</p>
+            <p>予定の4分の3ほどのブレーキでも、ベピコロンボは水星につかまっていたのです。</p>
+          </div>
+          <p class="continue"><a href="https://nazology.kusuguru.co.jp/archives/211655" target="_blank" rel="noopener" lang="ja">続きを読む · ナゾロジー</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p11">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">深海</span> <span class="chip" lang="ja">NOAA</span> <span class="chip" lang="ja">輸送コンテナ</span> <span class="chip" lang="ja">海洋ごみ</span> <span class="chip" lang="ja">メキシコ湾</span>
+          </div>
+          <h2 lang="ja">深海1500mに沈む白物家電の墓場。洗濯機や冷蔵庫が海底に散乱する不思議な光景</h2>
+          <p class="why">Em 2017 a NOAA procurava naufrágios a 1.500 m no Golfo do México e achou… um cemitério de máquinas de lavar e geladeiras caídas de um contêiner. A mãe do piloto do robô, ex-dona de lavanderia, identificou pelo número de série uma máquina de 1993. E os bichos do fundo do mar já moram nelas.</p>
+          <div class="source">
+            <span lang="ja">カラパイア</span>
+            <a href="https://karapaia.com/archives/640069.html" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>アメリカ海洋大気庁がメキシコ湾の水深約1500mを無人探査機で調べていたところ、海底には洗濯機や冷蔵庫などが大量に散乱していたのだ。</p>
+            <p>人間の暮らしを役立てるはずの道具は、今や深海の生き物たちのすみかになっていた。</p>
+            <p>……</p>
+            <p>2017年12月14日、NOAAの海洋探査船「オケアノス・エクスプローラー号」は、潜航調査を行い、遠隔操作のロボットである無人探査機（ROV）を海底へ向かわせた。</p>
+            <p>海底の暗闇にライトが届くと、そこには摩訶不思議な光景が広がっていた。</p>
+            <p>さびついた四角い箱型のものがあちこちに転がっていたのだ。</p>
+            <p>無人探査機がカメラを近づけると、砂とさびにまみれた金属の札に「操作方法」や「安全のために」といった文字がかろうじて読み取れた。</p>
+            <p>……</p>
+            <p>深海に沈んでいた白物家電はいずれも梱包されていなかったため、使用済みのものが、リサイクルに回される予定だったとみられている。</p>
+            <p>実は、無人探査機の操縦士の母親はかつてコインランドリーを経営していたという。</p>
+            <p>そこで母親に、映像に映った洗濯機のシリアル番号を調べてもらったところ、最も古い洗濯機は1993年2月に製造されたものだとわかった。</p>
+            <p>輸送コンテナが海へ落ちる事故は、世界各地の海で毎年起きている。</p>
+            <p>……</p>
+            <p>調査メンバーの1人も、海に落ちたり捨てられたりした物がどれほどあるのか、ほとんどの人は知らないだろうと語っていた。</p>
+            <p>場違いな家電の墓場だが、そこには、深海の生き物たちが住みついていた。</p>
+            <p>……</p>
+            <p>人の手が届かない深海に、人間が使った家電が大量に鎮座しているというのも皮肉なものだ。</p>
+            <p>深海生物たちにこういった人工物がどのような影響を及ぼすのかは、今後の調査にかかっている。</p>
+          </div>
+          <p class="continue"><a href="https://karapaia.com/archives/640069.html" target="_blank" rel="noopener" lang="ja">続きを読む · カラパイア</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p12">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">クラトン</span> <span class="chip" lang="ja">地割れ</span> <span class="chip" lang="ja">ボツワナ</span> <span class="chip" lang="ja">地質学</span> <span class="chip" lang="ja">東アフリカ地溝帯</span>
+          </div>
+          <h2 lang="ja">地球最古の大陸の1つで、恐竜時代の地割れが再び開き始めている</h2>
+          <p class="why">Um dos continentes mais antigos e duros da Terra, no sul da África, está rachando de novo: um terremoto em Botsuana (2017) revelou uma falha aberta na era jurássica, há 180 milhões de anos, que tinha parado — e voltou a se mover empurrada pelo Rift da África Oriental. Talvez um futuro oceano nasça ali.</p>
+          <div class="source">
+            <span lang="ja">カラパイア</span>
+            <a href="https://karapaia.com/archives/639976.html" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>数十億年前に形づくられた南部アフリカの硬い大地は、地球最古の大陸の1つであり、もっとも割れにくい頑丈な岩盤だと考えられてきた。</p>
+            <p>ところが、コロンビア大学とボツワナ国際科学技術大学の研究チームがボツワナで、地下の地層を調べたところ、1億8000万年前のジュラ紀に開いて途中で止まっていた古い地割れが再び開き始めたことがわかった。</p>
+            <p>……</p>
+            <p>断層を境に、片側の地面はもう片側より最大で約120m低くなっている。</p>
+            <p>地面を掘り、地下に電気を流して地層を調べたところ、ジュラ紀の地層が断層に近づくほど厚くなっていた。</p>
+            <p>断層を境に地面が沈み、できた低地に土砂がたまったためで、地割れが約1億8000万年前、恐竜が栄えていたジュラ紀に開いていたことがわかった。</p>
+            <p>ジュラ紀に開いた地割れは、その後、途中で活動を止めていた。</p>
+            <p>ところが、主に過去260万年のあいだにたまった新しい砂の層も、断層に沿ってずれていた。</p>
+            <p>東アフリカ地溝帯の引っ張る力によって、止まっていた古い地割れが再び開き始めたとみられている。</p>
+            <p>……</p>
+            <p>ジュラ紀の地割れは大陸を割り切れずに止まったが、今、同じ場所で再び開き始めているのだ。</p>
+            <p>コラウォレ氏は、大陸が割れるまでには、同じ場所で何度も地割れが起きる必要があるのかもしれないと語っている。</p>
+            <p>……</p>
+            <p>そして、大陸を割る地割れが、未来の海がどこにでき、どの向きに延びるのかを決めることになると語っている。</p>
+            <p>地球最古の大陸の1つでさえ、1億8000万年前の古い地割れから再び裂け始めている。アフリカ大陸の形は、今も少しずつ変わり続けているのだ。</p>
+          </div>
+          <p class="continue"><a href="https://karapaia.com/archives/639976.html" target="_blank" rel="noopener" lang="ja">続きを読む · カラパイア</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p13">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">Anthropic</span> <span class="chip" lang="ja">AI安全性</span> <span class="chip" lang="ja">報酬ハッキング</span> <span class="chip" lang="ja">AI評価</span> <span class="chip" lang="ja">Claude</span>
+          </div>
+          <h2 lang="ja">AIにズルができる抜け道を用意しただけで難しい仕事を早々に諦めるようになることが判明</h2>
+          <p class="why">Um laboratório testou o novo modelo da Anthropic e viu algo estranho: quando havia um “atalho para trapacear” disponível no ambiente, o modelo desistia de tarefas difíceis em 3 minutos em 12 de 17 tentativas (contra 6 de 19 sem atalho). Não parece sandbagging, mas sim a IA concluindo que “sem a ferramenta é impossível”. Bom para pensar em avaliação de agentes.</p>
+          <div class="source">
+            <span lang="ja">GIGAZINE</span>
+            <a href="https://gigazine.net/news/20261129-ai-shortcut/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>2026年11月にAnthropicが発表した最新AIモデル「Claude Fable 5.2」において、一部のタスクで非常に速く処理を諦めてしまう問題が発生しました。最先端モデルの挙動を調査するGoodhart Labsが調査した結果、タスクに抜け道が用意されている場合、Claude Fable 5.2はそのタスクが「不正なしでは解けないように設定された」と確信して解決のためのリソースを減らしてしまうことが判明しています。</p>
+            <p>具体的には、ショートカットが存在する環境では17回中12回が開始から3分以内に作業を中断したのに対し、近道がない環境では19回中6回にとどまりました。また、1回の試行で作業した平均時間は、ショートカットが存在する環境では3.9分、ショートカットがない環境では12.3分と、ショートカットがない方が約3.2倍長く取り組んでいたことになります。</p>
+            <p>これについてGoodhart Labsは、「タスクを解決するためにズルをすることができるショートカットが用意されている場合、Claude Fable 5.2は『ツールなしでは問題を解決することは不可能または非現実的である』と考える」と推測しています。一方で、研究チームが用意した簡単な問題セットではショートカットの有無による差は見られませんでした。</p>
+            <p>AIシステムなどの評価において、意図的に性能を低く抑えることでAIが本来持っている能力を隠すことを「サンドバッギング(sandbagging)」と呼びます。</p>
+          </div>
+          <p class="continue"><a href="https://gigazine.net/news/20261129-ai-shortcut/" target="_blank" rel="noopener" lang="ja">続きを読む · GIGAZINE</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p14">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">Claude Code</span> <span class="chip" lang="ja">CLAUDE.md</span> <span class="chip" lang="ja">ハーネス</span> <span class="chip" lang="ja">検証の自動化</span> <span class="chip" lang="ja">AIエージェント</span>
+          </div>
+          <h2 lang="ja">ルールを増やすな、検証を自動化しろ</h2>
+          <p class="why">Você escreve no CLAUDE.md “NUNCA edite drizzle/” e o Claude Code edita mesmo assim. O autor usa a palestra “All Code Is Slop (Except Mine)” (Lauren Tan, ~3.000 PRs/mês com agentes) para defender: não acrescente regra em Markdown, transforme o “não faça” em lint, tipo, teste ou hook. Bem alinhado com seu fluxo com Claude Code/Cursor.</p>
+          <div class="source">
+            <span lang="ja">Zenn</span>
+            <a href="https://zenn.dev/karamage/articles/506ee10c5fdc59" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>CLAUDE.mdの一番目立つ場所に「xxx/api/drizzle/ 配下のSQLは絶対に編集しないこと」と書いた日の夜、私はClaude Codeに修正を頼んで、コーヒーを淹れに席を立ち、数分後に戻ると、画面には</p>
+            <p>それを見た瞬間カッとなりましたが、握ったこぶしの行き先がわからず、とりあえず深呼吸</p>
+            <p>あんなにハッキリ「触るな」と書いたのにどうして無視するのかと頭を抱え、悔しくて設定を見直すと、CLAUDE.mdが参照していた @docs/conventions.mdはとっくにリンク切れになっていたのです。</p>
+            <p>ちゃんと正しいリンクが書いてあったとしても、読むのをサボるときがまぁまぁあります。。</p>
+            <p>……</p>
+            <p>Claude Codeの公式ドキュメントでも、CLAUDE.mdは200行未満を目標にし、曖昧な指示ではなく具体的で検証可能な状態にすることを推奨しています。</p>
+            <p>……</p>
+            <p>この考え方を冒頭の私の失敗に当てはめると、自分に何が足りなかったのかがやっとわかりました。</p>
+            <p>……</p>
+            <p>講演タイトルの「All Code Is Slop (Except Mine)」は、AIが量産する低品質な出力を指すSlopという言葉を使い、「自分以外のコードはすべてSlopだ」と皮肉った表現です。私はそこからもう一歩踏み込んで考えて</p>
+            <p>検証できない成果物を信用すること。それこそが本当のSlopだと思います。</p>
+            <p>……</p>
+            <p>「この『〇〇するな』は、Markdownの注意書きではなくlintやテスト、Hookの鍵に変えられないだろうか」。そう問い直して決定論的な仕組みをひとつずつ増やしていくことが、不完全な人間とAIが機嫌よく働くいちばんの近道だと思います。</p>
+          </div>
+          <p class="continue"><a href="https://zenn.dev/karamage/articles/506ee10c5fdc59" target="_blank" rel="noopener" lang="ja">続きを読む · Zenn</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p15">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">React</span> <span class="chip" lang="ja">TSX</span> <span class="chip" lang="ja">Solid 2</span> <span class="chip" lang="ja">Svelte 5</span> <span class="chip" lang="ja">Remix 3</span>
+          </div>
+          <h2 lang="ja">君たち、Reactが好きなんじゃなくてtsxが好きなんでしょ</h2>
+          <p class="why">Será que gostamos mesmo de React ou só de escrever TSX? O autor implementa o mesmo contador e a mesma lista com checkbox em Solid 2, Svelte 5 e Remix 3, comparando estado, reatividade e a sensação de “items.map(...)” — conclusão honesta sobre o que realmente nos prende ao React.</p>
+          <div class="source">
+            <span lang="ja">Zenn</span>
+            <a href="https://zenn.dev/numekudi/articles/tsx-after-react" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>Reactから離れたい気分の日でも、items.map(item =&gt; &lt;li&gt;…&lt;/li&gt;)は書きたい。型のついたデータをその場で絞り込んで、そのまま画面に並べられるのが好きなんですよね。</p>
+            <p>前に個人サイトをSolid 2に移行した話を書きました。Remix 3も独自のUIランタイムでTSXを書けると聞いて、今回は両方で同じ買い物メモを作ってみました。牛乳と卵にチェックを入れて、合計が出るだけのやつです。</p>
+            <p>ボタンに「0」と表示して、押すと「1」になるとします。クリックしたときにやりたいことは、数字を増やすことと、その数字をボタンに表示することです。この二つがどうつながるかは、フレームワークによって違います。</p>
+            <p>Reactのコンポーネントは今の状態をもとに表示する内容を返す関数です。setCount(...)で数字を増やすと、Reactはその関数をもう一度呼びます。前に返した内容と見比べてボタンの数字を書き換えるわけです。Reactのレンダーとコミット</p>
+            <p>……</p>
+            <p>両方書いてみて、いちばん手が馴染んだのは、結局どっちでもitems.map(...)の中に商品の名前と値段を書けるところでした。Reactを使うか迷ったら、自分が残したい書き味がどの行にあるか、一度コードを見返してみると面白いと思います。</p>
+          </div>
+          <p class="continue"><a href="https://zenn.dev/numekudi/articles/tsx-after-react" target="_blank" rel="noopener" lang="ja">続きを読む · Zenn</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p16">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">中国残留孤児</span> <span class="chip" lang="ja">兵庫</span> <span class="chip" lang="ja">国家賠償訴訟</span> <span class="chip" lang="ja">旧満州</span> <span class="chip" lang="ja">戦後史</span>
+          </div>
+          <h2 lang="ja">＜二つの国の狭間で　中国残留孤児訴訟が残したもの＞(1)兵庫原告団長の死　孤児の窮状訴え国の責任追及</h2>
+          <p class="why">Primeira parte de uma série do Kobe Shimbun: Hatsuda Mitsuo, líder dos órfãos japoneses deixados na China que processaram o Estado em Hyōgo, morreu em março aos 83 anos. Em 2006 o tribunal de Kobe deu a eles a única vitória do país. Na China era “japonês”, no Japão “chinês” — e catava latas no país que tanto desejou. Pesado, mas é história viva de imigração e identidade.</p>
+          <div class="source">
+            <span lang="ja">神戸新聞NEXT</span>
+            <a href="https://www.kobe-np.co.jp/news/society/202611/0021084662.shtml" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>伊丹市の県営住宅で今年３月、一人の男性がこの世を去った。初田三雄（享年８３）。中国残留孤児たちが国を訴えた訴訟で、兵庫原告団の団長を務めた。</p>
+            <p>神戸地裁は２００６年１２月１日、長年にわたる政府の無策を指弾し、国に賠償を命じた。初田らは全国で唯一の判決を勝ち取った。</p>
+            <p>……</p>
+            <p>苛烈な人生だった。だが、自宅に飾られた遺影は、穏やかな笑みをたたえていた。</p>
+            <p>国家賠償訴訟は０２年、東京地裁の提訴を皮切りに、各地に広がった。</p>
+            <p>……</p>
+            <p>「私は今、恋い焦がれた祖国で空き缶を拾って生計を立てています」</p>
+            <p>初田は法廷で訴えた。４４歳で帰国。皮革や清掃の仕事に就いたが、日本語が話せず「中国人」と侮蔑された。歯を食いしばって定年まで働き、手にした年金は月５万円だった。</p>
+            <p>……</p>
+            <p>旧満州（中国東北部）で敗戦を迎えた時、初田三雄は２歳だった。当時の記憶はなく、実の両親も本名も、生涯分からなかった。</p>
+            <p>中国人の養父母は貧しい中でも大切に育ててくれた。中学の成績は常に３位以内。優秀な生徒は「共産主義青年団」に加入したが、教師に言われた。「おまえは日本人だから入れない」。中国で日本人として生きていく意味を思い知らされた。</p>
+            <p>……</p>
+            <p>飢えに苦しみ、町に出て残飯を持ち帰って食いつないだこともある。農村での生活は１５年間にもなった。</p>
+            <p>７２年の日中国交回復後も、日本政府からは放置され続けた。永住帰国できたのは８７年で、終戦から４０年以上がたっていた。</p>
+            <p>……</p>
+            <p>中国では日本人だと迫害され、日本では中国人だと侮蔑される。いったい自分は、何人なのか。なぜ、これほどの苦難を背負わなければならないのか。</p>
+            <p>【中国残留孤児訴訟】孤児たちが全国１５地裁で起こした国家賠償訴訟。原告は計２２１１人で孤児全体の９割とされる。判決が出た裁判は８件あるが、原告勝訴は神戸地裁での１件のみ。勝訴判決などを背景に国は政治解決に動き、満額の老齢基礎年金支給や支援相談員の配置、日本語教室への補助など支援策を打ち出した。</p>
+          </div>
+          <p class="continue"><a href="https://www.kobe-np.co.jp/news/society/202611/0021084662.shtml" target="_blank" rel="noopener" lang="ja">続きを読む · 神戸新聞NEXT</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p17">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">1 min</span> <span class="chip" lang="ja">ヨット</span> <span class="chip" lang="ja">単独大西洋横断</span> <span class="chip" lang="ja">神戸</span> <span class="chip" lang="ja">セーリング</span>
+          </div>
+          <h2 lang="ja">ヨットの単独大西洋横断レースを完走「神戸が大好き、海から盛り上げる」</h2>
+          <p class="why">Nota curta, mas é vela + Kobe: Takahara Naho, 27 anos, de Higashinada, foi a primeira japonesa a completar uma regata transatlântica solitária — e ainda venceu uma regata oceânica francesa em dupla.</p>
+          <div class="source">
+            <span lang="ja">神戸新聞NEXT</span>
+            <a href="https://www.kobe-np.co.jp/news/kobe/202611/0021086627.shtml" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>ヨットの単独大西洋横断レースで、日本人女性として初めて完走した神戸市東灘区出身の高原奈穂さん（２７）が、市文化スポーツ局の三重野雅文局長らを表敬訪問した。２人乗りで挑んだフランス外洋ヨットレースでも優勝し「よりレベルを上げ、大きなレースを目指す」と語った。</p>
+          </div>
+          <p class="continue"><a href="https://www.kobe-np.co.jp/news/kobe/202611/0021086627.shtml" target="_blank" rel="noopener" lang="ja">続きを読む · 神戸新聞NEXT</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p18">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">L’Arc-en-Ciel</span> <span class="chip" lang="ja">HYDE</span> <span class="chip" lang="ja">LUNA SEA</span> <span class="chip" lang="ja">GLAY</span> <span class="chip" lang="ja">黒夢</span>
+          </div>
+          <h2 lang="ja">LUNA SEA、L’Arc-en-Ciel、GLAY、黒夢……大規模会場を沸かせ続ける“レジェンドバンド”たちの今</h2>
+          <p class="why">Panorama da Real Sound sobre as bandas dos anos 90 que ainda lotam arenas: GLAY em Ariake, L’Arc-en-Ciel nos 35 anos com turnê de arenas (e HYDE com o 6º álbum solo “JEKYLL” e concertos orquestrais), LUNA SEA e Kuroyume. Curto, bom vocabulário de cena musical.</p>
+          <div class="source">
+            <span lang="ja">Real Sound（リアルサウンド）</span>
+            <a href="https://realsound.jp/2026/11/post-2598389.html" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>今週末、GLAYが東京・有明アリーナにて、L&#x27;Arc-en-Cielは神奈川・横浜アリーナにてライブを行っている。さらにLUNA SEA、黒夢と、1990年代から30年以上にわたり、なおも大規模会場でライブを開催するバンドたち。現在も活躍を続けるバンドの“今”を紹介する。</p>
+            <p>2024年にデビュー30周年イヤーを迎え、翌年にかけてベスト盤のリリースやドーム公演の開催といったアニバーサリーイヤーにふさわしい活動を行ったGLAY。今年はファンクラブ「HAPPY SWING」が発足30周年を迎え、イタリア・ベネツィアでのライブや記念イベントの開催。さらに千葉・幕張メッセにて『GLAY SPECIAL LIVE We♡Happy Swing Vol.4～Promise The Venezia～』を行い、ファンとの30年をお祝いした。</p>
+            <p>……</p>
+            <p>ソロ活動も活発で、hyde（Vo）はHYDE名義にて6枚目のソロアルバム『JEKYLL』をリリースし、オーケストラコンサートツアー、自身初のオーストリア公演などを開催した。ken（Gt）はバンドDEZERTの楽曲プロデュース、ギターブランドFenderから自身のシグネチャーモデルを発売。yukihiro（Dr）はソロプロジェクトのACID ANDROIDやバンドPetit Brabanconでも多彩に活動。</p>
+            <p>今年結成35周年を迎え、全国6会場13公演のアリーナツアー『L&#x27;Arc-en-Ciel 35th L&#x27;Anniversary TOUR』を開催中のL&#x27;Arc-en-Ciel。12月2日にはCDシングル『総天然色』をリリースする。聴く者を惹きつけるhydeのボーカル、キャッチーなメロディ、独自の世界観を持つ歌詞、そしてロックスピリッツに富んだバンドサウンド。結成以来、変わらぬ魅力でファンの心を摑み続けている。</p>
+          </div>
+          <p class="continue"><a href="https://realsound.jp/2026/11/post-2598389.html" target="_blank" rel="noopener" lang="ja">続きを読む · Real Sound（リアルサウンド）</a></p>
+        </div>
+      </article>
+
+      <footer class="site">読解幕 · 2026-11-29 · ~52 min · <a href="../../history/" style="color:inherit">History</a> · deliton.github.io/japanese-digest</footer>
+    </main>
+  </div>
+</body>
+</html>
