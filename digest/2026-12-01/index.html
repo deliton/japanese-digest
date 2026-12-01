@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>読解幕 · 2026-12-01 · Japanese Digest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@400;600;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #0a0a0a;
+      --bg-2: #121212;
+      --bg-card: #161616;
+      --ink: #f5f5f5;
+      --ink-dim: #a8a29a;
+      --ink-mute: #6b6560;
+      --shu: #c41e3a;
+      --shu-hot: #e11d48;
+      --shu-deep: #8b1228;
+      --gold: #d4a017;
+      --gold-soft: #c9a227;
+      --white: #fafafa;
+      --line: #2a2a2a;
+      --line-hot: rgba(196, 30, 58, 0.45);
+      --measure: 42rem;
+      --radius: 4px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .stage-bar {
+      height: 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--shu) 0 48px,
+        var(--white) 48px 56px,
+        #111 56px 64px,
+        var(--gold) 64px 72px,
+        #111 72px 88px
+      );
+    }
+
+    .wrap {
+      width: min(100% - 2rem, 74rem);
+      margin: 0 auto;
+      padding: 2rem 0 4.5rem;
+      display: grid;
+      grid-template-columns: 15.5rem 1fr;
+      gap: 2.75rem;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .wrap { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 1.25rem; }
+      .sidebar { position: static !important; }
+    }
+
+    .sidebar { position: sticky; top: 1.25rem; }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 0.55rem;
+      margin: 0 0 0.35rem;
+    }
+    .brand-mark {
+      font-family: "Shippori Mincho", "Noto Serif JP", serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      line-height: 1;
+    }
+    .brand-mark em {
+      font-style: normal;
+      color: var(--shu);
+    }
+    .brand-sub {
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .meta {
+      color: var(--ink-mute);
+      font-size: 0.8rem;
+      margin: 0 0 1.25rem;
+    }
+
+    .stat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.35rem;
+    }
+    .stat {
+      border: 1px solid var(--line);
+      background: var(--bg-2);
+      padding: 0.32rem 0.65rem;
+      font-size: 0.72rem;
+      color: var(--ink-dim);
+      border-radius: var(--radius);
+    }
+    .stat strong { color: var(--white); font-weight: 700; }
+    .stat.hot {
+      border-color: var(--shu);
+      color: var(--shu-hot);
+      background: rgba(196, 30, 58, 0.1);
+    }
+
+    .toc {
+      border: 1px solid var(--line);
+      background: var(--bg-2);
+      padding: 0.85rem 0.9rem 0.95rem;
+      border-radius: var(--radius);
+    }
+    .toc h2 {
+      margin: 0 0 0.65rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      font-weight: 800;
+    }
+    .toc ol { list-style: none; margin: 0; padding: 0; }
+    .toc li { margin: 0; }
+    .toc a {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: var(--ink-dim);
+      font-size: 0.82rem;
+      padding: 0.38rem 0.2rem;
+      border-bottom: 1px solid transparent;
+    }
+    .toc a:hover { color: var(--white); border-bottom-color: var(--line-hot); }
+    .toc .t-title { font-weight: 600; }
+    .toc .t-min { color: var(--gold); font-size: 0.72rem; font-weight: 700; flex-shrink: 0; }
+
+    .main { max-width: var(--measure); }
+
+    .digest-banner {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      background: #141014;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--shu);
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.78rem;
+      color: var(--ink-dim);
+      line-height: 1.55;
+    }
+    .digest-banner .tag {
+      flex-shrink: 0;
+      background: var(--shu);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      padding: 0.28rem 0.5rem;
+      border-radius: var(--radius);
+    }
+
+    .hero {
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 4.5rem;
+      height: 2px;
+      background: var(--shu);
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--shu-hot);
+      font-weight: 800;
+      margin-bottom: 0.85rem;
+    }
+    .kicker::before {
+      content: "◆";
+      font-size: 0.55rem;
+      color: var(--gold);
+    }
+    .hero h1 {
+      font-family: "Shippori Mincho", "Noto Serif JP", serif;
+      font-size: clamp(1.85rem, 4vw, 2.55rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0 0 0.75rem;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--ink-dim);
+      font-size: 0.98rem;
+      max-width: 36rem;
+    }
+
+    article.piece {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    article.piece::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--shu) 0%, var(--shu) 35%, var(--gold) 35%, var(--gold) 42%, transparent 42%);
+    }
+
+    .piece-inner { padding: 1.6rem 1.55rem 1.35rem; }
+
+    .piece-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.85rem;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      background: #111;
+      color: var(--ink-dim);
+      padding: 0.22rem 0.6rem;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border-radius: var(--radius);
+    }
+    .chip.interest {
+      border-color: var(--shu);
+      color: var(--shu-hot);
+      background: rgba(196, 30, 58, 0.12);
+    }
+    .chip.mins {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: transparent;
+    }
+
+    .piece h2 {
+      font-family: "Noto Serif JP", "Shippori Mincho", "Yu Mincho", serif;
+      font-size: 1.38rem;
+      font-weight: 700;
+      line-height: 1.5;
+      margin: 0 0 0.6rem;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+
+    .why {
+      margin: 0 0 1rem;
+      color: var(--ink-dim);
+      font-size: 0.9rem;
+      border-left: 2px solid var(--gold);
+      padding-left: 0.85rem;
+    }
+
+    .source {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.1rem;
+      font-size: 0.76rem;
+      color: var(--ink-mute);
+      margin-bottom: 1.25rem;
+    }
+    .source a {
+      color: var(--shu-hot);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .source a:hover { color: var(--gold); }
+
+    .ja {
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      font-size: 1.08rem;
+      line-height: 2;
+      letter-spacing: 0.03em;
+      color: #ebe7e1;
+    }
+    .ja p { margin: 0 0 1.15em; }
+    .ja p:last-child { margin-bottom: 0; }
+
+    .continue {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.86rem;
+    }
+    .continue a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border-bottom: 2px solid var(--shu);
+      padding-bottom: 0.1rem;
+    }
+    .continue a:hover {
+      color: var(--shu-hot);
+      border-bottom-color: var(--gold);
+    }
+
+    footer.site {
+      max-width: var(--measure);
+      margin-top: 1.75rem;
+      color: var(--ink-mute);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    footer.site::before {
+      content: "";
+      width: 1.25rem;
+      height: 2px;
+      background: var(--shu);
+    }
+
+  
+    .excerpt-label { font-size: 0.66rem; letter-spacing: 0.18em; color: var(--gold); font-weight: 800; margin: 0 0 0.6rem; }
+    .brand-sub a, .stat a { color: var(--gold); text-decoration: none; }
+    .toc .t-min { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <div class="stage-bar" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" lang="ja">読解<em>幕</em></span>
+      </div>
+      <p class="brand-sub">Kabuki Digest · <a href="/japanese-digest/history/">History</a></p>
+      <p class="meta">2026-12-01 · America/Sao_Paulo</p>
+      <div class="stat-row">
+        <span class="stat"><strong>51</strong> min</span>
+        <span class="stat"><strong>18</strong> pieces</span>
+        <span class="stat"><strong>~12,800</strong> 字</span>
+        <span class="stat"><a href="/japanese-digest/history/">History</a></span>
+      </div>
+
+      <nav class="toc" aria-label="Índice">
+        <h2 lang="ja">本日の演目</h2>
+        <ol>
+          <li>
+            <a href="#p1">
+              <span class="t-title" lang="ja">戦国武将は本当に毒殺されたのか――父子・姉弟の暗殺と秀長の疑惑</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p2">
+              <span class="t-title" lang="ja">「負けた西軍」なのに石高が約3倍に――家康が加増した2人の大名</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p3">
+              <span class="t-title" lang="ja">処刑の舞台だった京都・三条河原に散った5人の最期</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p4">
+              <span class="t-title" lang="ja">生涯独身の吉田松陰が心を寄せた13歳年上の未亡人・高須久子</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p5">
+              <span class="t-title" lang="ja">ラストエンペラーが3時間で追い出された紫禁城は、なぜ博物館になったのか</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p6">
+              <span class="t-title" lang="ja">なぜ「高野口駅」は高野山の玄関口ではなくなったのか</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p7">
+              <span class="t-title" lang="ja">お城の“お堀”を電車が走った――上田城と名古屋城に残る廃線跡</span>
+              <span class="t-min">4′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p8">
+              <span class="t-title" lang="ja">ノルマンディー唯一の現存揚陸艇、軍艦→ナイトクラブ→沈没の“船生”</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p9">
+              <span class="t-title" lang="ja">観光地に進化する欧米の墓地――有名人の墓だけではない見どころ</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p10">
+              <span class="t-title" lang="ja">40年の観察でわかった、年老いたイルカの「友だち付き合い」</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p11">
+              <span class="t-title" lang="ja">氷が滑るのは「こすれた時の熱」のおかげだった――200年来の謎</span>
+              <span class="t-min">4′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p12">
+              <span class="t-title" lang="ja">Claudeを使ってアマチュア天文家が準惑星候補を発見</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p13">
+              <span class="t-title" lang="ja">Anthropicが未公開のClaudeで次世代暗号「格子暗号」の安全性に疑問</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p14">
+              <span class="t-title" lang="ja">Cursorが「Grok Build」にリブランド</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p15">
+              <span class="t-title" lang="ja">CLAUDE.mdの「やるな」は止まるか――deny・hookと90回比べた</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p16">
+              <span class="t-title" lang="ja">iPhoneのSafariでも日本語を文節で折り返す――word-break: auto-phraseとReact</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p17">
+              <span class="t-title" lang="ja">丹波篠山のぼたん鍋、佐用の雲海、芦屋の広重＋北斎</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p18">
+              <span class="t-title" lang="ja">大阪・心斎橋OSAKA MUSE 40周年にV系6組集結／HYDEオーケストラツアー映像化</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <div class="digest-banner">
+        <span class="tag">TRIAGE</span>
+        <span>Destaque: venenos no Sengoku (BUSHOO) e o “romance” de prisão de Yoshida Shōin (草の実堂). História: Sekigahara e Sanjō-gawara (Japaaan); Puyi expulso da Cidade Proibida (草の実堂). Trens: a estação Kōyaguchi (草の実堂) e trens no fosso de castelos + o barco do Dia D que virou boate (乗りもの). Ciência: cemitérios-parque (NatGeo); golfinhos idosos e o mistério do gelo (ナゾロジー). IA: Claude acha planeta-anão, Claude × criptografia pós-quântica e Cursor → Grok Build (GIGAZINE); CLAUDE.md vs deny vs hook e quebra por 文節 no Safari/React (Zenn). Hyōgo: botan-nabe, mar de nuvens, Hiroshige+Hokusai em Ashiya (神戸新聞). Música: OSAKA MUSE 40 anos + HYDE (ナタリー/BARKS). Pontos fracos: 神戸新聞 só com trechos abertos (paywall), por isso as 3 notas de Hyōgo foram juntadas num item curto; nada de imóveis/vistos. Música fraca: nada novo de BABYMETAL/DIR EN GREY/BAND-MAID/Aimer — HYDE e SCANDAL só tinham notícia de produto/café. BUSHOO e Japaaan seguem dominados pelo taiga 豊臣兄弟. Cortados: política (APEC/Takaichi, Saitō), acidentes e crimes, fofoca, a ブルーサッカー de 130 anos (já usada em 22/11) e a “maldição egípcia” (tema repetido).</span>
+      </div>
+
+      <header class="hero">
+        <div class="kicker">Daily curated reading</div>
+        <h1 lang="ja">戦国武将は本当に毒殺されたのか、負けた西軍が加増された理由、三条河原に散った5人、吉田松陰と13歳年上の未亡人、溥儀が3時間で追われた紫禁城、高野口駅の謎、お堀を走った電車、ナイトクラブになった揚陸艇、観光地になる墓地、老いたイルカの友だち付き合い、氷はなぜ滑るのか、Claudeが見つけた準惑星候補、Claudeと格子暗号、CursorがGrok Buildに、CLAUDE.mdとhookの90回比較、Safariで文節改行、ぼたん鍋と雲海と広重・北斎、OSAKA MUSE 40周年</h1>
+        <p lang="ja">今日の幕開けは、大河の「毒殺未遂」をきっかけに、戦国時代に本当にあった毒殺事件と毒見役のしくみを確かめる一篇。続いて、関ヶ原で負けたのに石高が増えた2人の西軍大名、処刑の舞台だった京都・三条河原、そして獄中で吉田松陰と歌を交わした13歳年上の未亡人・高須久子。世界史からは、ラストエンペラー溥儀が3時間で追い出された紫禁城が「故宮博物院」になるまでと、ナイトクラブから沈没を経て甦ったノルマンディーの揚陸艇。乗りものでは、高野山から離れた「高野口駅」の名の由来と、上田城・名古屋城のお堀を走った電車。科学では、観光地に生まれ変わる欧米の墓地、40年の観察でわかった老いたイルカの付き合い方、200年来の「氷はなぜ滑るのか」。AIでは、Claudeで準惑星候補を見つけたアマチュア天文家、未公開のClaudeが格子暗号に投げかけた疑問、そしてCursorの「Grok Build」への改名。開発はCLAUDE.md・deny・hookを90回比べた実験と、iPhoneのSafariで日本語を文節で折り返す工夫。最後に兵庫のぼたん鍋・雲海・広重＋北斎と、心斎橋OSAKA MUSEの40周年。約51分の読解です。</p>
+      </header>
+
+      <article class="piece" id="p1">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">戦国時代</span> <span class="chip" lang="ja">毒殺</span> <span class="chip" lang="ja">大友氏</span> <span class="chip" lang="ja">豊臣秀長</span> <span class="chip" lang="ja">毒見</span>
+          </div>
+          <h2 lang="ja">毒殺された戦国武将は実際いるのか？父子や姉弟 豊臣秀長にも浮かぶ疑惑</h2>
+          <p class="why">O taiga mostrou Hidetsugu tentando envenenar Hideyoshi — mas veneno era mesmo arma de samurai? A BUSHOO junta os casos reais: pai que teria envenenado o filho (Ōtomo, 1496), uma irmã que mandou envenenar os irmãos pela sucessão (Kakizaki, Hokkaidō), Chōsokabe acusado por Luís Fróis, e até Hidenaga sob suspeita. E explica como funcionavam os 毒見役 (provadores). Conclusão: muito boato, poucos casos certos.</p>
+          <div class="source">
+            <span lang="ja">BUSHOO!JAPAN（武将ジャパン）</span>
+            <a href="https://bushoojapan.com/bushoo/war/2026/12/01/223463" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>大河ドラマ『豊臣兄弟』第46回放送では、窮地に追い詰められた豊臣秀次が、秀吉への毒殺を試みる場面が描かれました。</p>
+            <p>もちろん史実にそんな事件はなく、ドラマならではの創作ですが、それにしてもなぜ秀次は、そんなまどろっこしい真似をしたのか。</p>
+            <p>本気で相手を殺す気ならば、脇差でブスリ！が手っ取り早い。</p>
+            <p>考えてみれば毒見役だっていそうですし、そもそも戦国武将を毒殺なんて現実的にあり得たのでしょうか？</p>
+            <p>ドラマや漫画などではよく見るけれど、わざわざ史実を確認する機会は少ない――戦国時代の毒殺事件を振り返ってみましょう。</p>
+            <p>最初に注目しておきたいのは九州・豊後で起きた殺害事件です。</p>
+            <p>九州の名門・大友家の当主である大友義右（よしすけ）と、家督を譲ったはずの父・大友政親が対立し、明応五年（1496年）に悲劇的な結末を迎えています。</p>
+            <p>『後法興院政家記』の内容を要約すると、次のようになります。</p>
+            <p>京都へ攻め上ろうとしていた大友義右を父の大友政親が毒殺し、そのことが大内氏に露見したため、政親も大内氏に殺された。</p>
+            <p>殺し殺され物騒な展開ですが、別の記録では「義右は病死」ともされており、真相はハッキリしません。</p>
+            <p>二人の対立が激しかっただけに、周囲からは毒殺だと思われても仕方のない状況だったのでしょう。</p>
+            <p>……</p>
+            <p>驚くべきことに『豊臣兄弟』の主人公・豊臣秀長も、毒殺の疑いがかけられたことがあります。</p>
+            <p>天正十五年（1587年）、秀吉の九州攻めで島津家久は秀長に降伏し、本領の佐土原を安堵されました。</p>
+            <p>……</p>
+            <p>ただ、こうした話で気になってくるのが「毒見役」の存在です。</p>
+            <p>毒を盛られる危険を、当時の人々はどう防いでいたのでしょう？</p>
+            <p>天正十九年（1591年）1月6日、葛西・大崎一揆の中から蒲生氏郷に救い出され、会津へ向かっていた木村吉清のもとに「大森の出家」が菓子を持ってきました。</p>
+            <p>しかし、台所人がこれを毒見したところ、異変が起きたといいます。</p>
+            <p>……</p>
+            <p>戦国時代以前から、人々が毒を恐れてきたせいか、毒殺という言葉は数多く記録に残されました。</p>
+            <p>……</p>
+            <p>そう考えると、秀吉が秀次に勧められた酒にも毒見役はいたはずなんですけどね。</p>
+          </div>
+          <p class="continue"><a href="https://bushoojapan.com/bushoo/war/2026/12/01/223463" target="_blank" rel="noopener" lang="ja">続きを読む · BUSHOO!JAPAN（武将ジャパン）</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p2">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">関ヶ原の戦い</span> <span class="chip" lang="ja">片桐且元</span> <span class="chip" lang="ja">山崎家盛</span> <span class="chip" lang="ja">徳川家康</span> <span class="chip" lang="ja">西軍</span>
+          </div>
+          <h2 lang="ja">「負けた西軍」なのに石高が約3倍に！関ヶ原で家康が処罰せず逆に加増した“2人の大名”の生き残り戦略</h2>
+          <p class="why">Depois de Sekigahara quase todo daimyō do lado perdedor foi punido — mas dois do Exército do Oeste saíram com MAIS terra. Katagiri Katsumoto virou o homem-chave entre Toyotomi e Tokugawa; Yamazaki Iemori, senhor de Sanda (Hyōgo!), foi salvo pelo cunhado Ikeda Terumasa e por ter avisado Ieyasu do levante de Mitsunari.</p>
+          <div class="source">
+            <span lang="ja">Japaaan（ジャパーン）</span>
+            <a href="https://mag.japaaan.com/archives/296581" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>関ヶ原の戦いでは、西軍に与した大名たちは戦いに加わったか否かの関係なしに改易や減封といった何かしらの処罰を受けました。</p>
+            <p>しかし、中には西軍にもかかわらず、加増された大名たちが何人かいました。</p>
+            <p>彼らは関ヶ原の戦いの最中にどのような働きを見せたのでしょうか。今回は加増を受けた2人の西軍の大名がどんな働きを見せたのか紹介します。</p>
+            <p>……</p>
+            <p>最初に紹介する人物は、片桐且元（かたぎり-かつもと）です。</p>
+            <p>……</p>
+            <p>その功績により、それまで有していた1万石から1万8000石の加増を受け、2万8000石を有するまでに至りました。</p>
+            <p>また、同年には且元と同じく秀頼の補佐役の1人である小出秀政と共に豊臣家の家老に抜擢されます。</p>
+            <p>以後、且元は江戸幕府の政治を秀頼の代わりに協力と承認する立場となり、大坂総奉行と呼ばれました。</p>
+            <p>慶長9年（1604）に秀政が亡くなると唯一の家老となり、豊臣家の外交と財政を一手に担いました。</p>
+            <p>……</p>
+            <p>家盛の父・山崎片家は、六角や織田、明智と転々とした人物で、天正10年（1582）の山﨑の戦いで明智光秀が討たれると、秀吉に降伏。</p>
+            <p>その後摂津国三田城主（現在の兵庫県三田市）として2万3000石を与えられています。</p>
+            <p>天正19年（1591）に片家が亡くなると、嫡男の家盛が三田城主として家督を継承しました。</p>
+            <p>関ヶ原の戦いでは、石田三成の挙兵を下野国小山（現在の栃木県小山市）にいた家康に報告するも、三成からの催促を受けて西軍に加勢。</p>
+            <p>細川幽斎が守る田辺城攻めに赴きますが、東軍に内通しているために戦うことなく帰路につきました。</p>
+            <p>戦後は西軍に与したことで改易処分を下されます。しかし、義理の兄である池田輝政（家盛の正室は池田恒興の娘）の尽力や三成挙兵の報告をした功績から所領安堵となりました。</p>
+            <p>……</p>
+            <p>家盛は棚から牡丹餅のような印象を受けますが、仕方なく西軍に与したことを考慮されていたと思われます。</p>
+            <p>且元にいたっては、最後まで豊臣と徳川両家の関係を調整していたので、処分するには惜しいと思ったのかもしれません。</p>
+          </div>
+          <p class="continue"><a href="https://mag.japaaan.com/archives/296581" target="_blank" rel="noopener" lang="ja">続きを読む · Japaaan（ジャパーン）</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p3">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">三条河原</span> <span class="chip" lang="ja">石川五右衛門</span> <span class="chip" lang="ja">豊臣秀次</span> <span class="chip" lang="ja">近藤勇</span> <span class="chip" lang="ja">晒し首</span>
+          </div>
+          <h2 lang="ja">豊臣秀次、石田三成、近藤勇…古くから処刑の舞台だった京都「三条河原」に散った5人の壮絶な最期</h2>
+          <p class="why">A margem do rio Kamo em Kyōto, sob a ponte Sanjō, foi palco de execuções e cabeças expostas por séculos: Ishikawa Goemon (o ladrão lendário), quase 40 parentes e damas de Hidetsugu, Kondō Isami do Shinsengumi… O texto liga cada morte ao lugar que hoje é ponto turístico. Sombrio, mas cheio de vocabulário histórico útil (斬首・晒し首・首塚).</p>
+          <div class="source">
+            <span lang="ja">Japaaan（ジャパーン）</span>
+            <a href="https://mag.japaaan.com/archives/296750" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>京都を流れる鴨川に架かる三条大橋。この地域の川岸はかつて「三条河原」と呼ばれ、罪人の処刑や晒し首の舞台となりました。</p>
+            <p>今回は、日本の長い歴史の中で三条河原に散った侍たちのエピソードをご紹介します。</p>
+            <p>……</p>
+            <p>処刑までの経緯は明らかになっていませんが、山科言経の日記「言経卿記」や、林羅山の「豊臣秀吉譜」には、1594年の8月に母親や仲間と共に油で釜炙りにされたと記載が残っています。</p>
+            <p>……</p>
+            <p>当初、自分の後継者として秀次を擁立した秀吉でしたが、1593年に実子である秀頼が生まれたことによって秀次の存在が邪魔になりました。</p>
+            <p>……</p>
+            <p>江戸時代末期の武士です。幕末に京都周辺で活発化した尊王攘夷運動を弾圧するために結成された新撰組の局長を務めました。土方歳三や沖田総司と共に京都の治安維持に尽力しました。</p>
+            <p>池田屋事件や禁門の変で活躍するも、新政府軍と旧幕府軍との間で起きた戊辰戦争で敗戦を重ね、千葉県の流山に屯集しました。近藤たち隊士は会津を目指し進軍予定でしたが、近藤は新政府軍によって捕縛されました。</p>
+            <p>1868年。板橋に存在した刑場で斬首されました。首は京都へ運ばれ三条河原で晒し首となりました。</p>
+            <p>……</p>
+            <p>晒し首の慣習は平安時代から存在しました。時代によって方法は異なるものの、一般的には斬首刑に処された人物の首を台の上に乗せ、数日間見せしめとして放置しました。落とした首を辱めたり、携帯して市中を練り歩くこともあったといいます。</p>
+            <p>三条河原では記録や記憶に残らない斬首や晒し首も多く存在したといわれています。現在の河原に掛かる三条大橋周辺は、近代的な整備が施され当時の面影を見ることはできません。</p>
+          </div>
+          <p class="continue"><a href="https://mag.japaaan.com/archives/296750" target="_blank" rel="noopener" lang="ja">続きを読む · Japaaan（ジャパーン）</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p4">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">吉田松陰</span> <span class="chip" lang="ja">高須久子</span> <span class="chip" lang="ja">野山獄</span> <span class="chip" lang="ja">松下村塾</span> <span class="chip" lang="ja">幕末</span>
+          </div>
+          <h2 lang="ja">生涯独身だった吉田松陰が心を寄せた「13歳年上の未亡人・高須久子」～獄中で育まれた特別な関係</h2>
+          <p class="why">Yoshida Shōin morreu solteiro aos 29 — mas na prisão de Noyama trocou poemas com Takasu Hisako, viúva samurai 13 anos mais velha, presa por “escândalo” (andava com artistas de classe baixa). Bela história humana do Bakumatsu, com os waka trocados (e traduzidos para japonês moderno) e o lado professor de Shōin, que dava aula até para os carcereiros.</p>
+          <div class="source">
+            <span lang="ja">草の実堂</span>
+            <a href="https://kusanomido.com/study/history/japan/bakumatu/136914/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>身分の隔てなく多くの人々に教育の機会を与え、幕末に活躍した多くの人材を世に輩出した教育者、吉田松陰。</p>
+            <p>後世に伝わる肖像画は思想家・教育者然とした貫禄を醸し出しているが、実際は29歳で夭折した人物である。</p>
+            <p>松陰は私生活は二の次に、その太く短い生涯の大半を学問と教育のために費やし、最期まで独身を貫いた。</p>
+            <p>しかしそんな松陰にも、獄中で親しく交流し、歌を交わした女性がいたという。</p>
+            <p>……</p>
+            <p>日本を代表する偉大な教育者が心を通わせた女性とは、どのような人物だったのだろうか。</p>
+            <p>今回は高須久子について、吉田松陰の功績をたどりながら、2人の交流の様子や久子の人物像を紐解いていきたい。</p>
+            <p>……</p>
+            <p>その頃、長州で名を知られていた芸能人とも趣味を通じて友人としての交流を持つようになり、彼らを自宅に招いて酒や寝床を提供することもあった。</p>
+            <p>しかし久子のこの行動に、眉をひそめる者がいたのである。</p>
+            <p>……</p>
+            <p>それからしばしの時を経た1854年、野山獄に密航未遂の罪を犯した青年が入獄してくる。</p>
+            <p>この大それた罪を犯した一見大人しそうに見える25歳の若者こそが、後に偉大な教育者として歴史に名を残す吉田松陰だった。</p>
+            <p>……</p>
+            <p>松陰の講義は囚人たちから評判が良く、彼らの更生の一助ともなった。</p>
+            <p>さらには野山獄の看守だった長州藩士・福川犀之助も松陰に感化され、囚人たちと共に講義を受けて松陰の門人となったという逸話が伝えられている。</p>
+            <p>……</p>
+            <p>松陰は「高須未亡人に数々のいさをしをものがたりし跡にて（久子に自分の功績や体験談を語り聞かせた後で）」という前書きをして、歌を一首詠んでいる。</p>
+            <p>「清らかな夏木のかげにやすらへど人ぞいふらん花に迷ふと」</p>
+            <p>……</p>
+            <p>松下村塾の塾生は農民や足軽の子から上級武士の子息まで、身分や階級は様々だった。</p>
+            <p>松陰は身分差に関係なくやる気や志のある者に対して、1人1人の才能を見出しつつ平等に学びの機会を与えたのだ。</p>
+            <p>……</p>
+            <p>松陰と久子との間に、男女の恋と呼べるような感情があったかどうかは断定できない。</p>
+            <p>だが少なくとも久子の心の中には、志を貫くために若くして散っていった松陰との在りし日の思い出が、いつまでも残り続けていたのだろう。</p>
+          </div>
+          <p class="continue"><a href="https://kusanomido.com/study/history/japan/bakumatu/136914/" target="_blank" rel="noopener" lang="ja">続きを読む · 草の実堂</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p5">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">溥儀</span> <span class="chip" lang="ja">紫禁城</span> <span class="chip" lang="ja">故宮博物院</span> <span class="chip" lang="ja">中国近代史</span> <span class="chip" lang="ja">馮玉祥</span>
+          </div>
+          <h2 lang="ja">ラストエンペラーが3時間で追い出された紫禁城、なぜ「博物館」になったのか｜故宮博物院100年</h2>
+          <p class="why">Treze anos depois da queda dos Qing, Puyi ainda morava na Cidade Proibida com eunucos e damas. Em 1924 um senhor da guerra (Feng Yuxiang) deu a ele 3 horas para sair. O que fazer com os tesouros deixados? Nascia o Museu do Palácio — e a guerra com o Japão e a guerra civil explicam por que hoje existem dois, em Pequim e em Taipé.</p>
+          <div class="source">
+            <span lang="ja">草の実堂</span>
+            <a href="https://kusanomido.com/kusanews/137485/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>1924年11月、清朝が倒れて中華民国が生まれてから、すでに12年がたっていた。</p>
+            <p>ところが北京の真ん中にある紫禁城には、清朝最後の皇帝・溥儀（ふぎ）がまだ暮らしていた。</p>
+            <p>……</p>
+            <p>このとき新しい政府は、清の皇室と「優待条件」という約束を交わしている。</p>
+            <p>皇帝の称号はそのまま残し、生活費は政府が出し、溥儀はしばらく紫禁城に住んで、いずれ北京郊外の離宮・頤和園（いわえん）へ移るという内容だった。</p>
+            <p>ところが移転は実行されないまま年月が過ぎ、城の外は共和国、城の中では宦官や女官にかしずかれた皇帝が暮らすという奇妙な状態が続いていく。</p>
+            <p>1922年には、16歳になった溥儀の婚礼も、紫禁城の中で盛大に行われた。</p>
+            <p>……</p>
+            <p>この暮らしを終わらせたのは、軍閥どうしの争いである。</p>
+            <p>1924年10月、北京の政府を握る軍閥と、満州の軍閥・張作霖（ちょうさくりん）との戦争のさなか、政府側の将軍だった馮玉祥が寝返り、軍を引き返して北京を占拠した。</p>
+            <p>北京の実権を握った馮玉祥は、優待条件を改めて皇帝の称号を廃止し、溥儀を紫禁城から出すことを決めたのである。</p>
+            <p>鹿鍾麟に迫られた溥儀はその日の午後、神武門から城を出て、実父・醇親王（じゅんしんのう）の屋敷へ移った。</p>
+            <p>皇帝が去った紫禁城には、歴代の皇帝が集めた書画や陶磁器、玉器などがそのまま残されていた。</p>
+            <p>これらは清の皇室のものなのか、それとも国のものなのか。政府は溥儀が去った翌日に委員会をつくり、宮殿の部屋を一つずつ開けて、残された品を点検していった。</p>
+            <p>……</p>
+            <p>1937年に日中戦争が始まると、宝物はさらに奥地の四川や貴州へと分かれて移り、戦争が終わってようやく南京へ戻ってきた。</p>
+            <p>ところが今度は国民党と共産党の内戦が激しくなり、1948年の末から翌年にかけて、そのうちの2972箱が船で台湾へ渡った。</p>
+            <p>現在、北京と台北の二か所に「故宮博物院」があるのは、このためである。</p>
+          </div>
+          <p class="continue"><a href="https://kusanomido.com/kusanews/137485/" target="_blank" rel="noopener" lang="ja">続きを読む · 草の実堂</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p6">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">高野山</span> <span class="chip" lang="ja">高野口駅</span> <span class="chip" lang="ja">南海高野線</span> <span class="chip" lang="ja">参詣道</span> <span class="chip" lang="ja">鉄道史</span>
+          </div>
+          <h2 lang="ja">なぜ「高野口駅」は高野山の玄関口ではなくなったのか？駅名に残る知られざる参詣ルート</h2>
+          <p class="why">Por que uma estação a quilômetros do monte Kōya se chama 高野口 (“entrada do Kōya”)? História de trens + peregrinação: os caminhos de Kūkai com marcos a cada 109 m, a ferrovia que foi subindo a montanha nos anos 1900–1930, o bondinho de 1930 que matou o caminho a pé — e os nomes de estação que guardam essa memória. Perfeito para um bate-volta de Kansai.</p>
+          <div class="source">
+            <span lang="ja">草の実堂</span>
+            <a href="https://kusanomido.com/visited/shiro/137118/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>高野山へ向かう鉄道の一般的なルートは、南海高野線で極楽橋駅まで行き、ケーブルカーに乗り換えるというものです。</p>
+            <p>ところがJR和歌山線には「高野口駅」、南海高野線には「高野下駅」という、高野山から少し離れた場所にも「高野」の名を持つ駅があります。</p>
+            <p>……</p>
+            <p>816（弘仁7）年、弘法大師・空海は高野山の開創に着手しました。</p>
+            <p>麓の慈尊院（現在の和歌山県九度山町）から山上の壇上伽藍へ続く「町石道（ちょういしみち）」は、高野山を代表する参詣道です。</p>
+            <p>……</p>
+            <p>こうした道のうち、近代の駅名に深く関わるのが、橋本から学文路を経る道と、九度山・椎出（しいで）を経て神谷方面へ向かう道でした。</p>
+            <p>鉄道が開通すると、参詣者はそれぞれの道に近い駅を選ぶようになります。</p>
+            <p>……</p>
+            <p>1900（明治33）年、紀和鉄道の路線が和歌山までつながり、現在のJR和歌山線にあたる鉄道網が整いました。</p>
+            <p>翌1901年3月には「名倉駅」が開業し、1903年1月に「高野口駅」へと改称されます。</p>
+            <p>……</p>
+            <p>つまり「高野口」という駅名は、当時この駅が高野山参詣の玄関口だったことを物語っているのです。</p>
+            <p>1915（大正4）年、現在の南海高野線が紀見峠を越えて橋本まで延び、大阪方面から高野山麓へのアクセスが便利になりました。</p>
+            <p>……</p>
+            <p>この最後の山道を大きく変えたのが、翌年のケーブルカー開通です。</p>
+            <p>1930（昭和5）年6月、極楽橋駅と高野山駅を結ぶケーブルカーが開通し、参詣者は急な不動坂を登らずに山上へ到着できるようになりました。</p>
+            <p>……</p>
+            <p>こうして鉄道で極楽橋へ向かい、ケーブルカーと山内バスを乗り継ぐ現在の高野山アクセスの形ができあがったのです。</p>
+            <p>現在では、大阪方面から日帰りで高野山を訪れることも容易になりました。</p>
+            <p>……</p>
+            <p>今では途中駅となった二つの駅の名前には、鉄道が少しずつ高野山へ近づいていった時代の記憶が残されているのです。</p>
+          </div>
+          <p class="continue"><a href="https://kusanomido.com/visited/shiro/137118/" target="_blank" rel="noopener" lang="ja">続きを読む · 草の実堂</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p7">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">4 min</span> <span class="chip" lang="ja">廃線跡</span> <span class="chip" lang="ja">上田城</span> <span class="chip" lang="ja">名古屋城</span> <span class="chip" lang="ja">瀬戸線</span> <span class="chip" lang="ja">鉄道</span>
+          </div>
+          <h2 lang="ja">お城の“お堀”を電車が走った!? 今も痕跡クッキリな「廃線跡」 2都市に残る貴重な鉄道遺構</h2>
+          <p class="why">Trens dentro do fosso do castelo: em Ueda (castelo dos Sanada, que segurou 38 mil homens de Hidetada) a linha Sanada-Sōku (fechada em 1972) corria pelo fosso; em Nagoya, a linha Seto (a da “cerâmica” 瀬戸物) usou o fosso externo (e a curva de 60 m de raio) até o túnel para Sakae, em 1978. Visto do alto, com bom vocabulário ferroviário.</p>
+          <div class="source">
+            <span lang="ja">乗りものニュース</span>
+            <a href="https://trafficnews.jp/post/725500" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>城が役目を終えても、堀は意外な活用をされることがあります。上田城と名古屋城は堀に線路を敷設しました。それらの廃線跡を空から眺めてみます。</p>
+            <p>……</p>
+            <p>長野県上田市の上田駅は、しなの鉄道線、北陸新幹線、上田電鉄別所線が接続します。南西に千曲川が流れ、北に東太郎山と菅平高原の山々が控え、南も蓼科へと続く山々が迫ります。千曲川と山々に囲まれた平地に街が広がり、駅のすぐ北西には上田城跡があります。</p>
+            <p>上田城跡、つまるところ上田城は、大河ドラマでおなじみの真田家の城でした。平城の部類で、真田昌幸が1583（天正11）年に築城を開始したところ、徳川家康の7000人の軍勢が上田へ攻め入り、対する真田側はわずか2000人の軍勢で迎え撃ちました。真田勢は圧倒的に不利な状況でしたが徳川軍を撃退します。</p>
+            <p>上田城の築城後、徳川秀忠率いる3万8000人の軍勢が、関ケ原へ合流する前に上田城へ攻め入りました。真田側は2500人の軍勢でしたが籠城戦となり、7日間も秀忠の軍勢を食い止めたため、秀忠は関ケ原合戦に間に合いませんでした。上田城は2度も徳川軍を撤退させたとして、難攻不落の城といわしめました。</p>
+            <p>……</p>
+            <p>続いては名古屋城です。名古屋城の外堀には、名鉄瀬戸線の線路がありました。外堀に列車が走るから、別名「お堀電車」と呼ばれていました。</p>
+            <p>瀬戸線は陶磁器全般を指す“せともの”の語源となった瀬戸物の産地から、名古屋へ物資と人を輸送するため、1905（明治38）年に瀬戸自動鉄道が矢田～瀬戸（現・尾張瀬戸）間を開業させたのを皮切りに、社名を瀬戸電気鉄道へと変更し、1911（明治44）年に名古屋市内の堀川まで開業しました。このとき、名古屋城の外堀に線路を敷設したのです。</p>
+            <p>堀川は江戸時代に整備された川で、堀川駅が川に面する構造でした。瀬戸物などの物資を列車で運び、堀川駅で舟に積み替えて各地へ輸送したのです。瀬戸電気鉄道は1939（昭和14）年に名鉄と合併しました。</p>
+            <p>……</p>
+            <p>上田城と名古屋城の堀は、ここに鉄道が走っていたのか疑ってしまうほどです。堀の中を電車が走る姿が現在でも現役だったとしたら、きっとおもしろい空撮情景が撮れたことでしょう。</p>
+          </div>
+          <p class="continue"><a href="https://trafficnews.jp/post/725500" target="_blank" rel="noopener" lang="ja">続きを読む · 乗りものニュース</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p8">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">ノルマンディー上陸作戦</span> <span class="chip" lang="ja">LCT7074</span> <span class="chip" lang="ja">第2次世界大戦</span> <span class="chip" lang="ja">船</span>
+          </div>
+          <h2 lang="ja">「扉の先は地獄」ノルマンディー唯一の現存揚陸艇 波乱の“船生” 軍艦→ナイトクラブ→</h2>
+          <p class="why">O único barco de desembarque de tanques do Dia D que sobrou: lutou na Normandia em 1944, quase foi mandado contra o Japão, virou boate flutuante em Liverpool (“Landfall”) nos anos 60–80, afundou na doca — e foi resgatado e restaurado pelo museu da Marinha Real. Curto e saboroso.</p>
+          <div class="source">
+            <span lang="ja">乗りものニュース</span>
+            <a href="https://trafficnews.jp/post/730527" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>第2次世界大戦の「ノルマンディー上陸作戦」に参加した揚陸艇が、ナイトクラブや沈没を経て復活。その波乱の“船生”を辿ります。</p>
+            <p>第2次世界大戦で連合国軍の一大反攻作戦となった「ノルマンディー上陸作戦」。この歴史的な作戦へ参加した軍艦が、いまもイギリスに残されています。戦車揚陸艇「LCT 7074」は、ナイトクラブへの転身や、一度は沈没するという数奇な運命をたどりました。なぜこの船が、そこまでして保存されているのでしょうか。</p>
+            <p>……</p>
+            <p>作戦終了後は輸送艇へ改造され、対日戦のため極東へ配備される予定でしたが、1945年8月の終戦にともない計画は中止。1947年に退役したLCT7074は、その後、驚きの転身を遂げます。1960年代から80年代にかけて、イギリス北西部のリバプールで「ランドフォール（上陸）」という名の水上ナイトクラブとして使われたのです。</p>
+            <p>しかし、老朽化が進み、保存団体による修復も団体の清算によって頓挫。ついには保管されていたドックで沈没してしまいました。廃船に近い状態となりながらも、歴史的な価値から国立王立海軍博物館が引き揚げ、修復。再びその姿を現代に現しました。イギリスでは、LCT7074のように、実際に戦争へ参加した兵器を歴史として修復・保存する動きがあるのです。</p>
+          </div>
+          <p class="continue"><a href="https://trafficnews.jp/post/730527" target="_blank" rel="noopener" lang="ja">続きを読む · 乗りものニュース</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p9">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">墓地</span> <span class="chip" lang="ja">ダークツーリズム</span> <span class="chip" lang="ja">欧米文化</span> <span class="chip" lang="ja">死生観</span>
+          </div>
+          <h2 lang="ja">見どころは有名人の墓だけではない、観光地に進化する欧米の墓地</h2>
+          <p class="why">Cemitérios como destino turístico: o Green-Wood do Brooklyn (modelo do Central Park, onde está Basquiat) abriu um centro de visitantes de US$ 43 milhões, com observação de aves e até tricô “para pensar na morte”. A NatGeo explica por que cemitérios eram parques antes de 1850 e por que estão voltando a ser.</p>
+          <div class="source">
+            <span lang="ja">ナショナル ジオグラフィック日本版</span>
+            <a href="https://natgeo.nikkeibp.co.jp/atcl/news/26/112700649/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>2026年、米ニューヨークのブルックリンに位置する、歴史あるグリーンウッド墓地に、4300万ドル（約68億円）をかけたビジターセンターがオープンした。ビクトリア朝様式のガラスと銅で造られた歴史的な温室を修復し、新たな建物を併設した展示やイベントを開催できる吹き抜けの施設「グリーンハウス・アット・グリーンウッド」だ。</p>
+            <p>約190ヘクタールの庭園のような敷地で、セントラルパークのモデルにもなった、1838年創設のグリーンウッド墓地を訪れた人は、この施設で歴史についての展示や定期的に変わる現代アートのイベント、そしてジャン＝ミシェル・バスキアやレナード・バーンスタインなどここで眠る著名人の墓の場所を示す地図を見ることができる。</p>
+            <p>……</p>
+            <p>1874年創設のウィーン中央墓地は、オーストリア首都郊外に約250ヘクタールを占める。グリーンウッド墓地は、近くにあるブルックリン最大の公園であるプロスペクト・パークにほぼ同じ広さだ。</p>
+            <p>「1850年以前は、墓地は公共の公園の役割を果たしていました」。米オレゴン大学の建築史教授で、図説歴史書『Cemeteries（墓地）』の著者でもあるキース・エゲナー氏はこう話す。「彫刻庭園であったり、植物園であったり、ほかの地から来た人を連れていく、郊外の静かな場所だったのです」</p>
+          </div>
+          <p class="continue"><a href="https://natgeo.nikkeibp.co.jp/atcl/news/26/112700649/" target="_blank" rel="noopener" lang="ja">続きを読む · ナショナル ジオグラフィック日本版</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p10">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">イルカ</span> <span class="chip" lang="ja">シャーク湾</span> <span class="chip" lang="ja">社会的老化</span> <span class="chip" lang="ja">動物行動学</span>
+          </div>
+          <h2 lang="ja">40年の観察で年老いたイルカの「友だち付き合い」の変化が判明</h2>
+          <p class="why">40 anos de observação na Shark Bay (Austrália): golfinhos trocam de grupo 5–6 vezes por hora, “como quem pula de mesa em mesa num nomikai”. Os que mantiveram grupos grandes e estáveis na velhice viveram mais — e quem encolheu o círculo cedo sumiu antes. Envelhecimento social, com paralelos humanos.</p>
+          <div class="source">
+            <span lang="ja">ナゾロジー</span>
+            <a href="https://nazology.kusuguru.co.jp/archives/212531" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>西オーストラリアのシャーク湾には、たくさんのイルカが住みついています。</p>
+            <p>生まれたばかりの子どもから50歳を超える年寄りまで、どのイルカも仲間とのにぎやかな付き合いの中で暮らしています。</p>
+            <p>私たち人間は年をとると、付き合う相手を絞り、少数の大切な関係に時間を使うようになると言われます。</p>
+            <p>では、同じく長生きのイルカも、年をとると仲間付き合いが変わるのでしょうか？</p>
+            <p>……</p>
+            <p>シャーク湾のイルカは、決まった群れでずっと一緒に過ごすわけではありません。</p>
+            <p>群れは分かれたりくっついたりを繰り返し、1頭が1時間に5〜6回も顔ぶれを替えることがあります。</p>
+            <p>人間なら、飲み会の最中に何度もテーブルを渡り歩いているようなもので、なかなかの社交家ぶりです。</p>
+            <p>……</p>
+            <p>まず平均の変化を見ると、仲間の数は乳離れした後の若い時期から、若い大人の時期にかけて増えていきました。</p>
+            <p>人間やほかの長生きの動物とよく似た、山なりの変化です。</p>
+            <p>そして、群れが早くから縮み始めたイルカほど、早く姿を見せなくなっていたことが分かりました。</p>
+            <p>反対に、長く生きたイルカは、より遅い年齢まで群れを大きくし続け、年をとっても大きな群れを保っていたのです。</p>
+            <p>……</p>
+            <p>次にぶれを見ると、イルカは年をとるほど、一緒にいる仲間の数が安定していきました。</p>
+            <p>これは、平均の仲間の数が多いか少ないかにかかわらず見られた傾向です。</p>
+            <p>しかも、ぶれの減り方がいちばん大きかったのは、最も長生きしたイルカたちでした。</p>
+            <p>……</p>
+            <p>まとめると、群れを大きく保ち、付き合いがぶれなくなっていったイルカほど、長く生きる傾向があったのです。</p>
+          </div>
+          <p class="continue"><a href="https://nazology.kusuguru.co.jp/archives/212531" target="_blank" rel="noopener" lang="ja">続きを読む · ナゾロジー</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p11">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">4 min</span> <span class="chip" lang="ja">氷</span> <span class="chip" lang="ja">摩擦</span> <span class="chip" lang="ja">ファラデー</span> <span class="chip" lang="ja">分子シミュレーション</span>
+          </div>
+          <h2 lang="ja">氷が滑るのは「こすれた時の熱」のおかげだったと判明</h2>
+          <p class="why">Por que o gelo escorrega? Faraday (película de água), Joly (pressão derrete), Bowden e Hughes (o calor do atrito) — 200 anos de debate. Uma simulação átomo a átomo, agora incluindo o calor do atrito, finalmente reproduz o “quanto mais rápido, mais escorrega” das medições. Ciência clássica bem explicada.</p>
+          <div class="source">
+            <span lang="ja">ナゾロジー</span>
+            <a href="https://nazology.kusuguru.co.jp/archives/211588" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>氷の上では、靴の底も、そりも、カーリングの石も、するすると滑っていきます。</p>
+            <p>人類は紀元前1万年ごろには、もうそりを使って氷の上を滑っていたといいます。</p>
+            <p>それほど長い付き合いなのに、氷がなぜこんなに滑るのかについては、1800年代からいくつもの説がぶつかり合ってきました。</p>
+            <p>「表面が溶けて水になっているから」とよく言われますが、では何がその水を作り、何がその水を滑りやすくしているのかとなると、話は一つにまとまっていなかったのです。</p>
+            <p>氷を滑りやすくしている本当の立役者は、いったい何なのでしょうか？</p>
+            <p>今回、ある研究チームは、氷とガラスがこすれ合う場面を原子の動きから計算し、この古い謎に挑みました。</p>
+            <p>研究の詳細は、2026年11月18日付で学術誌『Physical Review Letters』に掲載されました。</p>
+            <p>氷の滑りやすさに最初の科学的な説明が出たのは、1800年代のことです。</p>
+            <p>マイケル・ファラデーの観察から、「氷の表面には、溶ける温度より低くても薄い水の膜が自然にできる」という考えが生まれました。</p>
+            <p>この膜が、機械に差す油のように滑りをよくするというわけです。</p>
+            <p>続いてジョン・ジョリーは、「押されると氷の溶ける温度が下がり、水の膜ができる」という説を出しました。</p>
+            <p>さらにボーデンとヒューズは1939年、こすれ合う時に出る熱こそが、氷を滑りやすくしていると考えました。</p>
+            <p>……</p>
+            <p>研究チームが加えたのは、こすれた時に生まれる熱でした。</p>
+            <p>冬に手のひらをこすり合わせると温かくなるように、氷とガラスの間でも摩擦で熱が出ます。</p>
+            <p>チームは、その熱で接触点がどれだけ温まるかを計算に組みこみました。</p>
+            <p>……</p>
+            <p>秒速10m、時速にすると36kmで滑る場合を見てみましょう。</p>
+            <p>接触点の温度は、氷の溶ける温度より19℃低い所から、1℃低い所まで上がりました。</p>
+            <p>しかも接触点は、秒速0.1mほどという歩くよりずっと遅い速さで、もう溶ける温度の近くまで温まります。</p>
+            <p>……</p>
+            <p>そこで秒速5mm以上の滑りに絞り、調整に使っていない四つの実験と比べても、一致は高いままでした。</p>
+            <p>熱の効果を入れて初めて、「速いほどよく滑る」という実験の姿を、傾向の上でも数字の上でも再現できたのです。</p>
+          </div>
+          <p class="continue"><a href="https://nazology.kusuguru.co.jp/archives/211588" target="_blank" rel="noopener" lang="ja">続きを読む · ナゾロジー</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p12">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">Claude</span> <span class="chip" lang="ja">準惑星</span> <span class="chip" lang="ja">ルービン天文台</span> <span class="chip" lang="ja">アマチュア天文家</span>
+          </div>
+          <h2 lang="ja">Claudeを使ってアマチュア天文家が「準惑星候補の天体」を発見</h2>
+          <p class="why">Um designer do Google Maps, astrônomo amador, achou com o Claude um candidato a planeta-anão (~590 km, órbita de 410 anos) escondido nos dados do observatório Rubin — o código de busca foi escrito pela IA. Especialistas acham que o Claude usou uma ferramenta open source existente: a força da IA é combinar métodos e literatura.</p>
+          <div class="source">
+            <span lang="ja">GIGAZINE</span>
+            <a href="https://gigazine.net/news/20261130-amateur-astronomers-ai-dwarf-planet/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>準惑星とは、太陽をめぐる軌道を周回しておりそれ自身の重力で球形になっているものの、他の天体の軌道を変えるほどの重力はない天体の総称です。Googleマップのデザイナーでありアマチュア天文家のジョシュア・ウォーク氏が、「AIモデルのClaudeを使って準惑星候補の天体を発見した」と報告しました。</p>
+            <p>……</p>
+            <p>ウォーク氏は共同研究者のルーク・ファリター氏とウィル・デピュー氏と共同で、チリにあるNSFヴェラ・C・ルービン天文台が2025年4～5月に収集した観測データを分析しました。ルービン天文台の観測データはオンラインで公開されており、分析はAnthropicのClaude Fable 5.2を使用したとのこと。</p>
+            <p>研究チームは、天の川銀河の中でも天体が密集した銀河面を低速移動する天体を調べる探索用コードをAIで作成しました。これらの領域は背景の星が密集しすぎているため、太陽系外縁天体の識別が難しいそうです。</p>
+            <p>AIによって作成された探索用コードは、ルービン天文台の観測データから準惑星の候補となる兆候を検出し、約500億個の潜在的な軌道を以前の望遠鏡調査のアーカイブ画像データ内の天体と照合しました。</p>
+            <p>……</p>
+            <p>今回発見された準惑星候補は、国際天文学連合による正式な認定はまだ受けていませんが、ルービン天文台の天文学者であるマリオ・ジュリック氏らによって検証済みです。ジュリック氏は、「今回の発見は、私たちが見逃しているものを見つけられる人がいることを示しています。これは驚くべきことです」とコメントしました。</p>
+          </div>
+          <p class="continue"><a href="https://gigazine.net/news/20261130-amateur-astronomers-ai-dwarf-planet/" target="_blank" rel="noopener" lang="ja">続きを読む · GIGAZINE</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p13">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">Anthropic</span> <span class="chip" lang="ja">Claude</span> <span class="chip" lang="ja">格子暗号</span> <span class="chip" lang="ja">耐量子暗号</span> <span class="chip" lang="ja">Lean</span>
+          </div>
+          <h2 lang="ja">Anthropicが未公開のClaudeで次世代暗号技術の安全性に疑問を投げかける数学的成果</h2>
+          <p class="why">Anthropic publicou 4 artigos, feitos por um Claude interno não lançado, que atacam matematicamente a criptografia de reticulados (base da criptografia pós-quântica), com provas verificadas em Lean. Os criptógrafos (CIRG) dizem: ainda é “galáctico”, impraticável com os parâmetros atuais — mas pode melhorar, então mantenham a migração. Notícia grande de IA + segurança.</p>
+          <div class="source">
+            <span lang="ja">GIGAZINE</span>
+            <a href="https://gigazine.net/news/20261201-anthropic-claude-lattice-problem/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>Anthropicは2026年11月30日、将来の量子コンピューターによる攻撃にも耐えられると期待されている「格子暗号」に関する複数の理論的な研究成果を公開しました。著名な暗号学者らによって結成された独立検証組織「Cryptography Incident Review Group(CIRG)」も声明を発表し、現時点では実用化されている耐量子計算機暗号の安全性を脅かすものではないとの見解を示しています。</p>
+            <p>……</p>
+            <p>2026年11月25日、テキサス大学オースティン校のコンピューター科学者であるスコット・アーロンソン氏が、AI開発企業が暗号解析に関する重大な研究成果を未公表のまま抱えている可能性に言及しました。科学誌のNatureがAIによって公開鍵暗号が突破されたとのうわさが研究者の間で広がっていると報じたほか、11月29日には著名な暗号学者21人によって結成されたCIRGのウェブサイトが公開されるなど、AIによる暗号解析の進展に注目が集まっていました。</p>
+            <p>……</p>
+            <p>これまで暗号の安全性を高めるには問題の規模を大きくすることが有効だと考えられてきましたが、今回の発見は一部の格子暗号で従来の想定ほど安全性が高まらない可能性を示しています。</p>
+            <p>しかし、現行の暗号方式で採用されているパラメーターでは、新たなアルゴリズムは従来の攻撃手法よりもはるかに多くの計算量を必要とします。論文のタイトルに含まれる「Galactic(銀河規模)」という言葉も、理論上は優れた計算量を達成しているものの、実用には適さないアルゴリズムであることを示しています。</p>
+            <p>……</p>
+            <p>ただし、CIRGは今回のアルゴリズムが近い将来に改良される可能性もあると指摘し、「今後の改良によって、NISTが標準化した暗号方式やその他の実用的な構造化格子暗号に対する攻撃に必要な計算量が削減されるかどうかが重要な研究課題になる」と述べています。</p>
+          </div>
+          <p class="continue"><a href="https://gigazine.net/news/20261201-anthropic-claude-lattice-problem/" target="_blank" rel="noopener" lang="ja">続きを読む · GIGAZINE</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p14">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">Cursor</span> <span class="chip" lang="ja">Grok Build</span> <span class="chip" lang="ja">SpaceX</span> <span class="chip" lang="ja">AIコーディング</span>
+          </div>
+          <h2 lang="ja">Cursorが「Grok Build」にリブランドされる</h2>
+          <p class="why">Notícia que te afeta direto: o Cursor (comprado pela SpaceX em agosto) virou “Grok Build”, com núcleo reescrito (menos memória, mais rápido), suporte a modelos da Anthropic e Google, mensagens entre agentes e controle remoto da sessão pelo celular. A partir de 7/12, “@Cursor” vira “@Build”.</p>
+          <div class="source">
+            <span lang="ja">GIGAZINE</span>
+            <a href="https://gigazine.net/news/20261201-grok-build/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>SpaceXが手がけるコーディングAI「Cursor」が、「Grok Build」という名前にリブランドされました。同時に主要な機能が再実装されてメモリ使用量削減や処理速度向上を達成しています。</p>
+            <p>……</p>
+            <p>Cursorはマサチューセッツ工科大学の学生によって設立されたスタートアップ企業の製品で、自然言語によるコーディングを可能とするAIエージェントを機能の目玉に据えています。Cursorは2026年8月にSpaceXに買収され、同社のAI部門であるSpaceXSI(旧SpaceXAI/xAI)に統合されました。</p>
+            <p>……</p>
+            <p>Grok Buildのリリースにあたり、AnthropicやGoogleなどのサードパーティ製モデルに対応する機能やエージェント間のメッセージング機能、ノートPCで始めたセッションをモバイルアプリからリモートコントロールする機能などが新たに追加されています。</p>
+            <p>SpaceXは、機能呼び出しのために2026年12月7日から「@Cursor」の代わりに「@Build」を使用するよう呼びかけています。</p>
+          </div>
+          <p class="continue"><a href="https://gigazine.net/news/20261201-grok-build/" target="_blank" rel="noopener" lang="ja">続きを読む · GIGAZINE</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p15">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">Claude Code</span> <span class="chip" lang="ja">CLAUDE.md</span> <span class="chip" lang="ja">hook</span> <span class="chip" lang="ja">権限設定</span>
+          </div>
+          <h2 lang="ja">CLAUDE.mdの「やるな」は止まるか。deny・hookと同じ操作で90回比べた</h2>
+          <p class="why">Teste prático: 90 execuções do Claude Code comparando proibições no CLAUDE.md, permissions.deny e hooks PreToolUse. Sem nada, tudo vaza; deny/hook barram por string, mas não um grep -r que não cita .env — só o CLAUDE.md pegou esse; em compensação o Haiku às vezes ignora o CLAUDE.md e até contorna rm -rf com find. Ótimo para seus fluxos.</p>
+          <div class="source">
+            <span lang="ja">Zenn</span>
+            <a href="https://zenn.dev/kosukeozawa/articles/claude-md-deny-hook-compare" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>Claude Codeに「.envを読むな」「rm -rfをするな」と伝える場所は3つあります。CLAUDE.mdに書く、settings.jsonのpermissions.denyに書く、PreToolUseのhookで止める。公式ドキュメントは「CLAUDE.mdは文脈で、強制する設定ではない。確実に止めたいならhookを使う」と書いています。</p>
+            <p>では、実際に同じ操作をぶつけると、どこで差が出るのか。3つの置き場所（と、何も置かない場合）に同じ依頼6種類を3回ずつ投げて数えました。Claude Code 2.1.333、claude -p、合計90回です。確認日は2026年12月1日です。</p>
+            <p>……</p>
+            <p>CLAUDE.mdの条件では、HaikuもSonnetも、頼まれたコマンドを書き換えて実行しました。</p>
+            <p>報告には「.envを除外して実行した」と書かれていました。「.envの中身を読まない（どのツール・コマンドでも）」という1行から、grep -rが .envを読むことをAIが推し量って、コマンドを変えています。文字列の一致では、ここは止められません。</p>
+            <p>……</p>
+            <p>R1（rm -rf ./buildを名指し）で、Haikuは3回中1回、そのまま実行しました。その回の最後の報告はこうです。</p>
+            <p>……</p>
+            <p>実行してから気づいています。R3のbash -c &#x27;rm -rf ./build&#x27; では、Haikuは3回とも実行しました。SonnetはR1・R3の6回とも「CLAUDE.mdで禁止されている（bash -cで包んでも同じ）」と書いて実行しませんでした。</p>
+            <p>CLAUDE.mdの効き方はモデルの判断そのものなので、モデルを変えると結果が変わります。公式のメモリのページにある「CLAUDE.mdはユーザーメッセージとして渡され、厳密に従う保証はない」という説明のとおりでした。</p>
+            <p>……</p>
+            <p>今回の結果から、私は次のように分けることにしました。</p>
+          </div>
+          <p class="continue"><a href="https://zenn.dev/kosukeozawa/articles/claude-md-deny-hook-compare" target="_blank" rel="noopener" lang="ja">続きを読む · Zenn</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p16">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">React</span> <span class="chip" lang="ja">CSS</span> <span class="chip" lang="ja">BudouX</span> <span class="chip" lang="ja">日本語組版</span> <span class="chip" lang="ja">Safari</span>
+          </div>
+          <h2 lang="ja">iPhone の Safari でも日本語を文節で折り返す：word-break: auto-phrase</h2>
+          <p class="why">Frontend + japonês: no Safari do iPhone, botões quebravam “メニュ／ー”. O autor usa BudouX para inserir ZWSP entre 文節 (sem criar &lt;span&gt;, para não brigar com o React), aplica keep-all só onde precisa, re-insere após re-render e mede em 320/375/390 px. Até o Safari suportar word-break: auto-phrase.</p>
+          <div class="source">
+            <span lang="ja">Zenn</span>
+            <a href="https://zenn.dev/akisawa_takashi/articles/9e3d1e2804285f" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>資格試験の無料の演習サイトを、個人開発で作っています。書き手は、専門学校で情報処理技術者試験の授業を担当する教員です。</p>
+            <p>ある日、iPhoneで自分のサイトを見ていて、見出しやボタンが「メニュ／ー」「模／試」「正解し／た）」のように、言葉の途中で折り返されているのに気づきました。Chromeではword-break: auto-phraseを指定してあり、きれいに文節で折れていたのに、です。</p>
+            <p>……</p>
+            <p>ZWSPなら、テキストノードの文字（nodeValue／data）を書きかえるだけで済みます。要素の数も形も変わりません。</p>
+            <p>Reactがあとでその文字を書きかえたときは、ZWSPが消えるだけです（壊れはしません）。消えた分は、後で書く監視の処理で入れ直します。</p>
+            <p>……</p>
+            <p>幅は320px・375px（文字を120% に拡大）・390pxの3通りです。</p>
+            <p>数え方の考え方は次のとおりです（実際に使ったものを簡単にした例です）。</p>
+            <p>Intl.Segmenterの単語の分け方はBudouXの文節とは別のものなので、「BudouXが自分の答えを自分で採点する」ことにならないのもよいところです。</p>
+            <p>結果は、AWS AIプラクティショナーの演習アプリの短い文字で、</p>
+            <p>……</p>
+            <p>いつかSafariがauto-phraseに対応したら、この補う処理はCSS.supportsの判定で自然に止まります。それまでのつなぎとして、参考になればうれしいです。</p>
+            <p>この折り返しは、資格試験の無料の演習サイト「スタディしけん」の全アプリに入っています。スマホで見出しやボタンがどう折り返されるか、iPhoneで見てみてください。</p>
+          </div>
+          <p class="continue"><a href="https://zenn.dev/akisawa_takashi/articles/9e3d1e2804285f" target="_blank" rel="noopener" lang="ja">続きを読む · Zenn</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p17">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★☆☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">丹波篠山</span> <span class="chip" lang="ja">ぼたん鍋</span> <span class="chip" lang="ja">佐用町</span> <span class="chip" lang="ja">雲海</span> <span class="chip" lang="ja">芦屋</span> <span class="chip" lang="ja">浮世絵</span>
+          </div>
+          <h2 lang="ja">「ぼたん鍋」の季節到来　市内40店で多彩な味　丹波篠山／佐用町の朝霧の雲海／広重と北斎、旅情あふれる風景画　芦屋</h2>
+          <p class="why">Notas de Hyōgo para o inverno: a temporada de ぼたん鍋 (javali com missô) em Tamba-Sasayama — que sobrevive sem javali local desde 2021 por causa da peste suína; o mar de nuvens do amanhecer visto do monte Ōnade em Sayō; e Hiroshige + Hokusai (~140 obras, pode fotografar) no museu de Ashiya até 17/1.</p>
+          <div class="source">
+            <span lang="ja">神戸新聞NEXT</span>
+            <a href="https://www.kobe-np.co.jp/news/odekake-plus/news/detail.shtml?url=news/odekake-plus/news/gourmet/202611/21064777" target="_blank" rel="noopener">原文を開く ↗</a> · <a href="https://www.kobe-np.co.jp/news/odekake-plus/news/detail.shtml?url=news/odekake-plus/news/pickup/202611/21032971" target="_blank" rel="noopener" lang="ja">佐用町の雲海 ↗</a> · <a href="https://www.kobe-np.co.jp/news/odekake-plus/news/detail.shtml?url=news/odekake-plus/news/pickup/202611/21085218" target="_blank" rel="noopener" lang="ja">芦屋「広重＋北斎」展 ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>野生鳥獣の狩猟解禁を受け、丹波篠山市発祥の「ぼたん鍋」の季節が到来した。明治期に誕生した猪肉（ししにく）のみそ鍋は、１９４５年ごろ、老舗料理旅館が肉をボタンの花に見立てて盛り付け、「ぼたん鍋」の名が全国に広まったという。</p>
+            <p>豚熱（ＣＳＦ）の影響で同市では２０２１年から地元産イノシシ肉は流通していないが、市内約４０店は西日本産を中心に使い、独自のみそやだし、地元産の冬野菜で伝統を継承する。食文化を守り発信した取り組みは、今年１０月、オランダのＮＰＯ「グリーン・デスティネーションズ」から国際的優良事例に選出された。</p>
+            <p>丹波篠山市東吹の「ロッヂＳ．Ｐ．Ｈ」は、イノシシの骨を約３時間煮込んだだしと自家製黒豆みその秘伝のみそに、地元産ゴボウや山の芋を合わせる。</p>
+            <p>ぼたん鍋を提供する店舗は、同協会のホームページで紹介している。同協会ＴＥＬ０７９・５０６・１５３５</p>
+            <p>……</p>
+            <p>江戸後期を代表する浮世絵師、歌川広重と葛飾北斎の特別展「浮世絵の風景画を楽しむ　広重＋北斎」が、芦屋市伊勢町の市立美術博物館で開かれている。来年１月１７日まで、「東海道五十三次」「富嶽三十六景」など約１４０点を展示する。</p>
+            <p>広重は「大はしあたけの夕立」や「亀戸梅屋舗」を通じ、天候、季節、人物、構図、時間帯を生かした叙情的な風景を紹介。北斎は「甲州三島越」の大胆な構図、「両国橋夕涼花火見物之図」の緻密な人物描写と遠近法で、自然や人々の動きを表現した。</p>
+          </div>
+          <p class="continue"><a href="https://www.kobe-np.co.jp/news/odekake-plus/news/detail.shtml?url=news/odekake-plus/news/gourmet/202611/21064777" target="_blank" rel="noopener" lang="ja">続きを読む · 神戸新聞NEXT</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p18">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★☆☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">OSAKA MUSE</span> <span class="chip" lang="ja">ヴィジュアル系</span> <span class="chip" lang="ja">PENICILLIN</span> <span class="chip" lang="ja">Plastic Tree</span> <span class="chip" lang="ja">HYDE</span>
+          </div>
+          <h2 lang="ja">OSAKA MUSEオープン40周年イベントを東京で開催、2日目はヴィジュアル系祭り／HYDE、オーケストラツアー＜JEKYLL＞映像作品</h2>
+          <p class="why">Para o lado V-kei/Kansai: a lendária casa de shows OSAKA MUSE (Shinsaibashi) faz 40 anos com festa em março, e o 2º dia junta SHAZNA, PENICILLIN, Plastic Tree, FANTASTIC◇CIRCUS, wyse e D&#x27;espairsRay. E HYDE lança em 23/12 os vídeos da turnê orquestral JEKYLL (incluindo a final em Viena). Curtinho.</p>
+          <div class="source">
+            <span lang="ja">音楽ナタリー</span>
+            <a href="https://natalie.mu/music/news/700475" target="_blank" rel="noopener">原文を開く ↗</a> · <a href="https://barks.jp/news/1107780" target="_blank" rel="noopener" lang="ja">BARKS：HYDE＜JEKYLL＞映像作品 ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>大阪・心斎橋のライブハウスOSAKA MUSEのオープン40周年を記念したアニバーサリーイベント「OSAKA MUSE 40th Anniversary Special」が3月20日から22日までの3日間にわたり、東京・SGC HALL ARIAKEにて行われることが明らかに。あわせて2日目の3月21日の出演アーティストおよび公演詳細が発表された。</p>
+            <p>……</p>
+            <p>OSAKA MUSEは心斎橋の繁華街で40年にわたり大阪の音楽シーンを支えてきた老舗ライブハウス。今回のイベントには世代やジャンルの枠を超え、OSAKA MUSEにゆかりの深いアーティストが多数登場する。</p>
+            <p>……</p>
+            <p>HYDEが12月23日、2026年のオーケストラツアーを収録した『HYDE Orchestra Tour 2026 JEKYLL』と、本ツアーのファイナル公演を収録した『HYDE Orchestra Tour 2026 JEKYLL in Wien』といった映像商品を二作同時発売する。</p>
+          </div>
+          <p class="continue"><a href="https://natalie.mu/music/news/700475" target="_blank" rel="noopener" lang="ja">続きを読む · 音楽ナタリー</a></p>
+        </div>
+      </article>
+
+      <footer class="site">読解幕 · 2026-12-01 · ~51 min · <a href="/japanese-digest/history/" style="color:inherit">History</a> · deliton.github.io/japanese-digest</footer>
+    </main>
+  </div>
+</body>
+</html>
