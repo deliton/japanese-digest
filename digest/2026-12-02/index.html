@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>読解幕 · 2026-12-02 · Japanese Digest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@400;600;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #0a0a0a;
+      --bg-2: #121212;
+      --bg-card: #161616;
+      --ink: #f5f5f5;
+      --ink-dim: #a8a29a;
+      --ink-mute: #6b6560;
+      --shu: #c41e3a;
+      --shu-hot: #e11d48;
+      --shu-deep: #8b1228;
+      --gold: #d4a017;
+      --gold-soft: #c9a227;
+      --white: #fafafa;
+      --line: #2a2a2a;
+      --line-hot: rgba(196, 30, 58, 0.45);
+      --measure: 42rem;
+      --radius: 4px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .stage-bar {
+      height: 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--shu) 0 48px,
+        var(--white) 48px 56px,
+        #111 56px 64px,
+        var(--gold) 64px 72px,
+        #111 72px 88px
+      );
+    }
+
+    .wrap {
+      width: min(100% - 2rem, 74rem);
+      margin: 0 auto;
+      padding: 2rem 0 4.5rem;
+      display: grid;
+      grid-template-columns: 15.5rem 1fr;
+      gap: 2.75rem;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .wrap { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 1.25rem; }
+      .sidebar { position: static !important; }
+    }
+
+    .sidebar { position: sticky; top: 1.25rem; }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 0.55rem;
+      margin: 0 0 0.35rem;
+    }
+    .brand-mark {
+      font-family: "Shippori Mincho", "Noto Serif JP", serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      line-height: 1;
+    }
+    .brand-mark em {
+      font-style: normal;
+      color: var(--shu);
+    }
+    .brand-sub {
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .meta {
+      color: var(--ink-mute);
+      font-size: 0.8rem;
+      margin: 0 0 1.25rem;
+    }
+
+    .stat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.35rem;
+    }
+    .stat {
+      border: 1px solid var(--line);
+      background: var(--bg-2);
+      padding: 0.32rem 0.65rem;
+      font-size: 0.72rem;
+      color: var(--ink-dim);
+      border-radius: var(--radius);
+    }
+    .stat strong { color: var(--white); font-weight: 700; }
+    .stat.hot {
+      border-color: var(--shu);
+      color: var(--shu-hot);
+      background: rgba(196, 30, 58, 0.1);
+    }
+
+    .toc {
+      border: 1px solid var(--line);
+      background: var(--bg-2);
+      padding: 0.85rem 0.9rem 0.95rem;
+      border-radius: var(--radius);
+    }
+    .toc h2 {
+      margin: 0 0 0.65rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      font-weight: 800;
+    }
+    .toc ol { list-style: none; margin: 0; padding: 0; }
+    .toc li { margin: 0; }
+    .toc a {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: var(--ink-dim);
+      font-size: 0.82rem;
+      padding: 0.38rem 0.2rem;
+      border-bottom: 1px solid transparent;
+    }
+    .toc a:hover { color: var(--white); border-bottom-color: var(--line-hot); }
+    .toc .t-title { font-weight: 600; }
+    .toc .t-min { color: var(--gold); font-size: 0.72rem; font-weight: 700; flex-shrink: 0; }
+
+    .main { max-width: var(--measure); }
+
+    .digest-banner {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      background: #141014;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--shu);
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.78rem;
+      color: var(--ink-dim);
+      line-height: 1.55;
+    }
+    .digest-banner .tag {
+      flex-shrink: 0;
+      background: var(--shu);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      padding: 0.28rem 0.5rem;
+      border-radius: var(--radius);
+    }
+
+    .hero {
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 4.5rem;
+      height: 2px;
+      background: var(--shu);
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--shu-hot);
+      font-weight: 800;
+      margin-bottom: 0.85rem;
+    }
+    .kicker::before {
+      content: "◆";
+      font-size: 0.55rem;
+      color: var(--gold);
+    }
+    .hero h1 {
+      font-family: "Shippori Mincho", "Noto Serif JP", serif;
+      font-size: clamp(1.85rem, 4vw, 2.55rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0 0 0.75rem;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--ink-dim);
+      font-size: 0.98rem;
+      max-width: 36rem;
+    }
+
+    article.piece {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    article.piece::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--shu) 0%, var(--shu) 35%, var(--gold) 35%, var(--gold) 42%, transparent 42%);
+    }
+
+    .piece-inner { padding: 1.6rem 1.55rem 1.35rem; }
+
+    .piece-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.85rem;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      background: #111;
+      color: var(--ink-dim);
+      padding: 0.22rem 0.6rem;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border-radius: var(--radius);
+    }
+    .chip.interest {
+      border-color: var(--shu);
+      color: var(--shu-hot);
+      background: rgba(196, 30, 58, 0.12);
+    }
+    .chip.mins {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: transparent;
+    }
+
+    .piece h2 {
+      font-family: "Noto Serif JP", "Shippori Mincho", "Yu Mincho", serif;
+      font-size: 1.38rem;
+      font-weight: 700;
+      line-height: 1.5;
+      margin: 0 0 0.6rem;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+
+    .why {
+      margin: 0 0 1rem;
+      color: var(--ink-dim);
+      font-size: 0.9rem;
+      border-left: 2px solid var(--gold);
+      padding-left: 0.85rem;
+    }
+
+    .source {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.1rem;
+      font-size: 0.76rem;
+      color: var(--ink-mute);
+      margin-bottom: 1.25rem;
+    }
+    .source a {
+      color: var(--shu-hot);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .source a:hover { color: var(--gold); }
+
+    .ja {
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      font-size: 1.08rem;
+      line-height: 2;
+      letter-spacing: 0.03em;
+      color: #ebe7e1;
+    }
+    .ja p { margin: 0 0 1.15em; }
+    .ja p:last-child { margin-bottom: 0; }
+
+    .continue {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.86rem;
+    }
+    .continue a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border-bottom: 2px solid var(--shu);
+      padding-bottom: 0.1rem;
+    }
+    .continue a:hover {
+      color: var(--shu-hot);
+      border-bottom-color: var(--gold);
+    }
+
+    footer.site {
+      max-width: var(--measure);
+      margin-top: 1.75rem;
+      color: var(--ink-mute);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    footer.site::before {
+      content: "";
+      width: 1.25rem;
+      height: 2px;
+      background: var(--shu);
+    }
+
+  
+    .excerpt-label { font-size: 0.66rem; letter-spacing: 0.18em; color: var(--gold); font-weight: 800; margin: 0 0 0.6rem; }
+    .brand-sub a, .stat a { color: var(--gold); text-decoration: none; }
+    .toc .t-min { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <div class="stage-bar" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" lang="ja">読解<em>幕</em></span>
+      </div>
+      <p class="brand-sub">Kabuki Digest · <a href="/japanese-digest/history/">History</a></p>
+      <p class="meta">2026-12-02 · America/Sao_Paulo</p>
+      <div class="stat-row">
+        <span class="stat"><strong>51</strong> min</span>
+        <span class="stat"><strong>18</strong> pieces</span>
+        <span class="stat"><strong>~13,000</strong> 字</span>
+        <span class="stat"><a href="/japanese-digest/history/">History</a></span>
+      </div>
+
+      <nav class="toc" aria-label="Índice">
+        <h2 lang="ja">本日の演目</h2>
+        <ol>
+          <li>
+            <a href="#p1">
+              <span class="t-title" lang="ja">200人の「女鉄砲隊」で家康から1万石を勝ち取った女大名・池田せん</span>
+              <span class="t-min">4′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p2">
+              <span class="t-title" lang="ja">本能寺も関ヶ原も乗り越え「8人の主君」を渡り歩いた武将・牧野成里</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p3">
+              <span class="t-title" lang="ja">新選組で唯一、女性問題で切腹した組長――播磨出身の柔術家・松原忠司</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p4">
+              <span class="t-title" lang="ja">名門・守護大名はなぜ戦国時代に没落したのか（斯波×朝倉の掛け合い付き）</span>
+              <span class="t-min">4′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p5">
+              <span class="t-title" lang="ja">1800年前の中国にもベッドがあった？劉備・曹操・呂布が寝室に招いた男たち</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p6">
+              <span class="t-title" lang="ja">世界最強クラスの軍事大国ソ連は、なぜ崩壊したのか――35年前の12月</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p7">
+              <span class="t-title" lang="ja">日本本土を爆撃したテニアンの飛行場が、80年ぶりに甦る理由</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p8">
+              <span class="t-title" lang="ja">F-16とF-2の水平尾翼はなぜ「切り落とし」なのか</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p9">
+              <span class="t-title" lang="ja">関西の乗りもの便り――「山陽ブルー」の新こだま、大みそかの夜行「ひのとり」、有馬温泉の人工心臓対応客室</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p10">
+              <span class="t-title" lang="ja">「最古の陸の住人」にエラの骨――トカゲ似の古代動物は水中で暮らしていた</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p11">
+              <span class="t-title" lang="ja">核融合の44年越しの謎――燃料が急に冷めにくくなる「Hモード」の正体</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p12">
+              <span class="t-title" lang="ja">家の中に約2100種の野生生物――1位と2位は日本でもおなじみの虫</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p13">
+              <span class="t-title" lang="ja">言葉は脳のどこで生まれるのか――ウェルニッケを悩ませた150年の謎</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p14">
+              <span class="t-title" lang="ja">Anthropicが次世代AIの学習を6週間以上延期、アモデイCEOの「5大原則」</span>
+              <span class="t-min">4′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p15">
+              <span class="t-title" lang="ja">「ボーダーランズ3」のミニゲームで、プレイヤーが腸の病気に関わる細菌を特定</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p16">
+              <span class="t-title" lang="ja">AI Slop登壇を、温かく見守ると状況が良くなるのだろうか</span>
+              <span class="t-min">4′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p17">
+              <span class="t-title" lang="ja">Claude Codeに「キーワード→ファイルパス」マップを渡したら25秒→8秒</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p18">
+              <span class="t-title" lang="ja">L&#x27;Arc-en-Ciel、約2年ぶりの新曲「総天然色」／SOPHIA×La&#x27;cryma ChristiがOSAKA MUSE40周年で初共演</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <div class="digest-banner">
+        <span class="tag">TRIAGE</span>
+        <span>Destaque: as mulheres-arcabuzeiras de Ikeda Sen e o “currículo” de 8 senhores (Japaaan); o diálogo Shiba × Asakura sobre o fim dos shugo (草の実堂). História: Matsubara Chūji, de Ono/Hyōgo (Japaaan); camas dos Três Reinos e os 35 anos do fim da URSS (草の実堂). Trens/aviação: Tinian, o estabilizador do F-16/F-2, kodama Sanyo Blue + Hinotori noturno (乗りもの/神戸新聞). Ciência: Westlothiana e fusão modo H (ナゾロジー); 2.100 espécies em casa (カラパイア); Wernicke (NatGeo). IA: Anthropic adia treino + 5 princípios, Borderlands 3 (GIGAZINE); AI Slop e mapa de arquivos p/ Claude Code (Zenn). Música: L’Arc “総天然色” + OSAKA MUSE (BARKS). Pontos fracos: BUSHOO hoje só tinha taiga/audiência (nada usado); 神戸新聞 com paywall, então Hyōgo virou notas curtas (nada de imóveis/vistos); NatGeo só o trecho aberto. Música: nada novo de BABYMETAL/DIR EN GREY/BAND-MAID/Aimer/HYDE solo; OSAKA MUSE repete tema de ontem (agora o DAY3). Cortados: política (APEC, Saitō, ministros), acidentes/crimes/vazamentos de dados, fofoca, morte de Buffett, a maldição egípcia da ナゾロジー (tema repetido) e a Voyager 1 “1 dia-luz” (já lida em 19/11).</span>
+      </div>
+
+      <header class="hero">
+        <div class="kicker">Daily curated reading</div>
+        <h1 lang="ja">200人の女鉄砲隊で家康から1万石、8人の主君を渡り歩いた武将、女性問題で切腹した新選組組長、守護大名はなぜ没落したか、三国志の英雄たちのベッド、ソ連崩壊から35年、テニアン飛行場の復活、F-16の切り落とされた尾翼、山陽ブルーのこだまと夜行ひのとり、エラを持っていた「最古の陸の住人」、核融合Hモードの謎、家の中の2100種、ウェルニッケの謎、Anthropicの学習延期と5原則、ボーダーランズ3と腸内細菌、AI Slop登壇、Claude Codeのファイルパスマップ、ラルク「総天然色」</h1>
+        <p lang="ja">今日の幕開けは、跡継ぎを失った城で侍女200人に鉄砲を持たせ、徳川家康から1万石を引き出した女大名・池田せん。続いて、8人の主君に仕えて生き延びた牧野成里、播磨・小野出身で新選組唯一の「女性問題で切腹」となった松原忠司、そして斯波と朝倉の掛け合いで読む守護大名の没落。世界史からは、劉備・曹操・呂布の寝室事情と、35年前の12月に消えたソ連。乗りものでは、B-29の基地だったテニアン飛行場の復活、F-16とF-2の尾翼の謎、関西の新しいこだまと大みそかの「ひのとり」。科学では、エラの骨が見つかった「最古の陸の住人」、核融合のHモード、家の中の約2100種、ウェルニッケ野の謎。AIでは、Anthropicの学習延期と5つの原則、ゲームで見つかった腸内細菌、AI Slop登壇をめぐる考察、Claude Codeのファイルパスマップ。最後はL’Arc-en-Cielの新曲「総天然色」とOSAKA MUSE40周年。約51分の読解です。</p>
+      </header>
+
+      <article class="piece" id="p1">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">4 min</span> <span class="chip" lang="ja">池田せん</span> <span class="chip" lang="ja">女鉄砲隊</span> <span class="chip" lang="ja">中村一忠</span> <span class="chip" lang="ja">徳川家康</span> <span class="chip" lang="ja">米子城</span>
+          </div>
+          <h2 lang="ja">男たちは頼りない！たった200名の「女鉄砲隊」を結成し徳川家康から1万石を勝ち取った女大名・池田せん</h2>
+          <p class="why">A melhor história do dia: viúva de Mori Nagayoshi e mãe de um daimyō que morreu aos 20 sem herdeiro, Ikeda Sen armou as 200 damas do castelo com arcabuzes para negociar com Ieyasu — e arrancou 10.000 koku de “pensão”. Ieyasu: “あっぱれ！”. Vocabulário ótimo de 御家取り潰し e 堪忍分.</p>
+          <div class="source">
+            <span lang="ja">Japaaan（ジャパーン）</span>
+            <a href="https://mag.japaaan.com/archives/296995" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>大名と言えば、織田信長や豊臣秀吉など、戦上手な武将を連想してしまいます。</p>
+            <p>しかし、戦国の世には”たった200人の女鉄砲隊を率いて徳川家康から1万石を奪った女大名”がいたのです。</p>
+            <p>今回は、戦国の世を下剋上で這い上がった女大名「池田せん」について紹介します。</p>
+            <p>……</p>
+            <p>池田せんは、織田信長の乳兄弟・池田恒興の娘として誕生。織田家臣の森長可と結婚し、息子の森玄蕃と娘のおこうを授かっています。</p>
+            <p>夫・森長可とも仲睦まじく、幸せな家庭を築いていました。しかし、1584年「小牧・長久手の戦い」で、父・池田恒興と夫・森長可が討死。</p>
+            <p>それでも池田せんは、幼い子供たちを抱えていたこともあり、悲しんでばかりいられませんでした。そして周囲からの勧めで、中村一氏との再婚を決意します。</p>
+            <p>再婚した池田せんは、1590年に息子・中村一忠を授かります。その後、夫の中村一氏は関ヶ原の戦より前に病死。</p>
+            <p>11歳だった中村一忠が、初陣した関ヶ原の戦で活躍しました。その功績が認められ、伯耆国（鳥取県西部）に17万5,000石の領地を授かり、大名となります。</p>
+            <p>池田せんはすぐに出家し、安御院となって息子・中村一忠の庇護下で隠居していました。</p>
+            <p>関ヶ原の戦いから10年が経ち、再び平穏が訪れたと思った矢先のことです。息子・中村一忠が、20歳という若さで急死。</p>
+            <p>中村一忠には跡継ぎがいなかったため、徳川幕府に所領の没収と御家取り潰しを言い渡されてしまいます。</p>
+            <p>御家取り潰しとなると、家臣全員が路頭に迷うことになります。</p>
+            <p>早々に抵抗を諦めた家臣とは対照的だったのが、池田せん。</p>
+            <p>男たちが頼りないからと、城にいた侍女200名全員に鉄砲を持たせ、女鉄砲隊を結成。</p>
+            <p>たった200人で戦っても勝ち目がないことは分かっていましたが、武力抵抗の意志を見せることで、城を取り上げられたあとの生活費「堪忍分」を少しでも多くもらおうとしたのです。</p>
+            <p>徳川家康の命でやってきた使者たちは、鉄砲を携えた200人の侍女や城内のあちこちで鳴り響く銃声を不気味がりました。</p>
+            <p>池田せんは、そんな使者に「決して、城内に立て籠もって将軍様へ楯突こうなどとは思っておりません」とわざとらしく脅したと言います。</p>
+            <p>使者を通してこのことを知った徳川家康は、「あっぱれ！堪忍分として一万石を譲ってやろう」と城を明け渡したのでした。</p>
+          </div>
+          <p class="continue"><a href="https://mag.japaaan.com/archives/296995" target="_blank" rel="noopener" lang="ja">続きを読む · Japaaan（ジャパーン）</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p2">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">牧野成里</span> <span class="chip" lang="ja">戦国時代</span> <span class="chip" lang="ja">石田三成</span> <span class="chip" lang="ja">豊臣秀次</span> <span class="chip" lang="ja">転職</span>
+          </div>
+          <h2 lang="ja">戦国屈指の転職キャリア！本能寺も関ヶ原も乗り越え「8人の主君」を渡り歩いた武将・牧野成里の生存術</h2>
+          <p class="why">Carreira “CLT do Sengoku”: Makino Shigesato serviu 8 senhores de 7 casas (Takigawa, Nobukatsu, Hasegawa, Hidetsugu, Mitsunari, Ikeda, Ieyasu, Hidetada) — quase todos caíram logo depois que ele chegava — e ainda morreu tranquilo aos 59. Leitura leve, com o ditado 七度牢人して一人前.</p>
+          <div class="source">
+            <span lang="ja">Japaaan（ジャパーン）</span>
+            <a href="https://mag.japaaan.com/archives/296637" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>よく「奉公人は七度（ななたび）牢人して≒主君を変えて初めて一人前」などと言いますが、転職を重ねるのは一度でもなかなか大変なものです。</p>
+            <p>今回は戦国時代に活躍した牧野成里（まきのしげさと）を紹介。果たして彼は、どんなキャリアを重ねたのでしょうか。</p>
+            <p>……</p>
+            <p>敵地の真っ只中で大将を失った成里は、秀吉の指示で長谷川隊の指揮をとり、何とか生還を果たしました。</p>
+            <p>この武功を評価されて、今度は秀吉の甥である豊臣秀次に仕えます。若江八人衆の一人として活躍したものの、文禄4年（1595年）に秀次は切腹させられてしまいます。</p>
+            <p>……</p>
+            <p>つくづく主君に縁のない成里は、今度は豊臣重臣の石田三成に仕えました。</p>
+            <p>しかし三成は慶長5年（1600年）に徳川家康と争った関ヶ原の戦いで敗死してしまい、成里は池田輝政（池田恒興次男）に匿われます。</p>
+            <p>やがて慶長8年（1603年）に恩赦が出ると武勇名高い成里は家康に召し出され、旗本として仕えました。</p>
+            <p>2年後の慶長10年（1605年）に家康が嫡男の徳川秀忠に家督と征夷大将軍の地位を譲ると、成里も秀忠に仕えます。</p>
+            <p>そして慶長19年（1614年）4月20日、成里は59歳で世を去ったのでした。</p>
+            <p>今回は主君を次々と変えながら戦国乱世を生き抜いた牧野成里について、その生涯をたどりました。</p>
+            <p>滝川一益→織田信雄→長谷川秀一→豊臣秀次→石田三成→池田輝政→徳川家康→徳川秀忠と8人7家の主君に仕えたキャリアの持ち主は、そうそういないのではないでしょうか。</p>
+            <p>あまり戦国作品には登場しないマイナー武将となっていますが、石田三成が主人公となる大河ドラマ「三成のうた」では出番があるのか、気になりますね。</p>
+          </div>
+          <p class="continue"><a href="https://mag.japaaan.com/archives/296637" target="_blank" rel="noopener" lang="ja">続きを読む · Japaaan（ジャパーン）</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p3">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">新選組</span> <span class="chip" lang="ja">松原忠司</span> <span class="chip" lang="ja">柔術</span> <span class="chip" lang="ja">播磨</span> <span class="chip" lang="ja">幕末</span>
+          </div>
+          <h2 lang="ja">不器用な男の末路！幕末「新選組」の中で唯一、女性問題で切腹した組長・松原忠司の不可解な最期</h2>
+          <p class="why">Ligação com Hyōgo: Matsubara Chūji, de Ono (Harima), era mestre de jūjutsu, apelidado “今弁慶” e famoso pela gentileza — mas virou o único capitão do Shinsengumi a fazer seppuku por causa de mulher: acolheu a viúva de um rōnin que ele mesmo matou, sobreviveu ao seppuku e acabou num 心中 com ela.</p>
+          <div class="source">
+            <span lang="ja">Japaaan（ジャパーン）</span>
+            <a href="https://mag.japaaan.com/archives/296033" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>そして、新選組の10個ある組の中には剣術ではなく柔術で組長になった人物もいました。その人物は柔術師範頭で4番組組長の松原忠司 (まつばらちゅうじ)です。</p>
+            <p>……</p>
+            <p>播磨国小野藩(現在の兵庫県小野市)出身の忠司は安政4年(1856)に小野藩から退去命令が出てしまいます。理由ははっきりしておらず、退去後は大坂で過ごしていました。</p>
+            <p>……</p>
+            <p>忠司も壬生浪士組の一員としてこの事件に出動します。その時のいで立ちが坊主頭に白い鉢巻きで大薙刀を構えていたので「今弁慶」と呼ばれていました。</p>
+            <p>このような格好しているので見た目的に怖そうなイメージがあると思いますが、「親切者は山南と松原」の言葉が残っているくらい温厚な性格でした。</p>
+            <p>……</p>
+            <p>慶応元年(1865)3月に組長に任命された忠司でしたが、その年の6月には平隊士に降格しています。この原因は諸説ありますが、特に有名なのが女性との心中です。</p>
+            <p>これは酒に酔った忠司が浪人と口論になり殺害した浪人の妻の面倒を見ていることを上層部に見つかってしまうという内容です。そのことで責任を取る形で切腹をした忠司でしたが、運悪く切腹できずに生き残ってしまいます。</p>
+            <p>生き残っても上層部の信頼を失った忠司は平隊士に降格してしまい、ついには慶応元年(1865)の9月に浪人の妻と共に心中してしまいます。これは「壬生心中」と呼ばれています。</p>
+            <p>……</p>
+            <p>道場主であり、温厚な性格で隊士たちから人気だったと思われる松原忠司。真面目なイメージがある忠司は真面目だからこそ女性と関係を持ってしまったのではないかと思います。</p>
+            <p>こうしてみると忠司が不器用な人間でもあったことが少なからずわかりますね。</p>
+          </div>
+          <p class="continue"><a href="https://mag.japaaan.com/archives/296033" target="_blank" rel="noopener" lang="ja">続きを読む · Japaaan（ジャパーン）</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p4">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">4 min</span> <span class="chip" lang="ja">守護大名</span> <span class="chip" lang="ja">応仁の乱</span> <span class="chip" lang="ja">朝倉孝景</span> <span class="chip" lang="ja">斯波氏</span> <span class="chip" lang="ja">下剋上</span>
+          </div>
+          <h2 lang="ja">なぜ室町幕府を支えた名門・守護大名は戦国時代に没落したのか？生き残った家との違い</h2>
+          <p class="why">Por que clãs nobres como Shiba e Hatakeyama sumiram no Sengoku enquanto Takeda e Shimazu cresceram? Porque moravam em Kyoto e deixavam o domínio com 守護代 e 国人. E o bônus: um diálogo cômico em dialeto entre Shiba e Asakura Takakage (“留守番に国を取られてたまるか！”). Ótimo para ouvir 下剋上 na prática.</p>
+          <div class="source">
+            <span lang="ja">草の実堂</span>
+            <a href="https://kusanomido.com/study/history/japan/sengoku/137255/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>織田信長のように広大な領国を支配した大名から、中小規模の領国を治める大名まで、各地に数多くの武将たちが割拠していた。</p>
+            <p>そのなかで室町幕府の地方支配を担い、政治や軍事の中枢にいた守護大名のなかにも、かつての勢力を失い、没落していった家があった。一方、武田氏や今川氏のように、守護大名から有力な戦国大名へと発展した家もあった。</p>
+            <p>……</p>
+            <p>守護代とは守護の職務を代行する家臣で、国人領主は地域に土地や武力を持ち、独自の勢力を維持していた在地領主を指す。</p>
+            <p>つまり守護大名が国の守護職を持っていたとしても、国内の土地や武士たちを完全に掌握していたわけではなかったのである。</p>
+            <p>……</p>
+            <p>その大きな転機となったのが、1467年に始まる応仁の乱である。</p>
+            <p>応仁の乱では、守護大名同士が東西両軍に分かれて争い、各地の領国も戦乱に巻き込まれた。</p>
+            <p>長期化した戦乱によって幕府の権威が低下するとともに、多くの守護大名の支配力も揺らいでいった。そして各地で勢力を拡大していったのが、守護代や国人領主たちだった。</p>
+            <p>彼らは自らの土地と兵力を背景に、次第に守護大名から自立していき、主家を追放して領国の実権を奪う者も現れた。</p>
+            <p>……</p>
+            <p>斯波「孝景。ちょい待て。おぬし、近ごろ越前でえらい羽振りがええそうじゃの」</p>
+            <p>斯波「おかげさんで、やあるか。おぬし、わしの家臣じゃぞ」</p>
+            <p>斯波「ほんなら、なんで国人どもがおぬしの言うことばっかり聞いとるんじゃ」</p>
+            <p>朝倉「されど越前では、田んぼも城も兵も、殿が京から見ておられるうちには勝手に動きますでの」</p>
+            <p>……</p>
+            <p>朝倉「人聞きの悪い。わしはただ、殿がお留守のあいだ、一生懸命働いただけでござる」</p>
+            <p>斯波「働きすぎじゃ！　留守番に国を取られてたまるか！」</p>
+            <p>朝倉「ほれ。もう『返せ』言うてしもうた。ご自分でも、こっちにあると思うとるではないか」</p>
+            <p>朝倉「されど、これからはそういう世になるのでござろう」</p>
+            <p>朝倉「将軍様から『おぬしが守護じゃ』と言われて国を持つ世から、国の者に『おぬしなら従う』と言わせた者が国を持つ世へ」</p>
+            <p>朝倉「皆で始めてしもうたんでしょうな。応仁の乱など、誰も終わらせられませぬし」</p>
+            <p>斯波「……ということは、わしは守護ではあるが、越前を支配しておらん？」</p>
+            <p>斯波「とにかくじゃ！　斯波家は名門ぞ。幕府の管領にもなる家柄ぞ。それを朝倉ごときが」</p>
+            <p>斯波「何が新しい世じゃ。泥棒が便利な言葉を発明しただけではないか！」</p>
+            <p>朝倉「後世の者は申しますぞ。『守護大名から戦国大名へ』と」</p>
+            <p>斯波「綺麗にまとめるな！　こっちは没落しとるんじゃ！」</p>
+            <p>朝倉「これより越前は、朝倉が預からせていただきます」</p>
+            <p>【こうして、肩書を持つ者より、土地・兵・国人を実際に動かせる者が強い時代へと移ってゆく。】</p>
+          </div>
+          <p class="continue"><a href="https://kusanomido.com/study/history/japan/sengoku/137255/" target="_blank" rel="noopener" lang="ja">続きを読む · 草の実堂</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p5">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">三国志</span> <span class="chip" lang="ja">劉備</span> <span class="chip" lang="ja">曹操</span> <span class="chip" lang="ja">呂布</span> <span class="chip" lang="ja">牀</span> <span class="chip" lang="ja">正倉院</span>
+          </div>
+          <h2 lang="ja">1800年前の中国にもベッドがあった？劉備・曹操・呂布が寝室に招いた男たち</h2>
+          <p class="why">História do cotidiano: onde Liu Bei, Cao Cao e Lü Bu dormiam? No 牀, cama-sofá de elite desde os Shang; Liu Bei dormia na mesma cama que Guan Yu e Zhang Fei, e Lü Bu levou Liu Bei para o quarto da esposa — sinal máximo de confiança. Fecha com a cama de cipreste de Shōmu no Shōsōin.</p>
+          <div class="source">
+            <span lang="ja">草の実堂</span>
+            <a href="https://kusanomido.com/study/history/chinese/sangoku/136704/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>2世紀末から3世紀にかけての中国は、魏・呉・蜀の三国が天下を争う「三国時代」と呼ばれる乱世だった。</p>
+            <p>劉備や曹操、孫権といった英雄たちが戦場を駆け回った時代だが、彼らも人間である以上、夜になれば眠らなければならない。</p>
+            <p>命を狙われることも少なくなかった英雄たちは、いったいどのような寝床で夜を過ごしていたのだろうか。</p>
+            <p>今回は、三国時代の暮らしからベッドにスポットライトを当てて、当時の寝具と、寝室にまつわる武将たちのエピソードを紹介する。</p>
+            <p>……</p>
+            <p>牀は寝るための台のようなもので、上に筵（むしろ）などの敷物を敷き、昼間は牀の上に座り、夜はそのまま牀の上で寝るという、まさに日常を過ごすための家具だった。</p>
+            <p>なお、牀で眠るのは上流階級の特権であり、牀を買えない貧困層は土間や床の上に筵やゴザを敷いて寝ていた。</p>
+            <p>……</p>
+            <p>意訳 : 劉備は関羽、張飛と同じ床で眠り、実の兄弟のように接していた。</p>
+            <p>大男とされる2人と一緒に寝たら窮屈で仕方ない気がするが、戦国時代の楚の墓（河南省信陽）から出土した牀は、長さ約2.2メートル、幅約1.4メートルと、成人男性が過ごすには十分なサイズがあった。</p>
+            <p>……</p>
+            <p>劉備は言うことがころころ変わる呂布を内心不快に感じていたというが、寝室に入れるのは特別な存在という事を考えると、劉備に取り入るための、呂布なりの最大限のもてなしだったのだろう。</p>
+            <p>……</p>
+            <p>今回は、三国時代のベッドの歴史とエピソードを辿ったが、日本にベッドはいつ伝わったのだろうか。</p>
+            <p>現存する日本最古のベッド（寝台）とされるのは、奈良時代に聖武天皇が使ったと伝わる檜（ひのき）製の御床（ごしょう）で、正倉院に残されている。</p>
+            <p>この御床に畳を敷いて寝ていたというが、布団で寝る文化の長かった日本の庶民にベッドは定着せず、一般人もベッドで眠るようになったのは昭和以降の話である。</p>
+          </div>
+          <p class="continue"><a href="https://kusanomido.com/study/history/chinese/sangoku/136704/" target="_blank" rel="noopener" lang="ja">続きを読む · 草の実堂</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p6">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">ソ連崩壊</span> <span class="chip" lang="ja">ゴルバチョフ</span> <span class="chip" lang="ja">冷戦</span> <span class="chip" lang="ja">世界史</span>
+          </div>
+          <h2 lang="ja">世界最強クラスの軍事大国だったソ連は、なぜ崩壊したのか？</h2>
+          <p class="why">Há exatos 35 anos (8 e 25/12/1991) a URSS acabou sem ser invadida. Resumo bem estruturado: economia planificada sem incentivos, gasto militar insustentável, queda do petróleo nos anos 80, a recusa de intervir no Leste Europeu em 1989. Vocabulário útil de 計画経済, 軍拡競争, 一党支配.</p>
+          <div class="source">
+            <span lang="ja">草の実堂</span>
+            <a href="https://kusanomido.com/sekai/137558/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>20世紀の国際政治を二分し、アメリカと並ぶ超大国として世界に君臨したソビエト社会主義共和国連邦（ソ連）。</p>
+            <p>1991年12月、その巨大な帝国は外部からの軍事侵略を受けることなく、わずか数年の激動を経て内側から音を立てて崩れ去った。</p>
+            <p>冷戦終結から30年以上が経過した現在でも、歴史学者や政治学者の間では「なぜこれほど巨大な国家システムがこれほど急速に消滅したのか」について多角的な検証が続けられている。</p>
+            <p>結局のところ、ソ連を崩壊へと導いた決定的な要因は何だったのか。</p>
+            <p>計画経済の限界、軍拡競争の疲弊、そして民族問題と政治改革の誤算という構造的視点から、その本質を冷徹に読み解く。</p>
+            <p>……</p>
+            <p>ソ連崩壊の根本的な原因として、多くの経済史家が指摘するのが、国が生産量や価格の大部分を決める「指令型計画経済」の行き詰まりである。</p>
+            <p>……</p>
+            <p>さらに1980年代半ばには原油価格が急落し、石油などの資源輸出で外貨を稼いでいたソ連経済に大きな打撃を与えた。</p>
+            <p>経済成長が鈍り、国民の生活も豊かにならない中で、共産党の一党支配を支えていた「社会主義によって豊かな社会を実現する」という約束は、次第に説得力を失っていった。</p>
+            <p>……</p>
+            <p>ソ連崩壊とは、単なる一人の指導者の失敗でも、外部からの陰謀でもない。</p>
+            <p>それは、非効率な経済システムと過剰な軍事負担によって内部から腐食していた巨大な帝国が、改革という名の空気穴を開けられた瞬間に内圧に耐えきれず自壊した、歴史の冷徹な帰結と言えるだろう。</p>
+          </div>
+          <p class="continue"><a href="https://kusanomido.com/sekai/137558/" target="_blank" rel="noopener" lang="ja">続きを読む · 草の実堂</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p7">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">テニアン島</span> <span class="chip" lang="ja">B-29</span> <span class="chip" lang="ja">飛行場</span> <span class="chip" lang="ja">太平洋戦争</span> <span class="chip" lang="ja">安全保障</span>
+          </div>
+          <h2 lang="ja">かつて日本本土を爆撃した飛行場が復活 80年経ち荒れた滑走路を整備する理由は中国戦略？</h2>
+          <p class="why">Tinian, de onde partiram os B-29 (e o Enola Gay) contra o Japão: a pista começou como o campo japonês ハゴイ, foi abandonada em 1947 — e desde 2023 a Força Aérea dos EUA a reconstrói como base alternativa contra mísseis chineses. História e geopolítica no mesmo texto.</p>
+          <div class="source">
+            <span lang="ja">乗りものニュース</span>
+            <a href="https://trafficnews.jp/post/732678" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>2026年11月上旬、アメリカ空軍がテニアン島を含む北マリアナ諸島の旧第二次世界大戦時の飛行場を、今後の太平洋地域における作戦に活用する計画を進めていることが、アメリカの防衛関連メディアを中心に報じられました。</p>
+            <p>……</p>
+            <p>テニアン島にある滑走路は、もともと戦前に日本によって「ハゴイ飛行場」として整備されたものでした。しかし、1944年7月に日本軍がサイパンの戦いで敗れ、同地を失った後は、アメリカ軍によってB-29の発着基地として使用されました。広島に原爆を投下した「エノラ・ゲイ」や、長崎に原爆を投下した「ボックスカー」の発進基地としても知られています。</p>
+            <p>当時、この地域には「ノースフィールド飛行場」と「ウエストフィールド飛行場」という2つの飛行場が整備され、計6本の滑走路を有し、多数のB-29が駐機していました。</p>
+            <p>しかし、第二次世界大戦終結から間もない1947年には、すでに軍事的価値が低下し、滑走路は放置されることとなりました。その後、ノースフィールド飛行場には海兵隊が使用する老朽化した滑走路が2本残り、ウエストフィールド飛行場の跡地には、テニアン国際空港の滑走路が1本建設されるにとどまっています。</p>
+            <p>この状況に大きな変化が訪れたのが、2023年12月です。その背景には、アメリカの戦略転換があります。</p>
+            <p>現在、太平洋地域における最大の脅威は中国軍とされており、仮に有事が発生した場合、中国はアメリカの主要拠点を攻撃可能な弾道ミサイルを保有しています。これに対応するため、アメリカは基地や拠点の数を増やして戦力を分散させ、ミサイル攻撃に対する脆弱性を軽減しようとしているのです。そのために注目されたのが大戦中に大型機が離発着できるように整備された、テニアンの飛行場でした。</p>
+            <p>……</p>
+            <p>かつて日米両軍が激戦を繰り広げた地域は、今、大きな変化を迎えています。</p>
+          </div>
+          <p class="continue"><a href="https://trafficnews.jp/post/732678" target="_blank" rel="noopener" lang="ja">続きを読む · 乗りものニュース</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p8">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">F-2</span> <span class="chip" lang="ja">F-16</span> <span class="chip" lang="ja">航空自衛隊</span> <span class="chip" lang="ja">航空機設計</span>
+          </div>
+          <h2 lang="ja">F-16とF-2、水平尾翼の「切り落とし」ナゼ？ 米国「資料ない」返答に日本がとった驚きの行動…その驚愕の真相とは</h2>
+          <p class="why">Mistério de engenharia: por que a ponta do estabilizador horizontal do F-16 (e do F-2 japonês) é cortada em diagonal? Os japoneses perguntaram à General Dynamics e ouviram “não há documentação”. A pista: no teste de 1974, o YF-16 inclinou e raspou a ponta na pista.</p>
+          <div class="source">
+            <span lang="ja">乗りものニュース</span>
+            <a href="https://trafficnews.jp/post/731303" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>航空自衛隊F-2と米F-16。両機の水平尾翼はなぜか後ろが切り落とされています。開発時、日本はこの理由を知りませんでした。</p>
+            <p>航空自衛隊のF-2戦闘機と、その母体となったアメリカのF-16戦闘機は、一見してよく似た姿をしていますが、ある共通の、そして少し不思議な特徴を持っています。それは、機体後方にある水平尾翼の後ろ外側が、まるで切り落とされたかのように斜めにカットされている点です。実はこれ、F-2の開発当時、日本の設計陣はその理由を知りませんでした。そして設計陣が当時米国に尋ねたところ、意外な答えが返ってきたのです。</p>
+            <p>……</p>
+            <p>では、なぜF-16の水平尾翼は切り落とされているのでしょうか。筆者はその理由は、F-16の試作機であるYF-16の試験中に起きた、あるトラブルにさかのぼると考えています。</p>
+            <p>1974年1月に行われたYF-16（1号機）の高速地上走行試験でのこと。予期せぬトラブルから機体が傾き、右側の水平尾翼の端が滑走路の路面に接触してしまいました。もともと、試作機の水平尾翼の後ろ外側は切り落とされておらず、角型をしていました。</p>
+            <p>この一件から、量産型のF-16では、離陸時などに突然機体が傾いても水平尾翼が滑走路へ接触することを避けるため、あらかじめ後ろが斜めに切り落とされた設計に変更されたと伝えられています。</p>
+          </div>
+          <p class="continue"><a href="https://trafficnews.jp/post/731303" target="_blank" rel="noopener" lang="ja">続きを読む · 乗りものニュース</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p9">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">山陽新幹線</span> <span class="chip" lang="ja">こだま</span> <span class="chip" lang="ja">近鉄</span> <span class="chip" lang="ja">ひのとり</span> <span class="chip" lang="ja">有馬温泉</span> <span class="chip" lang="ja">兵庫</span>
+          </div>
+          <h2 lang="ja">山陽ブルーの新こだま披露／大阪・名古屋と伊勢を結ぶ「夜行特急」が運転へ／有馬温泉、人工心臓の人も満喫できる客室を</h2>
+          <p class="why">Notas de Kansai/Hyōgo: o kodama N700 “Sanyo Blue” (8 carros, motivo de ondas do Seto, logo com as 6 prefeituras), estreia este mês; o luxuoso “Hinotori” da Kintetsu faz noturnos especiais para Ise na virada do ano; e um ryokan de Arima com quarto adaptado para quem usa coração artificial, ideia de um dono que já usou um.</p>
+          <div class="source">
+            <span lang="ja">神戸新聞NEXT</span>
+            <a href="https://www.kobe-np.co.jp/news/zenkoku/compact/202612/0021096764.shtml" target="_blank" rel="noopener">原文を開く ↗</a> · <a href="https://trafficnews.jp/post/732453" target="_blank" rel="noopener" lang="ja">乗りものニュース：夜行「ひのとり」 ↗</a> · <a href="https://www.kobe-np.co.jp/news/society/202612/0021095974.shtml" target="_blank" rel="noopener" lang="ja">神戸新聞：有馬温泉の客室 ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>ＪＲ西日本は２日、山陽新幹線新大阪-博多間を「こだま」として走る新デザインのＮ７００系車両を博多総合車両所で報道陣に公開した。穏やかな瀬戸内海をイメージした「山陽ブルー」が基調で、波や水面のきらめきをモチーフにした。１編成が今月デビューし、今後１４編成まで増やす。</p>
+            <p>「のぞみ」として走っていた１６両編成を、８両編成にして新デザインを施した。</p>
+            <p>……</p>
+            <p>「ひのとり」は、2020年にデビューした80000系特急電車の愛称です。主に近鉄名古屋と大阪難波を結ぶ名阪特急で使用されており、全席3列シートのプレミアム車両を連結するなど、豪華な内装が特徴です。</p>
+            <p>大みそかから元旦にかけて運行される臨時特急「ひのとり」は、大阪難波・近鉄名古屋～五十鈴川間で計3往復を設定。そのうち1本は、「大阪難波行き」ではなく「大阪上本町行き」として運転されます。</p>
+            <p>「ひのとり」は通常、伊勢方面の特急には使用されないため、珍しい臨時運行となります。</p>
+            <p>……</p>
+            <p>補助人工心臓の利用者に、安心して旅を楽しんでほしい－。こんな思いを込めた客室が、関西の奥座敷・有馬温泉の「元湯龍泉閣」（神戸市北区有馬町）にある。人工心臓の特殊なプラグに対応したコンセントをベッド脇に配置し、就寝中に充電できるなど、利用者に寄り添う配慮が詰まっている。発案したのは、人工心臓の装着経験がある當谷（とうたに）逸郎社長（５３）。「家や病院を離れて、リフレッシュしてほしい」と話している。（尾仲由莉）</p>
+          </div>
+          <p class="continue"><a href="https://www.kobe-np.co.jp/news/zenkoku/compact/202612/0021096764.shtml" target="_blank" rel="noopener" lang="ja">続きを読む · 神戸新聞NEXT</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p10">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">ウェストロシアナ</span> <span class="chip" lang="ja">四肢動物</span> <span class="chip" lang="ja">化石</span> <span class="chip" lang="ja">進化</span> <span class="chip" lang="ja">石炭紀</span>
+          </div>
+          <h2 lang="ja">トカゲに似た古代動物に「エラの骨」、おもに水の中で暮らしていた</h2>
+          <p class="why">Reviravolta paleontológica: Westlothiana, o “primeiro habitante da terra firme” do Carbonífero inferior (Escócia), tinha ossos de guelras, dentes de peixe e as “garras” não eram garras. A tomografia tirou-o até da árvore dos tetrápodes atuais — e põe em dúvida pegadas australianas famosas. Texto muito didático.</p>
+          <div class="source">
+            <span lang="ja">ナゾロジー</span>
+            <a href="https://nazology.kusuguru.co.jp/archives/213458" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>アメリカ自然史博物館（AMNH）などで行われた研究によって、爬虫類や哺乳類へ向かう枝でいち早く「陸の体」を手に入れた動物として長く引用されてきた古生物ウェストロシアナののどから、骨になったままのえらの骨組みが見つかりました。</p>
+            <p>頭の骨の長さがわずか17mmほどの化石を、割らずに内部まで写せる強力なX線で透視した結果です。ふつうに考えれば、「陸の体」を先に手に入れた動物なら、えらはもう手放していそうです。ところが、えらへ血を送る動脈が通った溝まで、骨にはっきり残っていました。</p>
+            <p>いったいなぜ、陸の暮らしの先駆けとされた動物が、水の中で生きるための道具をそろえていたのでしょうか？</p>
+            <p>研究内容の詳細は2026年9月30日に『Nature』にて発表されました。</p>
+            <p>……</p>
+            <p>これで、外からはのぞけない口の天井やのどの骨まで、形をそのまま確かめられます。</p>
+            <p>現れたのは、えらを支える骨組みでした。のどには、えらを支える骨が少なくとも2対、骨になったまま残っていて、頭の底の骨とつながっていました。</p>
+            <p>……</p>
+            <p>口の中も水の仕様でした。口の天井には細かい歯がびっしりと並んでいて、その列はあごの関節のすぐ近くや、口の奥の天井をなす板にまで届いていました。</p>
+            <p>これは現生の魚に見られる「ビロード状」の歯と似た型で、水の中で食べていた口であることをうかがわせます。</p>
+            <p>つまり「陸の体」をもつはずのこの動物は、おもに水の中で息をし、水の中で食べていたと見るのが最もありそうだ、ということです。</p>
+            <p>陸の先駆者として紹介されてきた主役は、どうやらえらを働かせたまま舞台に立っていたわけです。</p>
+            <p>……</p>
+            <p>こうして集め直した形の情報で系統を計算すると、ウェストロシアナは有羊膜類どころか、現生の四肢動物の系統の内側にも入りませんでした。</p>
+            <p>ほかの研究者が組んだ別のデータ一式でも結果は同じで、3通りの計算すべてが、この動物を現生四肢動物の外側の古い枝（幹四肢動物）に置きました。ウェストロシアナを除く現生四肢動物のまとまりの確からしさは、値が示された計算では最大の1.0です。</p>
+          </div>
+          <p class="continue"><a href="https://nazology.kusuguru.co.jp/archives/213458" target="_blank" rel="noopener" lang="ja">続きを読む · ナゾロジー</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p11">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">核融合</span> <span class="chip" lang="ja">トカマク</span> <span class="chip" lang="ja">Hモード</span> <span class="chip" lang="ja">プラズマ</span> <span class="chip" lang="ja">ITER</span>
+          </div>
+          <h2 lang="ja">核融合の44年越しの謎が解けた！燃料が急に冷めにくくなる理由</h2>
+          <p class="why">Física bem explicada: desde 1982 se sabe que o plasma de fusão de repente “segura o calor” (modo H), mas não por quê. A EPFL mostrou que a própria turbulência cria fluxos com velocidades diferentes na borda — uma “cortina de ar” que se desfaz os redemoinhos. Analogias da loja e da sala com aquecedor.</p>
+          <div class="source">
+            <span lang="ja">ナゾロジー</span>
+            <a href="https://nazology.kusuguru.co.jp/archives/212720" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>スイス連邦工科大学ローザンヌ校（EPFL）のスイス・プラズマセンターで行われた研究により、核融合の燃料が急に熱を逃がしにくくなる「Hモード」に入るには、どれだけの加熱が必要なのかを予測できる理論が作られました。</p>
+            <p>Hモードは1982年に見つかって以来、将来の核融合炉に欠かせない状態とされてきましたが、必要な加熱の強さが燃料の密度や磁場の向きで変わる理由を、これまでの理論はまとめて説明できていませんでした。</p>
+            <p>研究チームはこの理論を使って、フランスで建設中のITERなど、これから動く装置に必要な加熱の強さも見積もっています。</p>
+            <p>しかしいったい、燃料の中で何が起きると、熱が急に逃げにくくなるのでしょうか？</p>
+            <p>……</p>
+            <p>太陽が輝き続けているのは、軽い原子の核どうしがくっついて、エネルギーを出しているからです。</p>
+            <p>これが「核融合」です。同じことを地上で起こせれば、新しいエネルギー源になると期待されています。</p>
+            <p>……</p>
+            <p>このプラズマを、強い磁場の力でドーナツ形の容器の中に閉じ込めておく装置が「トカマク」です。</p>
+            <p>ここで、「閉じ込めてしまえば、あとは熱いままなのでは？」と思う人もいるでしょう。</p>
+            <p>……</p>
+            <p>トカマクのプラズマは、この暖めたい部屋にあたります。乱れの渦が、熱い中心から外側へと熱を運んでいくのです。</p>
+            <p>ところが1982年、核融合の研究者たちは思いがけない現象に出会いました。</p>
+            <p>……</p>
+            <p>そこで見えてきたのは、熱を運び出していた乱れそのものが、プラズマの外側の縁に「場所によって速さの違う流れ」を自分で作り出していたことでした。</p>
+            <p>縁のあたりでは、隣り合う層どうしが、違う速さですれ違うように流れています。</p>
+            <p>……</p>
+            <p>エアカーテンも、店の中と外の空気が混ざるのを減らす仕組みで、空気の行き来を完全に断つ壁ではありません。</p>
+          </div>
+          <p class="continue"><a href="https://nazology.kusuguru.co.jp/archives/212720" target="_blank" rel="noopener" lang="ja">続きを読む · ナゾロジー</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p12">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">市民科学</span> <span class="chip" lang="ja">屋内生態学</span> <span class="chip" lang="ja">ナミテントウ</span> <span class="chip" lang="ja">クサギカメムシ</span> <span class="chip" lang="ja">外来種</span>
+          </div>
+          <h2 lang="ja">ひとりぼっちにはなれない。家の中から約2100種の生物を発見（アメリカ・カナダ）</h2>
+          <p class="why">Ciência cidadã: 3.000 pessoas fotografaram ~2.100 espécies selvagens dentro de casas nos EUA e Canadá. Os campeões? A joaninha-asiática e o percevejo-marrom — ambos nativos do Japão e invasores lá. E 52% das espécies só apareceram uma vez. Vocabulário de bichos domésticos (ゲジ, ユウレイグモ…).</p>
+          <div class="source">
+            <span lang="ja">カラパイア</span>
+            <a href="https://karapaia.com/archives/640410.html" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>自分はひとりぼっちだ…と部屋の中で膝を抱えて落ち込む必要はない。なぜならあなたの近くには、何ものかが潜んでいるのだから。</p>
+            <p>アメリカとカナダの建物の中から約2100種もの野生生物が見つかり、室内の豊かな多様性が判明した。</p>
+            <p>一般の人々から2万件以上の記録が集められたが、種が特定できなかったものもあるため、実際の種類はさらに多いとみられている。</p>
+            <p>部屋でひとりきりになんてなれないのだ。数多くの生物と空間を分け合っているのだから。</p>
+            <p>……</p>
+            <p>確認された記録を分類したところ、全体の約95%を節足動物が占めていた。</p>
+            <p>節足動物とは、昆虫やクモ、ムカデのように体と脚に節がある動物のグループをのことだ。</p>
+            <p>その大半は昆虫とクモで、昆虫の中では甲虫、ハエ、ガ、ハチ、カメムシの仲間が上位に並んだ。</p>
+            <p>残りの記録には、菌類や植物、ミミズの仲間、カタツムリやナメクジなどが含まれていた。</p>
+            <p>……</p>
+            <p>調査全体では実に約2100種もの野生生物が確認された。しかも、約2100種という数字は実際の数より少ないと考えられている。</p>
+            <p>全記録のうち44%は、写真の情報が足りず、大まかなグループまでしか分類できなかったのだ。</p>
+            <p>写真だけでは見分けられなかった生き物を含めると、建物の中に現れる野生生物の種数はもっと多いとみられている。</p>
+            <p>また、種まで特定できた約2100種のうち、半数以上にあたる約52%は同じ屋内で一度しか目撃されていない。</p>
+            <p>家にずっと住みつく種もいるが、多くの種はたまたま立ち寄って去っていったのかもしれない。</p>
+          </div>
+          <p class="continue"><a href="https://karapaia.com/archives/640410.html" target="_blank" rel="noopener" lang="ja">続きを読む · カラパイア</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p13">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">脳科学</span> <span class="chip" lang="ja">ウェルニッケ野</span> <span class="chip" lang="ja">言語</span> <span class="chip" lang="ja">失語症</span>
+          </div>
+          <h2 lang="ja">言葉は脳のどこで生まれるのか、「教科書を書き換える」発見</h2>
+          <p class="why">Curtinho (NatGeo, paywall): o enigma de Wernicke dos anos 1870 — por que lesões naquela área destroem tanto entender quanto falar — pode ter sido resolvido com registros em cirurgias com o paciente acordado: há neurônios essenciais para a fala ali. “Reescreve o diagrama dos livros.”</p>
+          <div class="source">
+            <span lang="ja">ナショナル ジオグラフィック日本版</span>
+            <a href="https://natgeo.nikkeibp.co.jp/atcl/news/26/120100657/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>1870年代、ドイツの神経病理学者のカール・ウェルニッケは、一つの謎に頭を悩ませていた。脳の左半球の耳のすぐ上あたりに損傷を負った患者のなかには、言葉を理解することも、言いたいことを正しく言葉にすることも難しくなる人がいた。彼らの口から出る言葉は支離滅裂であったり、意味不明であったりした。</p>
+            <p>ウェルニッケは、現在「ウェルニッケ野」と呼ばれているこの脳領域に、耳から入ってくる音声信号をその意味と結びつける一種の接続点があるのではないかと考えた。だが、この領域の損傷がどのように発話を妨げるのか、詳しい仕組みは長らく謎のままだった。</p>
+            <p>……</p>
+            <p>私たちが言葉を聞いたり話したりする仕組みを担う神経細胞の姿が、これまでになく詳しく見えてきた。</p>
+          </div>
+          <p class="continue"><a href="https://natgeo.nikkeibp.co.jp/atcl/news/26/120100657/" target="_blank" rel="noopener" lang="ja">続きを読む · ナショナル ジオグラフィック日本版</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p14">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">4 min</span> <span class="chip" lang="ja">Anthropic</span> <span class="chip" lang="ja">Claude</span> <span class="chip" lang="ja">AI安全性</span> <span class="chip" lang="ja">ダリオ・アモデイ</span>
+          </div>
+          <h2 lang="ja">Anthropicが次世代AIの学習を6週間以上延期＆ダリオ・アモデイCEOが「AIを安全に開発するための5大原則」を発表</h2>
+          <p class="why">Grande notícia para quem usa Claude: Dario Amodei propõe 5 princípios para lei de IA (avaliação de risco obrigatória, auditoria externa, avaliadores dentro das empresas, 60–90 dias de espera no autoaperfeiçoamento recursivo, limites de ritmo) e revela que a Anthropic adiou em 6+ semanas o pré-treino do próximo modelo e moveu 100+ engenheiros para segurança.</p>
+          <div class="source">
+            <span lang="ja">GIGAZINE</span>
+            <a href="https://gigazine.net/news/20261201-anthropic-dario-amodei-principles/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>AI「Claude」の開発元であるAnthropicのダリオ・アモデイCEOが2026年11月30日にAIの安全性を確保するための法規制に盛り込むべき5つの原則を発表しました。アモデイCEOはAIを用いた次世代AIの性能向上に速度制限を設けるべきと主張しているほか、Anthropicが安全性の向上を目的に次世代AIモデルの学習を延期したことも明かしています。Dario Amodei — We Must Pace the Frontier, Part 2</p>
+            <p>……</p>
+            <p>アモデイCEOは以前からAIが医学や科学の発展に大きく貢献する可能性を指摘する一方で、AIの性能向上に伴って人間がAIを制御できなくなるリスクについても警告してきました。2026年9月には「安全対策がAIの性能向上に追いつけるように開発ペースを落とす必要がある」と主張したほか、2026年11月25日には「人間の自由意志をAIに明け渡すべきとは考えていない」と明言し、AIの未来は民主的なプロセスを通じて決定されるべきという考えを示しています。</p>
+            <p>AI開発企業が自主的に安全対策を講じたとしても、競合企業が安全性を軽視して開発を進めれば社会全体が危険にさらされることになります。そこで、アモデイCEOは最先端のAIを開発する企業を対象とした法規制に以下の5つの原則を盛り込むことを提案しています。1：リスク評価の義務化一般公開するAIモデルに加えて、社内で使用するAIモデルについても学習や導入の際にリスク評価を義務付けるべきとのこと。重大な問題が発生した場合は情報を公開することも求めています。</p>
+            <p>アモデイCEOは法規制の成立に先駆けてAnthropicが独自に安全対策を進めていることも明かしています。例えば、AIの性能を従来の最高水準から引き上げるモデルを開発するたびに、学習終了後の14日間は新モデルを次世代AIの性能向上を目的とした研究に使用しないというルールを試験的に導入するとのこと。さらに、Anthropicは2026年11月に開始する予定だった次世代AIモデルの事前学習を2027年1月まで少なくとも6週間延期することを決定しました。</p>
+          </div>
+          <p class="continue"><a href="https://gigazine.net/news/20261201-anthropic-dario-amodei-principles/" target="_blank" rel="noopener" lang="ja">続きを読む · GIGAZINE</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p15">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">ボーダーランズ3</span> <span class="chip" lang="ja">市民科学</span> <span class="chip" lang="ja">腸内細菌</span> <span class="chip" lang="ja">ゲーム</span>
+          </div>
+          <h2 lang="ja">「ボーダーランズ3」に組み込まれた医学研究支援ミニゲームで炎症性腸疾患に関連する細菌を特定することに成功</h2>
+          <p class="why">Games + ciência: desde 2020 o Borderlands 3 tem um minigame que treina IA alinhando DNA. Milhões de partidas depois, pesquisadores da McGill acharam ligações entre as bactérias Alistipes e Pseudoruminococcus e a doença inflamatória intestinal. Curto e simpático.</p>
+          <div class="source">
+            <span lang="ja">GIGAZINE</span>
+            <a href="https://gigazine.net/news/20261202-borderlands-science-link-bacteria/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>シューティングゲーム「ボーダーランズ3」には、大学との協力で「プレイすることでAIを訓練する」というミニゲームが2020年から実装されています。これまで何百万人ものプレイヤーがミニゲームで遊んだ結果、ついに一定の成果を挙げたことが報告されました。</p>
+            <p>……</p>
+            <p>これまでの研究では、Alistipesという腸内細菌と炎症性疾患との関連が示されていましたが、その結果には一貫性がないことが多く、保護作用と炎症促進作用の相反する効果が報告されていました。マギル大学を中心とする研究チームは、ミニゲームで学習されたAIを用い、マイクロバイオームのデータセットから関連性を調査しました。</p>
+            <p>研究の上級著者であるジェローム・ワルディスピュール氏は「今回の研究結果は、ゲーマーがいかに大規模に科学を向上させることができるかを示しています。ゲームのパズルを解くことで、腸内細菌がどのように病気に関与するのかという謎を解明するためのリソースを構築できるのです」と述べました。</p>
+          </div>
+          <p class="continue"><a href="https://gigazine.net/news/20261202-borderlands-science-link-bacteria/" target="_blank" rel="noopener" lang="ja">続きを読む · GIGAZINE</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p16">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">4 min</span> <span class="chip" lang="ja">AI Slop</span> <span class="chip" lang="ja">LLM</span> <span class="chip" lang="ja">プレゼン</span> <span class="chip" lang="ja">哲学的ゾンビ</span>
+          </div>
+          <h2 lang="ja">AI Slop登壇を、温かく見守ると状況が良くなるのだろうか</h2>
+          <p class="why">Ensaio que dá o que pensar: um iniciante faz uma LT com slides gerados por IA — e agora? O autor discute o “meat proxy” (humano que só retransmite a IA), zumbis filosóficos e conclui: a qualidade importa “porque tem gente ouvindo”. Usar LLM sim, mas em algum ponto é preciso superá-lo.</p>
+          <div class="source">
+            <span lang="ja">Zenn</span>
+            <a href="https://zenn.dev/watany/articles/c71f53f8c99002" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>AIでアウトプットが簡単にできる時代、質への言及は未だにできていない。みんなAI臭さを気にしている癖に、AI臭い発表をした奴に「今の酷いモノ、何だったの？」とは面と向かって指摘できない。「今回AI slopあって嫌だったねー」と対象をぼかしてSNSで愚痴るのが関の山で、それ以上に言及の具体性を高めた途端「初心者を暖かく見守ろう」「指摘すると萎縮して裾野が伸びない」「やることが尊いのに水を差すなどあり得ない」と怒られてしまう。</p>
+            <p>今回書くテーマはLLM時代にありふれたトピックだ。″登壇・プレゼンにおいて、LLMを初心者に使わせていいのか？″である。</p>
+            <p>……</p>
+            <p>フィードバックとはどうすべきなのだろうか？「今日の君のプレゼン、ぶっちゃけAIポン出しでしょ？もっとちゃんとやろうよ」これは喧嘩の始まりである。いまは令和だから、もう少し丁寧に指摘しよう。「見出しや副題、構成がAIっぽいよ。聞き手のことを考えて伝えやすくしよう」「わかりました！このunslop何とかというスキルで、AIっぽさをなくしました！」いやいやちょっと待ってくれ、そういう問題なのだろうか？</p>
+            <p>……</p>
+            <p>ミート・プロキシは、通信を中継するだけの「プロキシ」に、生身の人間を「meat」として組み合わせた表現だ。AI出力をほとんどそのまま棒読みしたり、AIの内容をそのまま代わりに書き込むだけの行動への揶揄である。</p>
+            <p>……</p>
+            <p>話を少しずつ元のテーマに戻していきたい。ミート・プロキシと化している行動的ゾンビ、つまりAI Slopで登壇しているように見える初心者を、どう育てればいいのだろうか？AI Slopさを取り除き、プレゼンを上手に練習し、クオリティが上がったとして、そこに完成するのは「哲学的ゾンビ」であって、私たちはできのいい読み上げ機械に会うために時間やお金を使ってカンファレンスやテックイベントに行っているのだろうか？</p>
+            <p>なぜ登壇するのに内容の質や、人間らしさ、クオリアなど考えなくてはいけないのか？ずいぶん回り道をしたが、簡単だ。「人間が聴いているから」である。一人カラオケなら音を外してもいいし、裏声が聞き苦しくても問題ない。AIに後でイベントのレポートをさせるだけならば、当日の聴衆席は要らない。誰かがあなたのために時間を使って、あなたの話を聞く。これは契約であって信頼であるというシンプルな話だ。</p>
+            <p>……</p>
+            <p>″登壇・プレゼンにおいて、LLMを初心者に使わせていいのか？″というテーマについて、の回答はYesでありNoだ。使わないなんてありえないが、どこかでLLMを外したり、乗り越えないと聞く価値がない。聞く価値がない人だらけのイベントは、ただのゾンビの群れだ。飲み会の前座にしかならない。</p>
+          </div>
+          <p class="continue"><a href="https://zenn.dev/watany/articles/c71f53f8c99002" target="_blank" rel="noopener" lang="ja">続きを読む · Zenn</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p17">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">Claude Code</span> <span class="chip" lang="ja">CLAUDE.md</span> <span class="chip" lang="ja">.claude/rules</span> <span class="chip" lang="ja">開発効率</span>
+          </div>
+          <h2 lang="ja">【Claude Code パフォーマンス向上】キーワード→ファイルパスマップを配置したら、ファイル特定が約25秒→約8秒に短縮した</h2>
+          <p class="why">Dica prática para seus fluxos: um mapa “palavra-chave → caminho” em .claude/rules/ reduziu a busca do Claude Code de ~25 s (7 chamadas) para ~8 s (2). O alerta: com mapa errado, o Claude confia e erra 5 de 5 vezes sem buscar — então valide cada linha nova. 213 linhas ≈ 5.150 tokens.</p>
+          <div class="source">
+            <span lang="ja">Zenn</span>
+            <a href="https://zenn.dev/happy_elements/articles/ba33693ccc1228" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>Claude Codeが作業する様子を見ていると、目的のファイルにたどり着くまでに結構時間を使っているように感じました。</p>
+            <p>そこで、 .claude/rules/ にキーワード→ファイルパスマップを置き、マップあり・なしで計測しました。マップは、機能を呼ぶ言葉とファイルの場所を並べたMarkdownの表です。</p>
+            <p>設計書から名前の推測しにくい機能では、マップなしでファイルの特定にツール呼び出し7回・約25秒かかりました。マップを置くと、2回・約8秒で正しいファイルにたどり着いています（どちらも5回の中央値）。</p>
+            <p>……</p>
+            <p>最初の版はClaude Code自身に依頼して作ってもらえます。「プロジェクトの構造を調べて、キーワード→ファイルパスマップを作成して」と頼むと、ファイルを検索して調べたうえで表にまとめてくれます。</p>
+            <p>……</p>
+            <p>設計書から名前の推測しにくい機能に誤った対応のマップを渡すと、5回とも関連する別の機能のファイルをすぐに挙げました。正しい実装には一度も触れていません。マップなしでは、時間はかかっても5回とも正しい実装にたどり着いています。マップの対応を間違えると、逆効果になります。</p>
+            <p>Claude Codeはマップを信じて検索を省くので、間違いに気づく機会がありません。計測した1機能では、誤った対応のマップは5回とも同じ別の機能のファイルを答えていました。</p>
+            <p>そのため、行を足したら、その機能を一度Claude Codeに探してもらい、返ったファイルが正しいかを確認する手順を入れておくのがよさそうです。正しいかどうかを判断できるのは、その機能の正しいファイルを知っている人です。</p>
+            <p>……</p>
+            <p>今回の7種類の依頼では、マップに正しく載っている機能で中央値12.9秒が9.4秒に、設計書から名前の推測しにくい機能で25.1秒が7.6秒に縮みました。マップに載っていない、名前から場所がすぐわかる機能では差が出ず、誤った対応の行は逆効果でした。</p>
+          </div>
+          <p class="continue"><a href="https://zenn.dev/happy_elements/articles/ba33693ccc1228" target="_blank" rel="noopener" lang="ja">続きを読む · Zenn</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p18">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">L&#x27;Arc-en-Ciel</span> <span class="chip" lang="ja">総天然色</span> <span class="chip" lang="ja">SOPHIA</span> <span class="chip" lang="ja">La&#x27;cryma Christi</span> <span class="chip" lang="ja">OSAKA MUSE</span>
+          </div>
+          <h2 lang="ja">L’Arc-en-Ciel、約2年ぶりの新曲「総天然色」本日リリース。MVは今夜公開へ／SOPHIA × La’cryma Christi、OSAKA MUSE40周年記念イべント最終日で初共演</h2>
+          <p class="why">L&#x27;Arc-en-Ciel lança hoje “総天然色”, primeiro single físico em ~2 anos, estreado no SUMMER SONIC; turnê 35th passa pelo Osaka-jō Hall em 16/12 e eles vão ao Kōhaku. E a festa de 40 anos da OSAKA MUSE fecha com o primeiro show conjunto de SOPHIA e La&#x27;cryma Christi (22/3).</p>
+          <div class="source">
+            <span lang="ja">BARKS</span>
+            <a href="https://barks.jp/news/1107854" target="_blank" rel="noopener">原文を開く ↗</a> · <a href="https://barks.jp/news/1107962" target="_blank" rel="noopener" lang="ja">BARKS：OSAKA MUSE 40周年 DAY3 ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>L’Arc-en-Cielが、新曲「総天然色」を本日リリースした。約2年ぶりとなるフィジカル作品の発売とともに、フルバージョンの配信もスタート。</p>
+            <p>本楽曲は、L’Arc-en-Cielが東京、大阪両会場でヘッドライナーを務めた＜SUMMER SONIC 2026＞で初披露された楽曲だ。同フェスと出演アーティストによる史上初のコラボレーション楽曲としても起用され、Radio Editの先行配信を経て、本日ついにフルバージョンがリリースされた。</p>
+            <p>……</p>
+            <p>最終日となるDAY3(3月22日)は、＜OSAKA MUSE 40th Anniversary Special “LEGEND 2MAN”＞と題して、2025年にデビュー30周年を迎えたSOPHIAと、2027年にデビュー30周年を迎えるLa’cryma Christiの初共演が実現する。</p>
+            <p>……</p>
+            <p>’90年代前半のバンドブームから大阪のライブシーンを支えてきたOSAKA MUSE(旧心斎橋ミューズホール)は、若手・インディーズの登竜門として、Mr.Children、ウルフルズ、ポルノグラフィティ、最近ではOmoinotakeやTrack15など多くのアーティストが出演してきた。</p>
+          </div>
+          <p class="continue"><a href="https://barks.jp/news/1107854" target="_blank" rel="noopener" lang="ja">続きを読む · BARKS</a></p>
+        </div>
+      </article>
+
+      <footer class="site">読解幕 · 2026-12-02 · ~51 min · <a href="/japanese-digest/history/" style="color:inherit">History</a> · deliton.github.io/japanese-digest</footer>
+    </main>
+  </div>
+</body>
+</html>
