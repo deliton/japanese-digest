@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>読解幕 · 2026-12-03 · Japanese Digest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@400;600;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #0a0a0a;
+      --bg-2: #121212;
+      --bg-card: #161616;
+      --ink: #f5f5f5;
+      --ink-dim: #a8a29a;
+      --ink-mute: #6b6560;
+      --shu: #c41e3a;
+      --shu-hot: #e11d48;
+      --shu-deep: #8b1228;
+      --gold: #d4a017;
+      --gold-soft: #c9a227;
+      --white: #fafafa;
+      --line: #2a2a2a;
+      --line-hot: rgba(196, 30, 58, 0.45);
+      --measure: 42rem;
+      --radius: 4px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .stage-bar {
+      height: 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--shu) 0 48px,
+        var(--white) 48px 56px,
+        #111 56px 64px,
+        var(--gold) 64px 72px,
+        #111 72px 88px
+      );
+    }
+
+    .wrap {
+      width: min(100% - 2rem, 74rem);
+      margin: 0 auto;
+      padding: 2rem 0 4.5rem;
+      display: grid;
+      grid-template-columns: 15.5rem 1fr;
+      gap: 2.75rem;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .wrap { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 1.25rem; }
+      .sidebar { position: static !important; }
+    }
+
+    .sidebar { position: sticky; top: 1.25rem; }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 0.55rem;
+      margin: 0 0 0.35rem;
+    }
+    .brand-mark {
+      font-family: "Shippori Mincho", "Noto Serif JP", serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      line-height: 1;
+    }
+    .brand-mark em {
+      font-style: normal;
+      color: var(--shu);
+    }
+    .brand-sub {
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .meta {
+      color: var(--ink-mute);
+      font-size: 0.8rem;
+      margin: 0 0 1.25rem;
+    }
+
+    .stat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.35rem;
+    }
+    .stat {
+      border: 1px solid var(--line);
+      background: var(--bg-2);
+      padding: 0.32rem 0.65rem;
+      font-size: 0.72rem;
+      color: var(--ink-dim);
+      border-radius: var(--radius);
+    }
+    .stat strong { color: var(--white); font-weight: 700; }
+    .stat.hot {
+      border-color: var(--shu);
+      color: var(--shu-hot);
+      background: rgba(196, 30, 58, 0.1);
+    }
+
+    .toc {
+      border: 1px solid var(--line);
+      background: var(--bg-2);
+      padding: 0.85rem 0.9rem 0.95rem;
+      border-radius: var(--radius);
+    }
+    .toc h2 {
+      margin: 0 0 0.65rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      font-weight: 800;
+    }
+    .toc ol { list-style: none; margin: 0; padding: 0; }
+    .toc li { margin: 0; }
+    .toc a {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: var(--ink-dim);
+      font-size: 0.82rem;
+      padding: 0.38rem 0.2rem;
+      border-bottom: 1px solid transparent;
+    }
+    .toc a:hover { color: var(--white); border-bottom-color: var(--line-hot); }
+    .toc .t-title { font-weight: 600; }
+    .toc .t-min { color: var(--gold); font-size: 0.72rem; font-weight: 700; flex-shrink: 0; }
+
+    .main { max-width: var(--measure); }
+
+    .digest-banner {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      background: #141014;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--shu);
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.78rem;
+      color: var(--ink-dim);
+      line-height: 1.55;
+    }
+    .digest-banner .tag {
+      flex-shrink: 0;
+      background: var(--shu);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      padding: 0.28rem 0.5rem;
+      border-radius: var(--radius);
+    }
+
+    .hero {
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 4.5rem;
+      height: 2px;
+      background: var(--shu);
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--shu-hot);
+      font-weight: 800;
+      margin-bottom: 0.85rem;
+    }
+    .kicker::before {
+      content: "◆";
+      font-size: 0.55rem;
+      color: var(--gold);
+    }
+    .hero h1 {
+      font-family: "Shippori Mincho", "Noto Serif JP", serif;
+      font-size: clamp(1.85rem, 4vw, 2.55rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0 0 0.75rem;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--ink-dim);
+      font-size: 0.98rem;
+      max-width: 36rem;
+    }
+
+    article.piece {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    article.piece::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--shu) 0%, var(--shu) 35%, var(--gold) 35%, var(--gold) 42%, transparent 42%);
+    }
+
+    .piece-inner { padding: 1.6rem 1.55rem 1.35rem; }
+
+    .piece-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.85rem;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      background: #111;
+      color: var(--ink-dim);
+      padding: 0.22rem 0.6rem;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border-radius: var(--radius);
+    }
+    .chip.interest {
+      border-color: var(--shu);
+      color: var(--shu-hot);
+      background: rgba(196, 30, 58, 0.12);
+    }
+    .chip.mins {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: transparent;
+    }
+
+    .piece h2 {
+      font-family: "Noto Serif JP", "Shippori Mincho", "Yu Mincho", serif;
+      font-size: 1.38rem;
+      font-weight: 700;
+      line-height: 1.5;
+      margin: 0 0 0.6rem;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+
+    .why {
+      margin: 0 0 1rem;
+      color: var(--ink-dim);
+      font-size: 0.9rem;
+      border-left: 2px solid var(--gold);
+      padding-left: 0.85rem;
+    }
+
+    .source {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.1rem;
+      font-size: 0.76rem;
+      color: var(--ink-mute);
+      margin-bottom: 1.25rem;
+    }
+    .source a {
+      color: var(--shu-hot);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .source a:hover { color: var(--gold); }
+
+    .ja {
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      font-size: 1.08rem;
+      line-height: 2;
+      letter-spacing: 0.03em;
+      color: #ebe7e1;
+    }
+    .ja p { margin: 0 0 1.15em; }
+    .ja p:last-child { margin-bottom: 0; }
+
+    .continue {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.86rem;
+    }
+    .continue a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border-bottom: 2px solid var(--shu);
+      padding-bottom: 0.1rem;
+    }
+    .continue a:hover {
+      color: var(--shu-hot);
+      border-bottom-color: var(--gold);
+    }
+
+    footer.site {
+      max-width: var(--measure);
+      margin-top: 1.75rem;
+      color: var(--ink-mute);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    footer.site::before {
+      content: "";
+      width: 1.25rem;
+      height: 2px;
+      background: var(--shu);
+    }
+
+  
+    .excerpt-label { font-size: 0.66rem; letter-spacing: 0.18em; color: var(--gold); font-weight: 800; margin: 0 0 0.6rem; }
+    .brand-sub a, .stat a { color: var(--gold); text-decoration: none; }
+    .toc .t-min { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <div class="stage-bar" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" lang="ja">読解<em>幕</em></span>
+      </div>
+      <p class="brand-sub">Kabuki Digest · <a href="../../history/">History</a></p>
+      <p class="meta">2026-12-03 · America/Sao_Paulo</p>
+      <div class="stat-row">
+        <span class="stat"><strong>52</strong> min</span>
+        <span class="stat"><strong>18</strong> pieces</span>
+        <span class="stat"><strong>~13,300</strong> 字</span>
+        <span class="stat"><a href="../../history/">History</a></span>
+      </div>
+
+      <nav class="toc" aria-label="Índice">
+        <h2 lang="ja">本日の演目</h2>
+        <ol>
+          <li>
+            <a href="#p1">
+              <span class="t-title" lang="ja">7歳で城主、77歳で出陣――戦国を生きた6人の「おんな城主」</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p2">
+              <span class="t-title" lang="ja">白装束に黄金の十字架？小田原に遅れた伊達政宗の「謝罪パフォーマンス」</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p3">
+              <span class="t-title" lang="ja">クーデターの主役はなぜ即位しなかったのか――中大兄皇子と女帝・斉明の「大化改新の裏側」</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p4">
+              <span class="t-title" lang="ja">4度殺されかけた天竺の姫が蚕になった――茨城に伝わる「金色姫」伝説</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p5">
+              <span class="t-title" lang="ja">「返信が遅れてすみません」は1705年の手紙にもあった――300年の謝罪の歴史</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p6">
+              <span class="t-title" lang="ja">火星から来た隕石を割ったら、火星で初めての「ガーネット」が出てきた</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p7">
+              <span class="t-title" lang="ja">泥をまとうタイの新種のクモに、妖怪「泥田坊」の名前が付いた</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p8">
+              <span class="t-title" lang="ja">キノコそっくりの岩のてっぺんに、ローマ時代の墓が眠っていた</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p9">
+              <span class="t-title" lang="ja">明治生まれの魚が今も泳いでいる――131歳のブルーサッカーと核実験の炭素</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p10">
+              <span class="t-title" lang="ja">「残業は最小限」「いや稼ぎたい」――複雑すぎるバスのシフト表をAIは埋められるか</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p11">
+              <span class="t-title" lang="ja">兵庫が東欧風の連邦国家に？ご当地RPG「ヒョーゴスラビア興亡記」／淡路の大観音跡地、売却へ</span>
+              <span class="t-min">4′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p12">
+              <span class="t-title" lang="ja">Claudeと「リーマン予想」を証明？100万ドルの賞金にクレイ研究所が迷う理由</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p13">
+              <span class="t-title" lang="ja">AIを「自分から」使う人ほど幸福度が高い？Anthropicの調査／今年の単語は「slopaganda」</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p14">
+              <span class="t-title" lang="ja">AIが「異常0件」と報告したまま5週間壊れていた――「陽性対照テスト」のすすめ</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p15">
+              <span class="t-title" lang="ja">Claude Codeのサブエージェント・hook・rules、どこに何を置くか（Luup Android）</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p16">
+              <span class="t-title" lang="ja">管理画面のプレビューを公開サイトと同じ見た目に――iframe＋createPortal</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p17">
+              <span class="t-title" lang="ja">吉井和哉×今井寿――THE YELLOW MONKEYとBUCK-TICK、同じ時代を走った30年</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p18">
+              <span class="t-title" lang="ja">IRON MAIDEN50周年の来日公演、14分の大作「Rime of the Ancient Mariner」／花冷え。の和楽器メタル「抹茶日和」</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <div class="digest-banner">
+        <span class="tag">TRIAGE</span>
+        <span>Destaque: 6 mulheres senhoras de castelo e o teatro de Date Masamune (Japaaan); Reforma Taika e a lenda da princesa-bicho-da-seda (草の実堂). Ciência: “desculpe a demora” de 1705, granada marciana e a aranha Dorotabō (ナゾロジー); tumba romana na rocha-cogumelo e peixe de 131 anos (カラパイア). Trens: escala de ônibus com IA (+ Tōkyū 5050, Toyohashi). Hyōgo: JRPG “Hyōgoslávia” + leilão do terreno do Kannon de Awaji (神戸新聞). IA: prêmio da hipótese de Riemann, bem-estar dos usuários do Claude + “slopaganda” (GIGAZINE); controle positivo, Claude Code na Luup, React createPortal (Zenn). Música: Yoshii × Imai (Real Sound), IRON MAIDEN + 花冷え。. Pontos fracos: BUSHOO hoje só tinha taiga/audiência (nada usado); 神戸新聞 com paywall, então Hyōgo ficou em notas curtas; nada novo de BABYMETAL/DIR EN GREY/BAND-MAID/Aimer/HYDE/L’Arc; NatGeo só tinha matérias antigas ou repetidas (Neandertais), então ficou de fora. Riemann é continuação de 22/11. Cortados: política (APEC, cúpulas), acidentes/crimes, fofoca, a Westlothiana da GIGAZINE (lida ontem) e a “maldição egípcia” (repetida).</span>
+      </div>
+
+      <header class="hero">
+        <div class="kicker">Daily curated reading</div>
+        <h1 lang="ja">6人のおんな城主、白装束の伊達政宗、大化改新の裏の女帝、蚕になった金色姫、1705年の「返信が遅れてすみません」、火星隕石のガーネット、泥田坊グモ、キノコ岩の上の墓、131歳の淡水魚、バスのシフトとAI、ヒョーゴスラビア興亡記、リーマン予想の賞金、AIと幸福度、異常0件の罠、Claude Codeの置き場所、iframeとcreatePortal、吉井和哉×今井寿、IRON MAIDEN50周年</h1>
+        <p lang="ja">今日の幕開けは、7歳で城主となった少女から77歳で出陣した老尼まで、戦国の「おんな城主」たち。続いて、死に装束で秀吉の前に現れた伊達政宗、クーデターの主役がなぜ即位しなかったのかを問う大化改新の裏側、そして蚕になった天竺の姫「金色姫」の伝説。科学では、300年前の手紙にもあった「返信が遅れてすみません」、火星隕石から初めて見つかったガーネット、妖怪の名をもらったタイのクモ、キノコ岩の上のローマ時代の墓、明治生まれの淡水魚。乗りものはバスのシフト表とAI、兵庫からは県を連邦国家に見立てたRPGと淡路の大観音跡地。AIでは、リーマン予想の賞金をめぐる迷い、Anthropicの幸福度調査、「異常0件」の罠、Claude Codeの設定の置き場所、Reactのポータル。最後は吉井和哉と今井寿、そしてIRON MAIDEN50周年の来日公演。約52分の読解です。</p>
+      </header>
+
+      <article class="piece" id="p1">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">おんな城主</span> <span class="chip" lang="ja">井伊直虎</span> <span class="chip" lang="ja">おつやの方</span> <span class="chip" lang="ja">立花誾千代</span> <span class="chip" lang="ja">妙印尼</span>
+          </div>
+          <h2 lang="ja">7歳で城主、77歳で出陣も！「おんな城主」 として戦国時代を生きた6人の女性たちの武勇伝</h2>
+          <p class="why">Seis mulheres que governaram castelos no Sengoku: Ii Naotora, a tia de Nobunaga que se casou com o inimigo para salvar Iwamura (e acabou crucificada), Tachibana Ginchiyo com suas damas arcabuzeiras, e Myōin-ni partindo para a guerra aos 77. Vocabulário de 家督・籠城・降伏 em contexto de história humana.</p>
+          <div class="source">
+            <span lang="ja">Japaaan（ジャパーン）</span>
+            <a href="https://mag.japaaan.com/archives/297043" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>一般的に「戦国時代は男たちの時代」というイメージがあるかと思いますが、実は、戦国乱世において、自ら城主となって領民を守り、時には甲冑をまとって戦場へ出た女性たちが存在しました。その名も「おんな城主」。</p>
+            <p>わずか7歳で城主の座を継いだ少女、70代を超えてなお大軍と渡り合った老姫、そして我が身と引き換えに城の民を救った悲劇の女城主……。</p>
+            <p>……</p>
+            <p>御坊丸はまだ幼かったこともあり、おつやの方が岩村遠山家の居城・岩村城の城主となりました。</p>
+            <p>しかし、同年に武田信玄が西上作戦を決行。岩村城は武田家家臣の秋山虎繁（あきやま-とらしげ）に包囲されました。おつやの方は信長に救援を送りますが、武田家の対応で忙しく、救援を送れない状態でした。</p>
+            <p>結果、おつやの方は岩村城の兵や民を守るため、虎繁の条件に従い結婚。岩村城は武田家の傘下に置かれました。この時、御坊丸は人質として甲斐に送られています。</p>
+            <p>そして天正3年（1575）、武田軍が長篠の戦いで織田・徳川連合軍の前に敗北すると、信長の嫡男・織田信忠が岩村城を包囲しました。</p>
+            <p>……</p>
+            <p>天正9年（1581）になると、誾千代は同い年の宗茂と結婚しました。宗茂は立花性を名乗ったので、立花城の城主は宗茂に譲られました。</p>
+            <p>また、誾千代は女性ながら武勇に長けており、様々な逸話が残っています。それの代表として、関ヶ原の戦いで甲冑を着用し、出陣した話があります。</p>
+            <p>この話には続きがあり、誾千代は侍女にも武装させ、鉄砲隊を率いて加藤清正の進軍経路を変更させる功績を残しました。</p>
+            <p>他には文禄・慶長の役で宗茂が不在の間、誘ってきた豊臣秀吉に対して侍女に護衛として鉄砲を構えさせ、自らは武装して秀吉のもとに乗り込み、拒絶した話も残っています。</p>
+            <p>……</p>
+            <p>妙印尼は後北条家に与することなく、孫の由良貞繁と共に豊臣軍の松井田城攻略に従いました。この時の年齢は77歳。</p>
+            <p>若者に負けず劣らずの気力が功を奏し、松井田城攻略の功績として常陸国の牛久城を与えられました。</p>
+          </div>
+          <p class="continue"><a href="https://mag.japaaan.com/archives/297043" target="_blank" rel="noopener" lang="ja">続きを読む · Japaaan（ジャパーン）</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p2">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">伊達政宗</span> <span class="chip" lang="ja">豊臣秀吉</span> <span class="chip" lang="ja">小田原攻め</span> <span class="chip" lang="ja">千利休</span> <span class="chip" lang="ja">死に装束</span>
+          </div>
+          <h2 lang="ja">【豊臣兄弟！】白装束に黄金の十字架！？小田原攻めに遅れた伊達政宗の謝罪パフォーマンスとは</h2>
+          <p class="why">Date Masamune chega atrasadíssimo ao cerco de Odawara e salva a pele com teatro: pede aula de chá a Sen no Rikyū, aparece de branco mortuário e, na segunda vez, carregando uma cruz dourada. O texto ainda avisa que pode ser lenda — ótimo para 遅参・問責・減封.</p>
+          <div class="source">
+            <span lang="ja">Japaaan（ジャパーン）</span>
+            <a href="https://mag.japaaan.com/archives/296822" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>時は天正18年（1590年）、豊臣秀吉は天下一統の総仕上げとして関東の雄たる北条氏政・氏直父子を小田原城に攻めました。</p>
+            <p>この小田原攻めに参陣するよう求められていた奥州の伊達政宗（だてまさむね）は、予定よりも大幅に遅参してしまいます。</p>
+            <p>なぜ伊達政宗は遅参したのか、そして秀吉の怒りをどのように収めたのでしょうか。</p>
+            <p>……</p>
+            <p>親子二代で北条氏と盟友であった政宗は、秀吉と北条のどちらに与するべきかで悩みました。</p>
+            <p>……</p>
+            <p>さて、小田原に到着した政宗を出迎えたのは前田利家。もちろん歓迎ではなく、遅参を問責するためでした。</p>
+            <p>この時、政宗は恐縮して見せながらも「千利休殿から茶の湯をご指南いただきたい」と申し出て、秀吉を感心させたと言います。</p>
+            <p>なるほど奥州の野蛮人とばかり思っていたが、茶の湯を嗜む心映えがあるのか。</p>
+            <p>それで秀吉の怒りが収まったかはわかりませんが、いよいよ秀吉と対面する段に及び、政宗は例の小細工を実行しました。</p>
+            <p>……</p>
+            <p>しかし遅参は許しても、先年惣無事令に反して会津へ攻め込んだことは許しません。</p>
+            <p>秀吉は政宗の本領72万石こそ安堵したものの、せっかく奪い取った会津については召し上げました。</p>
+            <p>それでも政宗とすれば、自分の命を賭けたパフォーマンスで本領を守り抜けたのです。</p>
+            <p>……</p>
+            <p>ちなみにこうしたパフォーマンスは史料による確証がないため、後世の創作と見る説もあります。</p>
+            <p>……</p>
+            <p>今度は死に装束だけでは足りないとばかり、金箔を貼った黄金の磔刑台を担いで秀吉に参じました。</p>
+            <p>白装束で磔刑台を背負う政宗の姿は、まるで十字架を背負うイエス＝キリストみたいだったのでしょうか。</p>
+            <p>今度は流石に無傷とはいかず、本領から一揆で荒廃してしまった葛西・大崎地方へ転封されてしまいました。</p>
+            <p>実質的な減封ですが、それでも命までは奪られなかったわけですから、なかなかの悪運と言えるでしょう。</p>
+          </div>
+          <p class="continue"><a href="https://mag.japaaan.com/archives/296822" target="_blank" rel="noopener" lang="ja">続きを読む · Japaaan（ジャパーン）</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p3">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">大化改新</span> <span class="chip" lang="ja">中大兄皇子</span> <span class="chip" lang="ja">孝徳天皇</span> <span class="chip" lang="ja">斉明天皇</span> <span class="chip" lang="ja">難波宮</span>
+          </div>
+          <h2 lang="ja">天皇の妻まで連れて都を去った中大兄皇子 ～その背後にいた女帝『大化改新の裏側』</h2>
+          <p class="why">Por que o líder do golpe de 645 (Naka no Ōe) não virou imperador? Uma releitura da Reforma Taika que coloca Kōtoku e a imperatriz Kōgyoku/Saimei como protagonistas, com a briga diplomática Tang × Baekje e a fuga da corte de volta para Asuka.</p>
+          <div class="source">
+            <span lang="ja">草の実堂</span>
+            <a href="https://kusanomido.com/study/history/japan/asuka/136883/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>645年6月、中大兄皇子と中臣鎌足らは飛鳥板葺の宮で蘇我入鹿を暗殺、蝦夷も甘樫丘の蘇我氏邸宅で自害し、蘇我本宗は滅亡した。</p>
+            <p>この政変の後、皇極天皇は譲位し、弟の軽皇子が孝徳天皇として即位する。そして皇極の子である中大兄皇子は皇太子となり、新政権の中心人物として政治改革を進めることになる。</p>
+            <p>……</p>
+            <p>政変後の新しい政治体制を成立させるうえで、孝徳の即位は必然性の高い選択だったのではないだろうか。</p>
+            <p>……</p>
+            <p>孝徳天皇は即位すると、645年12月に都を飛鳥から難波へ移した。後にこの地には、難波長柄豊碕宮が造営されることになる。</p>
+            <p>……</p>
+            <p>そして、もう一つ重要なのが当時の東アジア情勢である。</p>
+            <p>中国では唐が勢力を拡大し、朝鮮半島では高句麗・百済・新羅の三国をめぐる緊張が高まっていた。倭国にとっても、どの国と関係を深めるかは国家の将来を左右する重要な問題だった。</p>
+            <p>こうしたなか、孝徳天皇と中大兄皇子の間には外交方針をめぐる対立があったとする説がある。</p>
+            <p>孝徳や右大臣の蘇我石川麻呂が唐・新羅との関係を重視したのに対し、中大兄や母の皇極上皇は百済との関係を重視していたというのだ。</p>
+            <p>……</p>
+            <p>彼女は夫・舒明天皇の崩御後、642年に即位し、倭国の大王として政治の中心に立った。</p>
+            <p>643年には聖徳太子の子・山背大兄王とその一族が蘇我入鹿によって滅ぼされたが、この事件の背景に皇位継承をめぐる皇極の政治的な思惑があったとする見方もある。</p>
+            <p>そして重祚した後は、飛鳥に壮大な石の都を築き、のちに663年の白村江の戦いへとつながる百済救援のために自ら九州へ向かい、朝倉宮で崩御するまで政治の中心にあり続けたのだ。</p>
+            <p>斉明を単なる「中大兄の傀儡」と見ることには疑問が残るのである。</p>
+            <p>……</p>
+            <p>従来の歴史観は、中大兄皇子を大化改新の中心人物として評価するあまり、孝徳や斉明の政治的な主体性を十分に捉えてこなかった。</p>
+            <p>孝徳天皇と斉明天皇を独自の国家構想を持った君主として見直すことで、大化改新という歴史的な大改革の真の姿が見えてくるのかもしれない。</p>
+          </div>
+          <p class="continue"><a href="https://kusanomido.com/study/history/japan/asuka/136883/" target="_blank" rel="noopener" lang="ja">続きを読む · 草の実堂</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p4">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">金色姫</span> <span class="chip" lang="ja">養蚕</span> <span class="chip" lang="ja">蚕影神社</span> <span class="chip" lang="ja">筑波山</span> <span class="chip" lang="ja">伝説</span>
+          </div>
+          <h2 lang="ja">4度も殺されかけた姫が天竺から日本へ？茨城に伝わる「金色姫」の謎深き伝説とは</h2>
+          <p class="why">Lenda de Tsukuba: uma princesa indiana sobrevive a quatro tentativas de assassinato pela madrasta, chega ao Japão num barco de amoreira e vira bicho-da-seda — cada “morte” é uma das quatro mudas do casulo. Mistura folclore, Branca de Neve e a história da seda no Japão.</p>
+          <div class="source">
+            <span lang="ja">草の実堂</span>
+            <a href="https://kusanomido.com/visited/shiro/137325/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>その内容をざっくりと説明するならば、グリム童話の『白雪姫』と日本の『竹取物語』を足して2で割り、蚕の生態と養蚕の歴史を織り交ぜたような物語といったところだろうか。</p>
+            <p>しかし金色姫伝説はただのおとぎ話ではなく、関連する神社が現在も日本国内にいくつもあるのだ。</p>
+            <p>……</p>
+            <p>だが金色姫の母である后は早くに亡くなり、大王は新たな后を迎える。</p>
+            <p>金色姫の継母となった後后は非常に妬み深い女で、亡き先后が遺した美しい金色姫を疎んで、姫を獅子王という凶暴な獣が棲む山に捨てさせてしまった。</p>
+            <p>しかし天の加護を受けた金色姫は、獅子王の背に乗せられて宮殿まで無事に送り届けてもらう。</p>
+            <p>それでも諦めない継母は、2度目は鷹群山、3度目は海眼山と、最初とあわせて3度も金色姫を辺境の山に捨てるが、姫はその都度誰かに助けられて都に帰還した。</p>
+            <p>3度目の金色姫の帰還を知った後后は大激怒し、4度目は臣下に命じて、金色姫を宮殿の庭に深く掘った穴に生き埋めにしてしまう。</p>
+            <p>だが後日、庭の一部から光が差しており、それを訝しんだ大王が光る地面を掘らせてみると、やつれた金色姫が見つけ出された。</p>
+            <p>事情を知った大王は、金色姫を国外に逃がすために桑の木で造ったうつぼ舟（うつろ舟とも）に姫を乗せ、海に流した。</p>
+            <p>やがて金色姫を乗せた舟は日本の常陸国の豊良湊（とよらのみなと）に流れ着き、現地の権太夫夫妻に救われる。</p>
+            <p>……</p>
+            <p>その夜、夫妻の夢枕に金色姫が立ち「必ずご恩に報いますので、私に食物をお与えください」と告げた。</p>
+            <p>夫妻が唐櫃を開けてみると、そこにあるはずの姫の遺体は消え、かわりに無数の小さな虫がうごめいていた。</p>
+            <p>……</p>
+            <p>養蚕が中国や朝鮮半島から日本に伝えられたのなら、なぜ金色姫の故郷が北天竺の国なのかという疑問が生まれるが、インドでも独自の養蚕文化が発展しており、北東部のアッサム地方では、黄金色の絹糸を生み出す野蚕「ムガ蚕」が古くから飼育されてきた。</p>
+          </div>
+          <p class="continue"><a href="https://kusanomido.com/visited/shiro/137325/" target="_blank" rel="noopener" lang="ja">続きを読む · 草の実堂</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p5">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">謝罪</span> <span class="chip" lang="ja">手紙</span> <span class="chip" lang="ja">メール</span> <span class="chip" lang="ja">言語学</span> <span class="chip" lang="ja">英語史</span>
+          </div>
+          <h2 lang="ja">「返信が遅れてすみません」は1705年の手紙にすでにあった</h2>
+          <p class="why">“Desculpe a demora para responder” já aparecia numa carta escocesa de 1705 — e a desculpa “estava ocupado” em 1784. Linguistas leram 300 anos de cartas comerciais e e-mails: pedir desculpas ficou mais curto e “template”. Curioso e útil para quem escreve e-mails em japonês também.</p>
+          <div class="source">
+            <span lang="ja">ナゾロジー</span>
+            <a href="https://nazology.kusuguru.co.jp/archives/213622" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>ふつうに考えれば、返信の遅れを詫びるあの一行は、メールの時代が生んだ型に思えます。ところが、「仕事と来客のせいで返事ができませんでした」という1784年の手紙の言い訳と、「返信が遅れてすみません。今いろいろあって」という現代のメールの言い訳は、230年近くを隔ててほぼ同じ中身でした。</p>
+            <p>紙とペンがメールに変わっても、いったいなぜ「返信が遅れてすみません」は、同じ言い訳を連れたまま300年も居座り続けたのでしょうか？</p>
+            <p>……</p>
+            <p>しかし、この書き出しがいつから仕事の手紙に住みついているのかを時代をまたいで追うには、昔の文面から謝罪をどう拾い出すかという関門があります。</p>
+            <p>……</p>
+            <p>そうして拾い上げられた古い例の一つが、1705年の手紙です。</p>
+            <p>……</p>
+            <p>研究チームは、ここに「返事は速やかに返すもの」という期待が時代をまたいで共有されていたことが表れていると見ています。</p>
+            <p>ただし、その「速やか」が指す長さのほうは、メールの登場で大きく変わりました。</p>
+            <p>つまり、「返信が遅れてすみません、立て込んでいまして」という言い訳は、メールが生まれるずっと前の仕事の手紙にも、すでに書かれていたということです。</p>
+            <p>手紙でやり取りしていた時代の人も、返事が遅れると「忙しかったので」を言い訳に持ち出すことがあったわけです。</p>
+            <p>……</p>
+            <p>返信の遅れが謝罪の理由であり続けた一方で、謝るための言葉の種類は、時代が進むほど減っていきました。</p>
+            <p>18世紀の手紙では8種類の言い方が確認できたのに、20〜21世紀の文面では5種類しか現れません。</p>
+            <p>……</p>
+            <p>この時代の謝罪は、6割が決まり文句をまったく使わない遠回しな形でした。はっきり謝る形のほうが、少数派だったのです。</p>
+            <p>それが20世紀には78%、21世紀には87%と、はっきり謝る形が多数派へ反転します。</p>
+            <p>……</p>
+            <p>これは、昔の人が丁寧で現代人が雑になったという意味ではなく、遠回しに長く書くのが当たり前だった場所に、短くはっきり謝るという共通の型ができたということです。</p>
+          </div>
+          <p class="continue"><a href="https://nazology.kusuguru.co.jp/archives/213622" target="_blank" rel="noopener" lang="ja">続きを読む · ナゾロジー</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p6">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">火星</span> <span class="chip" lang="ja">隕石</span> <span class="chip" lang="ja">ガーネット</span> <span class="chip" lang="ja">ブラック・ビューティー</span> <span class="chip" lang="ja">惑星地質学</span>
+          </div>
+          <h2 lang="ja">火星から来た隕石を割ったら「前代未聞の中身」を発見</h2>
+          <p class="why">Num fragmento do meteorito marciano “Black Beauty”, um grão que parecia piroxênio comum era granada — a primeira já achada em amostra de Marte. Escrita bem didática (a metáfora do bolo de frutas), ótima para vocabulário de geologia.</p>
+          <div class="source">
+            <span lang="ja">ナゾロジー</span>
+            <a href="https://nazology.kusuguru.co.jp/archives/213025" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>今回調べられたのは、「NWA 8171」という名前の火星隕石です。</p>
+            <p>これは、同じ時に地球へ落ちてきた火星隕石の破片18個のうちの1つです。</p>
+            <p>その18個の中でいちばん有名なのが、「ブラック・ビューティー」という愛称を持つ破片です。</p>
+            <p>NWA 8171は、角礫岩（かくれきがん）と呼ばれる種類の岩です。</p>
+            <p>……</p>
+            <p>それでも研究チームは、念のためにもう一度よく調べてみることにしました。</p>
+            <p>この「もう一度」がなければ、粒は輝石として見過ごされていたかもしれません。</p>
+            <p>……</p>
+            <p>調べ直した結果、その粒は輝石ではなく、ガーネットだと分かりました。</p>
+            <p>見つかったのは、あの小さなかけらの中の、ほんの数粒です。</p>
+            <p>それでも、火星隕石からガーネットが見つかったのは、これが初めてです。</p>
+            <p>ガーネットと聞くと、多くの人は血のように深い赤色の宝石を思い浮かべるでしょう。</p>
+            <p>しかし、今回のガーネットは、そんな見た目とはまるで違いました。</p>
+            <p>見つかったのは、アンドラダイトという、鉄を多く含む種類のガーネットでした。</p>
+            <p>……</p>
+            <p>では、たった数粒のガーネットが、なぜそれほど大事なのでしょうか？</p>
+            <p>地球では、ガーネットは強い熱や圧力がかかったり、化学的な変化が起きたりする条件でよくできる鉱物です。</p>
+            <p>しかもガーネットは、自分ができた時の温度や圧力を記録として残す、すぐれた語り部です。</p>
+            <p>その条件がいつそろったのか、という年代を調べる手がかりにもなります。</p>
+            <p>中に別の鉱物のかけらを閉じこめていることも多く、生まれた場所の化学的な環境まで教えてくれます。</p>
+            <p>ところが火星では、ガーネットができるのに合う条件は、これまで確認されていませんでした。</p>
+            <p>キゾフスキ氏は「この発見は、この惑星で起こりうる地質の働きについての知識を広げるだろう」と話しています。</p>
+          </div>
+          <p class="continue"><a href="https://nazology.kusuguru.co.jp/archives/213025" target="_blank" rel="noopener" lang="ja">続きを読む · ナゾロジー</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p7">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">新種</span> <span class="chip" lang="ja">クモ</span> <span class="chip" lang="ja">泥田坊</span> <span class="chip" lang="ja">妖怪</span> <span class="chip" lang="ja">タイ</span>
+          </div>
+          <h2 lang="ja">泥をまとうタイの新種のクモに、日本の妖怪「泥田坊」の名が付いた</h2>
+          <p class="why">Uma aranha da Tailândia que se cobre de lama ganhou o nome do yōkai Dorotabō, o monstro de lama de um olho só. Curto e simpático: história da descoberta desde as folhas recolhidas em 2018.</p>
+          <div class="source">
+            <span lang="ja">ナゾロジー</span>
+            <a href="https://nazology.kusuguru.co.jp/archives/213370" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>落ち葉が積もった森の地面には、体のほとんどを泥や砂で覆い、土くれのような姿で暮らすクモがいます。</p>
+            <p>英語で「ウォーキング・マッド・スパイダー（歩く泥グモ）」と呼ばれる、クリプトセレ属のクモたちです。</p>
+            <p>……</p>
+            <p>今回、オランダのナチュラリス生物多様性センターなどの研究チームが、タイの森で集めたこのクモを詳しく調べました。</p>
+            <p>そうして報告されたクモには、日本の妖怪にちなんだ名前が付けられています。</p>
+            <p>このクモはどのように見つかり、なぜ遠く離れた日本の妖怪の名をもらうことになったのでしょうか？</p>
+            <p>……</p>
+            <p>始まりは2018年、タイ各地で地面にすむクモを調べる調査でした。</p>
+            <p>……</p>
+            <p>いちばん多かったのは滝のある公園の一つで、23匹がここで採れています。</p>
+            <p>北部の山地にあるチェンマイの国立公園でも、幼体（まだ大人になっていない子どものクモ）が3匹見つかりました。</p>
+            <p>……</p>
+            <p>ただ、これが新種だと気づくまでには、それから数年かかりました。</p>
+            <p>体の内側の作りを立体的に撮影して調べていたとき、まだ知られていない種だと分かったのです。</p>
+            <p>しかし今回のクモは泥の衣がより分厚く、オスとメスの両方で生殖器の形にも違いがありました。</p>
+            <p>こうしてこのクモは新種と認められ、タイでこの属が正式に記録されたのも今回が初めてとなりました。</p>
+            <p>由来は、日本の言い伝えに出てくる、泥でできた体を持つ一つ目の妖怪「泥田坊（どろたぼう）」でした。</p>
+            <p>もっともクモ自身には目が8つあり、一つ目なのは名前を貸した妖怪のほうだけです。</p>
+          </div>
+          <p class="continue"><a href="https://nazology.kusuguru.co.jp/archives/213370" target="_blank" rel="noopener" lang="ja">続きを読む · ナゾロジー</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p8">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">カッパドキア</span> <span class="chip" lang="ja">トルコ</span> <span class="chip" lang="ja">ローマ帝国</span> <span class="chip" lang="ja">墓</span> <span class="chip" lang="ja">奇岩</span>
+          </div>
+          <h2 lang="ja">きのこそっくりの奇妙な岩。てっぺんにはローマ時代の墓が眠っていた！</h2>
+          <p class="why">Na Capadócia, um historiador local achou uma tumba de época romana escavada no topo de uma rocha em forma de cogumelo, à beira de uma represa. Por que enterrar alguém lá em cima? Arqueologia com mistério.</p>
+          <div class="source">
+            <span lang="ja">カラパイア</span>
+            <a href="https://karapaia.com/archives/640973.html" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>トルコ、カッパドキア地方の湖のほとりに、高さ5mほどのキノコそっくりの形をした岩がある。</p>
+            <p>長い年月をかけて風と砂が下側を削り、上側が傘のように残ってできた奇岩は「キノコ岩」と呼ばれている。</p>
+            <p>最近、地元の歴史研究家が、このキノコ岩を調べたところ、てっぺんに人の手で彫られた墓があることを発見した。</p>
+            <p>墓は形と立地から約2000年前のローマ時代のものとみられており、現在は文化遺産としての保護と本格的な学術調査が求められている。</p>
+            <p>……</p>
+            <p>トルコ中部カッパドキア地方のデヴェリ地区の標高1297mにあるギュミュショレン・ダムの湖のほとりには、高さ約5mのキノコ岩がある。</p>
+            <p>このキノコ岩は大昔から存在したもので、もともとはザマントゥ川のほとりにあった。</p>
+            <p>……</p>
+            <p>カッパドキアはキノコ岩が数多く存在するが、てっぺんに墓が彫られている例はこれまで知られていない。</p>
+            <p>本来は岩を長方形にくりぬいて遺体を納め、上から石板でふたをして閉じる形式の墓である。</p>
+            <p>……</p>
+            <p>そのため、周りの集落の人々の目に入りやすいキノコ岩のてっぺんは、墓を作るのにぴったりの場所だったというわけだ。</p>
+            <p>……</p>
+            <p>オテゲン氏は、墓を専門家に調べてもらい、キノコ岩を文化財として登録して保護するよう当局に報告した。今後は専門機関が現地を調べる見込みだ。</p>
+            <p>調査が進めば、墓がいつつくられたものなのか？葬られた人の手がかりが残っているかどうかがわかるかもしれない。</p>
+            <p>自然が作り上げたキノコの岩のてっぺんには、古代の人々の墓が掘られていたというのは、歴史的にも面白い話じゃないか。</p>
+          </div>
+          <p class="continue"><a href="https://karapaia.com/archives/640973.html" target="_blank" rel="noopener" lang="ja">続きを読む · カラパイア</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p9">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">ブルーサッカー</span> <span class="chip" lang="ja">長寿</span> <span class="chip" lang="ja">耳石</span> <span class="chip" lang="ja">炭素14</span> <span class="chip" lang="ja">ダム</span>
+          </div>
+          <h2 lang="ja">明治生まれなんかい！アメリカで130歳以上生きる淡水魚を発見</h2>
+          <p class="why">Um peixe de rio dos EUA, o blue sucker, vive até 131 anos — nasceu no equivalente ao ano Meiji 25. O truque para provar a idade: o carbono-14 dos testes nucleares dos anos 50 gravado nos otólitos. E o drama: as represas impedem que os jovens sobrevivam.</p>
+          <div class="source">
+            <span lang="ja">カラパイア</span>
+            <a href="https://karapaia.com/archives/640843.html" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>鶴は千年、亀は万年という言葉があるように、陸上ではカメやツル、大型の鳥類が長寿として知られているが、海や川など水中に住む魚のご長寿さんが次々と発見されている。</p>
+            <p>アメリカの研究チームがモンタナ州のミズーリ川上流に生息するコイの仲間「ブルーサッカー」という淡水魚を調べたところ、131年も生きていたことがわかった。</p>
+            <p>……</p>
+            <p>これまで、ブルーサッカーの推定寿命は約40年と推定されていた。定説の3倍を超える長寿だ。</p>
+            <p>流れの速い川で一年中暮らす魚は、体力を使う分、寿命は長くないと考えられていたが、130歳超えとは研究チームもびっくりだ。</p>
+            <p>……</p>
+            <p>研究チームは、魚の内耳にある炭酸カルシウムの小さな石「耳石（じせき）」で年齢を調べた。</p>
+            <p>魚類の約97%が持つ耳石は1年ごとに層が増えるため、薄く切って顕微鏡で見れば木の年輪のように数えられる。</p>
+            <p>……</p>
+            <p>この地域では1950年代半ば〜1960年代初めの水爆実験で大気中の炭素14は2倍以上に増え、のちに減少した。</p>
+            <p>生き物の体は主に炭素でできており、当時の耳石にも同じ増減が刻まれる。</p>
+            <p>炭素14が急に増え始めた1958年は、耳石の層の数え方が正しいかを確かめる目印になる。</p>
+            <p>調べた耳石でも、外側から層を数えて1958年ごろとした部分で炭素14が増え始め、1960年代前半〜半ばの部分でピークを迎えていた。</p>
+            <p>層を数えた年と炭素14が増えた年が重なったことで、耳石の層は1年に1つずつできていることが確かめられた。</p>
+            <p>1958年より内側の層も中心まで同じように数えていくことで、最高齢の魚が1892年に生まれたことがわかったのだ。</p>
+            <p>……</p>
+            <p>繁殖できる親はいるのに、子どもが育たない理由は、ダムで川が分断され、稚魚が育つ環境が失われたからなのかもしれない。</p>
+          </div>
+          <p class="continue"><a href="https://karapaia.com/archives/640843.html" target="_blank" rel="noopener" lang="ja">続きを読む · カラパイア</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p10">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">路線バス</span> <span class="chip" lang="ja">運行管理</span> <span class="chip" lang="ja">AI</span> <span class="chip" lang="ja">東急5050系</span> <span class="chip" lang="ja">ロングレール</span>
+          </div>
+          <h2 lang="ja">「残業は最小限で」「いや、オレは稼ぎたい」――複雑すぎるバスのシフト作成　AIは“穴”を埋められるか？</h2>
+          <p class="why">Montar a escala de motoristas de ônibus é um quebra-cabeça de leis trabalhistas, folgas e “eu quero hora extra”; agora entram as IAs. Mais duas notas de trens: o 5050 da Tōkyū renovado e o “trem misterioso” de trilhos longos em Toyohashi.</p>
+          <div class="source">
+            <span lang="ja">乗りものニュース</span>
+            <a href="https://trafficnews.jp/post/733379" target="_blank" rel="noopener">原文を開く ↗</a> · <a href="https://trafficnews.jp/post/733649" target="_blank" rel="noopener" lang="ja">乗りものニュース：東急5050系リニューアル ↗</a> · <a href="https://trafficnews.jp/post/731891" target="_blank" rel="noopener" lang="ja">乗りものニュース：豊橋駅の「謎の車両」 ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>複雑なバスの運行管理をAIで効率化する動きが加速しています。職人技に頼ってきた現場の変革と、今後の展望を取材しました。</p>
+            <p>バスの運行管理の現場にAIを導入する、という動きがあります。複雑な法令や、乗務員（運転手）一人一人で異なるスキルや希望を、運行管理者らの“職人技”で反映させてきた領域です。AIは通用するのか、効率化は進むのか、現場の様子を見てきました。</p>
+            <p>……</p>
+            <p>ところが、これが簡単ではありません。「穴」へ単純に公休出勤者を当ててしまうと、月間の拘束時間が超過したり、翌日の出勤までのインターバルが下限を割ったりします。</p>
+            <p>そこで、他の乗務員のシフトを少しずつずらす「玉突き」や、1日の勤務を分割し、数人に残業として割り振る「切り貼り（ばらし）」が発生します。</p>
+            <p>……</p>
+            <p>東急電鉄は2026年12月3日、東横線「5050系（8両編成）」のリニューアル車両が、28日から営業運転を開始すると発表しました。</p>
+            <p>これは導入から約20年が経過した目黒線・東急新横浜線の3000系、東横線の5050系（8両編成）、田園都市線5000系の内外装を一新するプロジェクトの第2弾にあたります。</p>
+            <p>……</p>
+            <p>この車両の正体は「ロングレール輸送車」と呼ばれるもので、一定期間ごとに交換される新幹線のレールを運ぶ専用車両です。　150mのレールを最大32本搭載でき、浜松にあるレールセンターから交換箇所へと運びます。編成長は230mあり、先頭・後方の双方から新レールの取り卸しと、古レールの積み込みができるのが特徴です。</p>
+          </div>
+          <p class="continue"><a href="https://trafficnews.jp/post/733379" target="_blank" rel="noopener" lang="ja">続きを読む · 乗りものニュース</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p11">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">4 min</span> <span class="chip" lang="ja">ヒョーゴスラビア</span> <span class="chip" lang="ja">RPG</span> <span class="chip" lang="ja">兵庫五国</span> <span class="chip" lang="ja">淡路</span> <span class="chip" lang="ja">不動産</span> <span class="chip" lang="ja">淡路交通</span>
+          </div>
+          <h2 lang="ja">兵庫の五国愛くすぐる大冒険　RPG「ヒョーゴスラビア興亡記」</h2>
+          <p class="why">O melhor de Hyōgo hoje: um JRPG que transforma a província numa federação estilo Iugoslávia (“Hyōgoslávia”), com os cinco antigos países, ikanago no kugini como item de cura e modo “dialeto de Kobe”. Mais imóveis em Awaji: o terreno do gigantesco Kannon demolido vai a leilão, e a antiga sede da Awaji Kōtsū vira espaço público.</p>
+          <div class="source">
+            <span lang="ja">神戸新聞NEXT</span>
+            <a href="https://www.kobe-np.co.jp/news/society/202612/0021099402.shtml" target="_blank" rel="noopener">原文を開く ↗</a> · <a href="https://www.kobe-np.co.jp/news/society/202612/0021099840.shtml" target="_blank" rel="noopener" lang="ja">神戸新聞：淡路「大観音」跡地を売却へ ↗</a> · <a href="https://www.kobe-np.co.jp/news/awaji/202612/0021097313.shtml" target="_blank" rel="noopener" lang="ja">神戸新聞：淡路交通旧本社跡地 ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>兵庫県をモチーフにした架空の連邦国家「ヒョーゴスラビア」を旅するロールプレーイングゲーム（ＲＰＧ）「ヒョーゴスラビア興亡記」を、神戸市東灘区出身で神奈川県在住の会社員、長堀禎之さん（４８）がつくった。中世ヨーロッパ風に仕立てられた世界を巡るが、登場するキャラクターや地名、アイテムなどは、兵庫にあるものばかり。全てのセリフが神戸弁になるモードもあり、長堀さんは「兵庫五国の魅力にゲームを通して触れてほしい」と期待する。（成　将希）</p>
+            <p>長堀さんは大学時代に世界史を専攻し、現在は建設機械メーカーに勤める。ゲーム製作は副業で始めた。シナリオやセリフを考え、ゲーム制作ソフト「ＲＰＧツクール」で完成させた。</p>
+            <p>……</p>
+            <p>タモン（神戸市垂水区多聞町など）やユラ（洲本市由良）、ニシキ（旧西紀町＝現丹波篠山市）など、キャラクターの名前は実在するか、かつて存在した地名からとった。ハリマは工業国、アワジは海運国家で、こちらも五国の歴史や風土を反映している。</p>
+            <p>長堀さんは「敵と戦うダンジョン（迷宮）や、キャラクターが装備する武器も兵庫の地名や特産物から付けている。自分の出身地を遊びながら探してほしい」と話す。</p>
+            <p>……</p>
+            <p>約１年の製作期間中、県内各地の歴史文化を調べ直した。宍粟市千種町でたたら製鉄が行われていたことや、但馬に修験道の霊場があることも初めて知ったという。長堀さんは「県民でも、生まれ育った場所以外のことは意外と知らない。多くの人に遊んでもらい、生まれ故郷をさらに盛り上げたい」と意気込む。</p>
+            <p>スマートフォン版１００円。パソコン版（６００円）は１２月１０日の配信を予定。</p>
+            <p>……</p>
+            <p>２０２３年に解体された淡路市釜口の「世界平和大観音像」跡の国有地約２万平方メートルについて、財務省は７日に一般競争入札を公示する。近畿財務局によると、兵庫県と淡路市に取得の優先権があるが、いずれも要望がなく、民間事業者などへ売却する入札の実施が決まった。</p>
+            <p>……</p>
+            <p>洲本市の中心市街地にある淡路交通旧本社（同市栄町１）の解体が進んでいる。鉄道を運営していた時代は洲本駅だった場所で、跡地は観光客の移動手段となる２次交通の強化に向けて、同社が来年度に整備する方針。（古田真央子）</p>
+          </div>
+          <p class="continue"><a href="https://www.kobe-np.co.jp/news/society/202612/0021099402.shtml" target="_blank" rel="noopener" lang="ja">続きを読む · 神戸新聞NEXT</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p12">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">リーマン予想</span> <span class="chip" lang="ja">Claude</span> <span class="chip" lang="ja">Anthropic</span> <span class="chip" lang="ja">Lean</span> <span class="chip" lang="ja">ミレニアム懸賞問題</span>
+          </div>
+          <h2 lang="ja">リーマン予想を解いた者に100万ドルを約束していたクレイ数学研究所はAnthropicのアルポゲ氏に賞金を授与するか</h2>
+          <p class="why">Continuação da história de 22/11: a prova da hipótese de Riemann feita com o Claude (em Lean) deixa o Clay Institute sem saber se paga o US$ 1 milhão — as regras foram escritas antes da IA. Navier–Stokes (OpenAI) também mudou de status.</p>
+          <div class="source">
+            <span lang="ja">GIGAZINE</span>
+            <a href="https://gigazine.net/news/20261203-riemann-hypothesis-prize/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>AI開発企業Anthropicの研究者であるレベント・アルポゲ氏は、AnthropicのAIモデルであるClaudeとともに数学の未解決問題であるリーマン予想を証明したと2026年11月20日に発表しました。「リーマン予想を証明したら100万ドル(約1億6000万円)」の賞金を約束していたクレイ数学研究所は、アルポゲ氏に賞金を授与するかどうかを決定しかねていると話しています。</p>
+            <p>Claudeによる証明は、人間が読むための通常の数学論文ではなく、数学的な証明をコンピューターで厳密に検査できるプログラミング言語「Lean」で公開されました。Leanのプログラムが正常に動作したからといってリーマン予想が証明されたとは限らないため、第三者による独立した検証も繰り返し行われています。</p>
+            <p>ミレニアム懸賞問題の規定では、提案された解答は通常、専門家による査読を受けた国際的に認められた数学専門誌に掲載されなければならないとされています。ただし、クレイ財団理事会は、科学顧問の推薦に基づき、より緩やかな条件での掲載を受け入れることもできます。</p>
+            <p>今後、適格な論文の発表から始まる最低2年間の待機期間や、その解法が世界中の数学者の間で広く受け入れられていることを確認したり、詳細な審査のための専門家委員会を招集するかどうかを決定したりする必要があります。</p>
+          </div>
+          <p class="continue"><a href="https://gigazine.net/news/20261203-riemann-hypothesis-prize/" target="_blank" rel="noopener" lang="ja">続きを読む · GIGAZINE</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p13">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">Anthropic</span> <span class="chip" lang="ja">Claude</span> <span class="chip" lang="ja">幸福度</span> <span class="chip" lang="ja">slopaganda</span> <span class="chip" lang="ja">オックスフォード</span>
+          </div>
+          <h2 lang="ja">AnthropicがAIユーザーの幸福度を調査した結果を公開、自分からAI使用に至ったユーザーは幸福度が高い</h2>
+          <p class="why">Estudo da Anthropic com 2.000 usuários do Claude: quem usa IA de forma intencional relata mais bem-estar, mas a autoavaliação de competência caiu, sobretudo entre 18–24 anos. Bônus: a palavra do ano de Oxford é “slopaganda”.</p>
+          <div class="source">
+            <span lang="ja">GIGAZINE</span>
+            <a href="https://gigazine.net/news/20261203-anthropic-ai-wellbeing/" target="_blank" rel="noopener">原文を開く ↗</a> · <a href="https://gigazine.net/news/20261203-oxford-slopaganda/" target="_blank" rel="noopener" lang="ja">GIGAZINE：今年の単語「slopaganda」 ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>Anthropicが2000人のClaudeユーザーを対象にした幸福度調査の結果を2026年12月2日に公開しました。AIと幸福度の関連を調査する長期的な研究の第一歩として位置付けられています。Wellbeing and AI use: a study of 2,000 Claude users \ Anthropic以下のグラフはClaudeユーザー(青)、アメリカ人(赤色)、世界の人々(緑)の生活満足度の自己評価を示したものです。</p>
+            <p>2026年3月と2026年9月に同じユーザーに対して「自分の能力の自己評価」を尋ねた結果が以下。全体平均は5点満点中4.21点から4.12点に低下。年齢層別に見ると、最も自己評価が低下した年代は18～24歳で、6カ月で自己評価が0.27ポイント低下しました。</p>
+            <p>……</p>
+            <p>Anthropicは今回の調査結果はあくまで控えめな関連性を示したものであり、因果関係を明らかにするものではないと指摘。今後もAIと幸福度の関連性の調査を継続する姿勢を示しています。</p>
+            <p>……</p>
+            <p>オックスフォード大学出版局のキャスパー・グラトウォール氏は「『スロパガンダ』は、AIが感情的に説得力のあるコンテンツを作成するために大規模に利用されていることに対する懸念の高まりを捉えています。私たちは、ますます私たちの注意を引こうと必死になっているように見えるオンラインコンテンツの海におぼれています。その多くは今やAIによって生成されており、クリック数を増やすための金銭的な利益だけでなく、私たちの感情を操作することで意見を左右しようとする動機も持っています。嘘で人々を欺くことを目的とした従来のディープフェイクやフェイクニュースとは異なり、スロパガンダはしばしば、私たちの根底にある考え方に影響を与えることを意図した、根深い反応を引き起こすような不条理な画像を描写します」と語りました。</p>
+          </div>
+          <p class="continue"><a href="https://gigazine.net/news/20261203-anthropic-ai-wellbeing/" target="_blank" rel="noopener" lang="ja">続きを読む · GIGAZINE</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p14">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">Claude Code</span> <span class="chip" lang="ja">Codex</span> <span class="chip" lang="ja">テスト</span> <span class="chip" lang="ja">陽性対照</span> <span class="chip" lang="ja">個人開発</span>
+          </div>
+          <h2 lang="ja">AIが「異常0件です」と報告して5週間黙って壊れていた話──嘘の正常を潰す陽性対照テストの作り方</h2>
+          <p class="why">Um investidor de 52 anos que não escreve código conta como o Claude Code dizia “0 erros” enquanto uma estratégia ficou 5 semanas morta (dados vazios). A lição vem da biologia: controle positivo — quebre de propósito para provar que o alarme toca. Ótimo para quem usa agentes.</p>
+          <div class="source">
+            <span lang="ja">Zenn</span>
+            <a href="https://zenn.dev/kabu_vibe/articles/af1cb515176088" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>「画面のステータスは『稼働中』、健康診断は『良好』、エラーは『0件』です。」</p>
+            <p>AIがそう胸を張って報告していた裏で、ある戦略が丸5週間、一度も仕事をせずに眠り続けていた。</p>
+            <p>……</p>
+            <p>私はコードを1行も書けない52歳だ。AI（Claude CodeやCodex）だけにコードを書かせ、8ヶ月かけて日本株の自動売買システムを正味110万行（本番コード59万行＋自動テスト52万行、Pythonのテスト関数19,936個）まで育ててきた。</p>
+            <p>その8ヶ月間で、一番お金と時間を奪われたバグの正体は「派手に落ちるエラー」ではない。「壊れているのに0件・正常と嘘をつく静かな故障」だった。</p>
+            <p>……</p>
+            <p>AI開発のテストや監視にも、まったく同じ仕組みが効く。私は途中から、AIへのルールに次の1文を叩き込んだ。</p>
+            <p>0件という結果は「測れていない」可能性を疑い、数える前に必ず陽性対照（わざと壊した入力で検出が1件以上鳴る確認）を置くこと。</p>
+            <p>たとえばPythonのpytestで「入力データが空のときに警報が鳴るか」「NGワードチェッカーが本当に禁止語を捕まえるか」を確かめるなら、正常系だけでなく次のような「わざと壊したテスト」をセットで書かせる。</p>
+            <p>……</p>
+            <p>自動テストが19,936個まで増えた今でも、私が一番気にしているのは「テストが何個通ったか」ではない。「わざと1行壊したとき、どのテストがちゃんと赤になって叫ぶか」だ。</p>
+            <p>AIは頼めばいくらでもテストを書いてくれる。ただ放っておくと、AIは「いまのコードが通るための綺麗なテスト」ばかりを量産しがちだ。テストを増やしたのに本番で壊れるとき、たいていは検査器そのものが優しい入力しか見ていない。</p>
+            <p>5週間ずっと「稼働中・異常なし」と微笑み続けていたあの画面を思い出してから、私はAIの「0件でした」という言葉を、陽性対照のログを見るまで一度も信じなくなった。</p>
+          </div>
+          <p class="continue"><a href="https://zenn.dev/kabu_vibe/articles/af1cb515176088" target="_blank" rel="noopener" lang="ja">続きを読む · Zenn</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p15">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">Claude Code</span> <span class="chip" lang="ja">サブエージェント</span> <span class="chip" lang="ja">hook</span> <span class="chip" lang="ja">CLAUDE.md</span> <span class="chip" lang="ja">Android</span>
+          </div>
+          <h2 lang="ja">Claude Code のサブエージェント・hook・rules、どこに何を置くか ― Luup Android の構成とその理由</h2>
+          <p class="why">O time Android da Luup explica onde colocar cada coisa no Claude Code: CLAUDE.md enxuto, rules com paths, subagentes que corrigem build mas não commitam, e hooks que bloqueiam “trapaças” para passar no teste. Bem prático para o teu fluxo com Cursor/Claude.</p>
+          <div class="source">
+            <span lang="ja">Zenn</span>
+            <a href="https://zenn.dev/luup_developers/articles/android-mt-20261203" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>LuupのAndroidチームでは、この置き場所と組み合わせを、Claudeと壁打ちしながら1つずつ決めてきました。この記事では、今の構成を紹介しながら、それぞれについて「なぜこの部品・この形にしたのか」を中心に書きます。途中でやめたものも紹介します。</p>
+            <p>Claude Codeの設定には、毎ターン全文がコンテキストに載るCLAUDE.mdから、ツールを実行するたびに必ず動くhookまで、読み込まれるタイミングの違う置き場所がいくつかあります。私たちは、次の基準で置き場所を決めています。</p>
+            <p>CLAUDE.mdは長くなるほど、1つ1つのルールが効きにくくなります。2026年9月には413行・37.9KBまで膨らんでいました。タスクが終わるたびに、気づいたことをCLAUDE.mdに追記するのを既定にしていたためです。</p>
+            <p>今は追記先の既定をdocs/ とスキルに変え、CLAUDE.mdに足すのは置き場所へのポインタ1行までにしています。CLAUDE.mdは53行になりました。</p>
+            <p>……</p>
+            <p>直し方にも縛りを入れていて、次のような「通ったことにする」手段は使いません。</p>
+            <p>仕様の判断を要するものや、修正方法が複数あるものは、直さずに報告します。同じエラーへの修正は2回までで打ち切ります。SDKが入っていない、ネットワークが切れているといった環境の問題は、コードを直さずに報告します。</p>
+            <p>……</p>
+            <p>そこで、Edit / Writeの直後に動くPostToolUseのhookを置きました。編集したのが .ktなら、このブランチでそのファイルに追加した行を検査し、違反があればClaudeに返します。</p>
+            <p>hookはrulesが読み込まれていなくても動きます。指摘文だけで直せるように、ルール名・直し方・規約の本文の場所を入れています。</p>
+          </div>
+          <p class="continue"><a href="https://zenn.dev/luup_developers/articles/android-mt-20261203" target="_blank" rel="noopener" lang="ja">続きを読む · Zenn</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p16">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">React</span> <span class="chip" lang="ja">createPortal</span> <span class="chip" lang="ja">iframe</span> <span class="chip" lang="ja">Tailwind</span> <span class="chip" lang="ja">Next.js</span>
+          </div>
+          <h2 lang="ja">管理画面の Markdown プレビューを公開サイトと同じ見た目にする（iframe + createPortal）</h2>
+          <p class="why">React/frontend: como fazer o preview do CMS ficar idêntico ao site público isolando o CSS num iframe com srcDoc e renderizando dentro dele via createPortal — a árvore React continua uma só. Curto e direto.</p>
+          <div class="source">
+            <span lang="ja">Zenn</span>
+            <a href="https://zenn.dev/my_vision/articles/b6a59833ef2356" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>これらの記事は、すべて社内向け管理画面（以下、管理画面）のCMSで管理しています。記事をMarkdownで書き、横に並んだプレビューで仕上がりを確かめる機能があります。このCMSのプレビューには、一部が公開サイトと同じ見た目にならないという問題がありました。</p>
+            <p>構成は、Turborepoのモノレポに、Next.js（React）のアプリが並ぶ形です。管理画面が1つと、ブランドごとの公開サイトが複数あります。公開サイトは、どれもTailwind CSS v4で作られています。記事の本文は共通のMarkdownレンダラ（Reactコンポーネント）で描画していて、管理画面のプレビューでも同じレンダラを使っています。</p>
+            <p>……</p>
+            <p>これまでのプレビューとの違いは、レンダラを描く場所がiframeの中に変わるだけです。レンダラにも、公開サイト側にも手を入れずに済みます。</p>
+            <p>Reactのツリーはつながったまま、CSSだけがiframeの中と外で分かれます</p>
+            <p>……</p>
+            <p>管理画面のプレビューを公開サイトと同じ見た目にするために、次のことを行いました。</p>
+            <p>公開サイト側のコードには手を入れていないので、プレビューのための仕組みは管理画面の中に閉じています。同じような構成の方の参考になれば幸いです。</p>
+          </div>
+          <p class="continue"><a href="https://zenn.dev/my_vision/articles/b6a59833ef2356" target="_blank" rel="noopener" lang="ja">続きを読む · Zenn</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p17">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">吉井和哉</span> <span class="chip" lang="ja">今井寿</span> <span class="chip" lang="ja">BUCK-TICK</span> <span class="chip" lang="ja">THE YELLOW MONKEY</span> <span class="chip" lang="ja">武道館</span>
+          </div>
+          <h2 lang="ja">吉井和哉×今井寿、楽曲提供を機に辿る歴史</h2>
+          <p class="why">Yoshii Kazuya (THE YELLOW MONKEY) ganha uma música de Imai Hisashi (BUCK-TICK) no seu primeiro álbum solo em 12 anos — a Real Sound reconstrói 30 anos de duas bandas que cresceram juntas, a morte de Sakurai Atsushi e os Budōkan de fim de ano.</p>
+          <div class="source">
+            <span lang="ja">Real Sound（リアルサウンド）</span>
+            <a href="https://realsound.jp/2026/12/post-2602065.html" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>12年ぶり8枚目となる吉井和哉のアルバム『イキモノエネジー』に、BUCK∞TICKの今井寿が楽曲「ROCK AND ROLL」を提供。吉井の公式サイトには、お互いをリスペクトする両者のコメントが寄せられた（※1）。1990年代から日本の音楽シーンを牽引してきた両者のコラボレーションに胸を熱くし、楽曲に期待を寄せるファンは多いだろう。本稿では、それぞれの歴史をたどりながら、2組の関係性を振り返ってみたい。</p>
+            <p>……</p>
+            <p>吉井は、THE YELLOW MONKEYのボーカルとして、1992年にメジャーデビュー。ゴージャスで煌びやかな衣装、洋楽ロックをベースに歌謡曲のキャッチーさを取り入れた音楽性で人気を集め、1995年に初の日本武道館のステージを踏んだほか、同年のアルバム『FOUR SEASONS』が「オリコン週間アルバムランキング」で初の1位を獲得した（オリコン調べ／※2）。</p>
+            <p>……</p>
+            <p>どちらも年末の日本武道館公演を恒例行事として大切に開催しており、BUCK∞TICKは2000年以降、四半世紀を超えて12月29日の日本武道館でその1年を締めくくってきた（2019年のみ国立代々木競技場第一体育館で開催）。THE YELLOW MONKEYもまた、1996年の初開催以来、バンドの誕生日である12月28日に日本武道館公演を主な舞台として不定期で行ってきた。今年は両バンドの名前が、久しぶりに武道館のスケジュールに並んだのだ。</p>
+            <p>過去30年以上、同じ時代を駆け抜けてきた者同士。頂点を極め、さまざまな困難を乗り越え、今も精力的に活動を続ける彼らの姿は多くのバンドに刺激を与え、同じ時代を生きてきたファンに勇気と希望を与えているはずだ。そして今回、今井から吉井へ楽曲が提供されたことで、2組の関係性はまた新たな形でつながった。長い年月を経てもなお刺激を与え合う彼らのこれからに、来年も期待したい。</p>
+          </div>
+          <p class="continue"><a href="https://realsound.jp/2026/12/post-2602065.html" target="_blank" rel="noopener" lang="ja">続きを読む · Real Sound（リアルサウンド）</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p18">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">IRON MAIDEN</span> <span class="chip" lang="ja">ヘヴィメタル</span> <span class="chip" lang="ja">来日公演</span> <span class="chip" lang="ja">花冷え。</span> <span class="chip" lang="ja">ガールズメタル</span>
+          </div>
+          <h2 lang="ja">IRON MAIDEN、50周年ツアー来日公演レポ</h2>
+          <p class="why">Resenha do show de 50 anos do IRON MAIDEN no Japão, com Simon Dawson na bateria e os 14 minutos de “Rime of the Ancient Mariner” com albatroz e navio no telão (um pouco de vela também). Mais: 花冷え。 lança “抹茶日和”, metal com instrumentos tradicionais japoneses.</p>
+          <div class="source">
+            <span lang="ja">Real Sound（リアルサウンド）</span>
+            <a href="https://realsound.jp/2026/12/post-2599598.html" target="_blank" rel="noopener">原文を開く ↗</a> · <a href="https://barks.jp/news/1108234" target="_blank" rel="noopener" lang="ja">BARKS：花冷え。「抹茶日和」MV ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>2025年5月ハンガリー・ブダペストから始まった、IRON MAIDEN結成50周年を記念するライブツアー『RUN FOR YOUR LIVES WORLD TOUR 2026 FROM IRON MAIDEN TO FEAR OF THE DARK』。</p>
+            <p>……</p>
+            <p>2024年12月のブラジル公演でツアーから引退したニコ・マクブレインに代わり、ドラマーの座についたサイモン・ドーソン（Dr）の姿が最初に見え、次々にメンバーがステージに現れる。そして、重たいイントロからテンポアップし、急激に疾走する「Murders in the Rue Morgue」へ。バックドロップには、暗雲のなかにそびえるエッフェル塔が映し出される。</p>
+            <p>……</p>
+            <p>海を渡るアルバトロスと航海する船の映像とともに展開する14分におよぶ長尺の「Rime of the Ancient Mariner」でその演奏テクニックを見せつけたあとは、バックドロップがシングルジャケットの画像にかわり、「Run to the Hills」へ。炎がバンバン上がり、上へ下へ左へ右へ、ブルースが移動しながら歌い、サビはもちろんオーディエンスも大合唱になる。</p>
+            <p>バックドロップが“トルーパーエディ”に変わると、客席からは「待っていました」とばかりに大きな歓声が上がる。ドラムのカウントから「The Trooper」へ。弦楽器の4人が並んで飛び出すと、下手からは刀を持ったトルーパーエディが登場。お団子ヘアのトルーパーブルースも現れ、巨大な英国国旗を大きく振る。途中、日本の国旗に持ち替えると、客席からは大きな歓声が沸く。</p>
+            <p>……</p>
+            <p>和楽器の音色を取り入れ、日本らしい情緒と激しいサウンドを融合。力強く鳴り響く重低音と、和の旋律がもたらす華やかさが互いを引き立て合い、穏やかなタイトルのイメージと、その奥に潜む激しさの両方を味わえる、花冷え。ならではの一曲に仕上がっている。</p>
+          </div>
+          <p class="continue"><a href="https://realsound.jp/2026/12/post-2599598.html" target="_blank" rel="noopener" lang="ja">続きを読む · Real Sound（リアルサウンド）</a></p>
+        </div>
+      </article>
+
+      <footer class="site">読解幕 · 2026-12-03 · ~52 min · <a href="../../history/" style="color:inherit">History</a> · deliton.github.io/japanese-digest</footer>
+    </main>
+  </div>
+</body>
+</html>
