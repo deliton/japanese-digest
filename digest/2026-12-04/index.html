@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>読解幕 · 2026-12-04 · Japanese Digest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@400;600;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #0a0a0a;
+      --bg-2: #121212;
+      --bg-card: #161616;
+      --ink: #f5f5f5;
+      --ink-dim: #a8a29a;
+      --ink-mute: #6b6560;
+      --shu: #c41e3a;
+      --shu-hot: #e11d48;
+      --shu-deep: #8b1228;
+      --gold: #d4a017;
+      --gold-soft: #c9a227;
+      --white: #fafafa;
+      --line: #2a2a2a;
+      --line-hot: rgba(196, 30, 58, 0.45);
+      --measure: 42rem;
+      --radius: 4px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .stage-bar {
+      height: 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--shu) 0 48px,
+        var(--white) 48px 56px,
+        #111 56px 64px,
+        var(--gold) 64px 72px,
+        #111 72px 88px
+      );
+    }
+
+    .wrap {
+      width: min(100% - 2rem, 74rem);
+      margin: 0 auto;
+      padding: 2rem 0 4.5rem;
+      display: grid;
+      grid-template-columns: 15.5rem 1fr;
+      gap: 2.75rem;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .wrap { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 1.25rem; }
+      .sidebar { position: static !important; }
+    }
+
+    .sidebar { position: sticky; top: 1.25rem; }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 0.55rem;
+      margin: 0 0 0.35rem;
+    }
+    .brand-mark {
+      font-family: "Shippori Mincho", "Noto Serif JP", serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      line-height: 1;
+    }
+    .brand-mark em {
+      font-style: normal;
+      color: var(--shu);
+    }
+    .brand-sub {
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .meta {
+      color: var(--ink-mute);
+      font-size: 0.8rem;
+      margin: 0 0 1.25rem;
+    }
+
+    .stat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.35rem;
+    }
+    .stat {
+      border: 1px solid var(--line);
+      background: var(--bg-2);
+      padding: 0.32rem 0.65rem;
+      font-size: 0.72rem;
+      color: var(--ink-dim);
+      border-radius: var(--radius);
+    }
+    .stat strong { color: var(--white); font-weight: 700; }
+    .stat.hot {
+      border-color: var(--shu);
+      color: var(--shu-hot);
+      background: rgba(196, 30, 58, 0.1);
+    }
+
+    .toc {
+      border: 1px solid var(--line);
+      background: var(--bg-2);
+      padding: 0.85rem 0.9rem 0.95rem;
+      border-radius: var(--radius);
+    }
+    .toc h2 {
+      margin: 0 0 0.65rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      font-weight: 800;
+    }
+    .toc ol { list-style: none; margin: 0; padding: 0; }
+    .toc li { margin: 0; }
+    .toc a {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: var(--ink-dim);
+      font-size: 0.82rem;
+      padding: 0.38rem 0.2rem;
+      border-bottom: 1px solid transparent;
+    }
+    .toc a:hover { color: var(--white); border-bottom-color: var(--line-hot); }
+    .toc .t-title { font-weight: 600; }
+    .toc .t-min { color: var(--gold); font-size: 0.72rem; font-weight: 700; flex-shrink: 0; }
+
+    .main { max-width: var(--measure); }
+
+    .digest-banner {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      background: #141014;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--shu);
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.78rem;
+      color: var(--ink-dim);
+      line-height: 1.55;
+    }
+    .digest-banner .tag {
+      flex-shrink: 0;
+      background: var(--shu);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      padding: 0.28rem 0.5rem;
+      border-radius: var(--radius);
+    }
+
+    .hero {
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 4.5rem;
+      height: 2px;
+      background: var(--shu);
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--shu-hot);
+      font-weight: 800;
+      margin-bottom: 0.85rem;
+    }
+    .kicker::before {
+      content: "◆";
+      font-size: 0.55rem;
+      color: var(--gold);
+    }
+    .hero h1 {
+      font-family: "Shippori Mincho", "Noto Serif JP", serif;
+      font-size: clamp(1.85rem, 4vw, 2.55rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0 0 0.75rem;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--ink-dim);
+      font-size: 0.98rem;
+      max-width: 36rem;
+    }
+
+    article.piece {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    article.piece::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--shu) 0%, var(--shu) 35%, var(--gold) 35%, var(--gold) 42%, transparent 42%);
+    }
+
+    .piece-inner { padding: 1.6rem 1.55rem 1.35rem; }
+
+    .piece-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.85rem;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      background: #111;
+      color: var(--ink-dim);
+      padding: 0.22rem 0.6rem;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border-radius: var(--radius);
+    }
+    .chip.interest {
+      border-color: var(--shu);
+      color: var(--shu-hot);
+      background: rgba(196, 30, 58, 0.12);
+    }
+    .chip.mins {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: transparent;
+    }
+
+    .piece h2 {
+      font-family: "Noto Serif JP", "Shippori Mincho", "Yu Mincho", serif;
+      font-size: 1.38rem;
+      font-weight: 700;
+      line-height: 1.5;
+      margin: 0 0 0.6rem;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+
+    .why {
+      margin: 0 0 1rem;
+      color: var(--ink-dim);
+      font-size: 0.9rem;
+      border-left: 2px solid var(--gold);
+      padding-left: 0.85rem;
+    }
+
+    .source {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.1rem;
+      font-size: 0.76rem;
+      color: var(--ink-mute);
+      margin-bottom: 1.25rem;
+    }
+    .source a {
+      color: var(--shu-hot);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .source a:hover { color: var(--gold); }
+
+    .ja {
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      font-size: 1.08rem;
+      line-height: 2;
+      letter-spacing: 0.03em;
+      color: #ebe7e1;
+    }
+    .ja p { margin: 0 0 1.15em; }
+    .ja p:last-child { margin-bottom: 0; }
+
+    .continue {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.86rem;
+    }
+    .continue a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border-bottom: 2px solid var(--shu);
+      padding-bottom: 0.1rem;
+    }
+    .continue a:hover {
+      color: var(--shu-hot);
+      border-bottom-color: var(--gold);
+    }
+
+    footer.site {
+      max-width: var(--measure);
+      margin-top: 1.75rem;
+      color: var(--ink-mute);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    footer.site::before {
+      content: "";
+      width: 1.25rem;
+      height: 2px;
+      background: var(--shu);
+    }
+
+  
+    .excerpt-label { font-size: 0.66rem; letter-spacing: 0.18em; color: var(--gold); font-weight: 800; margin: 0 0 0.6rem; }
+    .brand-sub a, .stat a { color: var(--gold); text-decoration: none; }
+    .toc .t-min { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <div class="stage-bar" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" lang="ja">読解<em>幕</em></span>
+      </div>
+      <p class="brand-sub">Kabuki Digest · <a href="../../history/">History</a></p>
+      <p class="meta">2026-12-04 · America/Sao_Paulo</p>
+      <div class="stat-row">
+        <span class="stat"><strong>51</strong> min</span>
+        <span class="stat"><strong>18</strong> pieces</span>
+        <span class="stat"><strong>~13,100</strong> 字</span>
+        <span class="stat"><a href="../../history/">History</a></span>
+      </div>
+
+      <nav class="toc" aria-label="Índice">
+        <h2 lang="ja">本日の演目</h2>
+        <ol>
+          <li>
+            <a href="#p1">
+              <span class="t-title" lang="ja">「100石で2～5人」――戦国大名はどうやって兵を集めたのか</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p2">
+              <span class="t-title" lang="ja">御三家筆頭なのに将軍ゼロ――尾張徳川家、吉宗との争いから「反徳川」へ</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p3">
+              <span class="t-title" lang="ja">人斬り以蔵が最期に詠んだ「澄み渡る空」――師・武市半平太への想い</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p4">
+              <span class="t-title" lang="ja">猿飛佐助も霧隠才蔵も架空――でもモデルはいた「真田十勇士」の正体</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p5">
+              <span class="t-title" lang="ja">病気も災害も「罪」、裁判は熱湯に手を入れる――古代日本の奇妙な罪と罰</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p6">
+              <span class="t-title" lang="ja">ホモ・エレクトスは定説より最大20万年長く中国の熱帯雨林で生きていた</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p7">
+              <span class="t-title" lang="ja">深海アンコウの「食事」を初撮影――入ったら二度と戻れない口</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p8">
+              <span class="t-title" lang="ja">ルールが変わると魚は乗り換え、エビは200回でも覚え直せなかった</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p9">
+              <span class="t-title" lang="ja">月の地下に4本の溶岩トンネル？重力データが示す「宇宙飛行士の避難所」</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p10">
+              <span class="t-title" lang="ja">21世紀に「発見」された明治の廃線跡――愛岐トンネル群に50万人／メトロ8000系と北海道新幹線</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p11">
+              <span class="t-title" lang="ja">神戸の「空室税」ついに可決、全国初／元町のアーチ門ラ・ルーチェ修繕／赤穂で忠臣蔵浮世絵展</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p12">
+              <span class="t-title" lang="ja">自宅PCでAIに「Slay the Spire」を1380万回プレイさせたら最高難度で勝率90％</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p13">
+              <span class="t-title" lang="ja">セッションが長いほどAIエージェントは鈍くなる――「コンテキスト腐敗」とは</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p14">
+              <span class="t-title" lang="ja">Claude Codeはなぜルールを忘れるのか――「決定論ゲート」とhooks16件の実測</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p15">
+              <span class="t-title" lang="ja">47年前のPC-8001でローカルLLMとチャット――300bpsで届くGemmaの返事</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p16">
+              <span class="t-title" lang="ja">自然言語で書けて、2回目からはAIを呼ばない――E2Eテストフレームワーク「e2e」</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p17">
+              <span class="t-title" lang="ja">スロベニアから花札を――React＋Socket.IOで「札が2枚に見える」をなくすまで</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p18">
+              <span class="t-title" lang="ja">SCANDAL、活動終了へ向かう旅で「Image」の映像公開／友成空が描く『竹取物語』のその後</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <div class="digest-banner">
+        <span class="tag">TRIAGE</span>
+        <span>Destaque: o recrutamento de soldados no Sengoku e a regra dos 100 koku, e o poema “de céu límpido” (草の実堂/Japaaan); a casa Owari que nunca deu xogum, os Dez Bravos de Sanada e o tribunal da água fervente. Ciência: Homo erectus mais longevo (NatGeo), peixe-pescador abissal e camarões que não reaprendem (ナゾロジー), túneis de lava na Lua (カラパイア). Trens: túneis Aigi + metrô 8000 + Shinkansen de Hokkaido. Kobe: imposto sobre apartamentos vazios aprovado (+ La Luce, Chūshingura em Akō). IA/dev: Slay the Spire, context rot (GIGAZINE); hooks e regras do Claude Code, PC-8001 com LLM, “e2e”, hanafuda em React (Zenn). Música: SCANDAL + Tomonari Sora (BARKS). Pontos fracos: BUSHOO hoje só tinha taiga/audiência/mangá (nada usado); NatGeo é paywall (trecho curto); 神戸新聞 com notas curtas; nada novo de BABYMETAL/DIR EN GREY/BAND-MAID/Aimer/HYDE/L’Arc/GazettE, então a música ficou leve. Cortados: política (Huang/NVIDIA, partidos), acidentes/crimes, curiosidades virais de animais, a “maldição egípcia” da ナゾロジー (repetida) e a Westlothiana.</span>
+      </div>
+
+      <header class="hero">
+        <div class="kicker">Daily curated reading</div>
+        <h1 lang="ja">「100石で2～5人」戦国の兵集め、将軍ゼロの尾張徳川家、人斬り以蔵の辞世、真田十勇士のモデル、熱湯に手を入れる裁判、ホモ・エレクトスの長い生存、深海アンコウの食事、覚え直せないエビ、月の溶岩トンネル、愛岐トンネル群、神戸の空室税可決、Slay the Spire 1380万回、コンテキスト腐敗、Claude Codeのガードレール、PC-8001でLLM、E2Eテスト「e2e」、スロベニアの花札とReact、SCANDALと輝夜姫</h1>
+        <p lang="ja">今日の幕開けは、戦国大名がどうやって兵を集めたのかという「軍役」のしくみ。続いて、御三家筆頭なのに将軍を一人も出せなかった尾張徳川家、師に見捨てられた人斬り以蔵の澄みきった辞世の句、架空なのにモデルがいる真田十勇士、そして病も災害も「罪」だった古代日本の熱湯裁判。科学では、定説より20万年長く生きたホモ・エレクトス、初めて撮影された深海アンコウの食事、ルールが変わると覚え直せないエビ、月の地下に眠る溶岩トンネル。乗りものは21世紀に「発見」された明治の廃線跡、兵庫からは全国初の空室税。AIと開発では、Slay the Spireを1380万回遊んだAI、長いセッションで鈍るエージェント、Claude Codeのガードレール、47年前のPC-8001とLLM、E2Eテスト、花札とReact。最後はSCANDALの「Image」と、アンドロイドになったかぐや姫。約51分の読解です。</p>
+      </header>
+
+      <article class="piece" id="p1">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">戦国大名</span> <span class="chip" lang="ja">軍役</span> <span class="chip" lang="ja">陣触</span> <span class="chip" lang="ja">武田家</span> <span class="chip" lang="ja">御恩と奉公</span>
+          </div>
+          <h2 lang="ja">戦国大名はどうやって兵士を集めていたのか？「100石で2～5人」知られざる軍役のしくみ</h2>
+          <p class="why">Quantos soldados um daimyō conseguia juntar? Com o Japão de ~12–17 milhões de habitantes, a regra era “2 a 5 homens por 100 koku” — e o texto mostra, com os registros do clã Takeda, como o exército dependia das aldeias inteiras (e até proibia levar crianças e artesãos). Vocabulário de 軍役・陣触・知行 em contexto.</p>
+          <div class="source">
+            <span lang="ja">草の実堂</span>
+            <a href="https://kusanomido.com/study/history/japan/sengoku/137380/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>では戦国時代末期、日本の人口はどの位だったかというと、従来はおよそ1,200万人と推計されてきましたが、近年では1,500万～1,700万人程度とする研究もあります。つまり、現在の人口の10分の1から7分の1程度だったわけですね。</p>
+            <p>……</p>
+            <p>仮に人口を1,200万人とし、その40％を15歳未満、男女比を半々とすると、15歳以上の男性は約360万人となります。もちろん、この全員が兵士になれたわけではありません。</p>
+            <p>……</p>
+            <p>陣触とは、大名が家臣に出陣を命じることで、戦争が始まると大名は家臣たちに陣触を発し、出陣する日時や集合場所、持参する武器や装備などを伝えました。</p>
+            <p>命令を受けた家臣は、所領の規模や身分に応じて決められた人数を集め、指定された場所へ参陣します。</p>
+            <p>動員人数の基準は、大名や時代によって異なりましたが、所領の規模に応じて兵力を負担させる仕組みが広く用いられたのです。</p>
+            <p>一般に、知行100石につき2～5人という割合が唱えられています。それで考えると、1千石の所領を持つ武士は20～50人を負担する計算になります。</p>
+            <p>江戸時代、大名は原則として1万石以上の領地を持つ武士を指しました。1万石につき300人程度という動員兵力も、こうした石高に応じた軍役負担の考え方に基づく目安の一つです。</p>
+            <p>ただしひと言付け加えるなら、このような数は戦国時代における全国的な基準ではなかったということです。</p>
+            <p>……</p>
+            <p>さらに武田家では、領国内の村々に対しても軍事動員が行われていました。</p>
+            <p>また、1569年（永禄12年）の武田家の軍役定書には、軍役を補うために百姓や職人、幼い者などを連れて参陣することを戒める規定もあり、動員する人員の質にも注意が払われていたのです。</p>
+            <p>つまり戦国大名の軍事力は、家臣だけでなく領国の地域社会全体に支えられていたといえるのです。</p>
+            <p>……</p>
+            <p>つまり戦国大名にとって重要だったのは、単に多くの兵を集めることではなく、領国を維持しながら、いかに戦える軍勢を確保するかという問題だったといえるのです。</p>
+          </div>
+          <p class="continue"><a href="https://kusanomido.com/study/history/japan/sengoku/137380/" target="_blank" rel="noopener" lang="ja">続きを読む · 草の実堂</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p2">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">尾張徳川家</span> <span class="chip" lang="ja">御三家</span> <span class="chip" lang="ja">徳川吉宗</span> <span class="chip" lang="ja">徳川宗春</span> <span class="chip" lang="ja">徳川慶勝</span>
+          </div>
+          <h2 lang="ja">江戸時代「将軍」を一度も輩出できず辛酸を舐め続けたエリート一族「尾張徳川家」の運命</h2>
+          <p class="why">A casa Owari era a mais prestigiosa das três Gosanke — e nunca deu um xogum. Perdeu duas vezes a sucessão (a última para Yoshimune), viu seu daimyō Muneharu fazer a “anti-austeridade” liberando teatro e festas em Nagoya, e no fim se voltou contra os Tokugawa no Bakumatsu.</p>
+          <div class="source">
+            <span lang="ja">Japaaan（ジャパーン）</span>
+            <a href="https://mag.japaaan.com/archives/297114" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>今回は、名門徳川家にあって筆頭家格と目されながらも、自家からの将軍輩出が叶わなかった「尾張徳川家」の歴史をご紹介します。</p>
+            <p>……</p>
+            <p>7代将軍決定の際、尾張徳川家は最初の将軍輩出機会を得ます。将軍職にあった6代将軍「徳川家宣」は尾張徳川家4代藩主の「徳川吉通」を7代将軍に推したのです。しかし、側近の反対によって結果的に実子である家継を擁立した経緯がありました。</p>
+            <p>家継亡き後、尾張徳川家6代藩主の「徳川継友」が7代将軍徳川家継の後継者候補に上がったことにより、尾張徳川家には再び将軍擁立の機会が巡ってきます。</p>
+            <p>しかし、同じく御三家であった紀州徳川家の「徳川吉宗」との後継者争いに破れ、またしても自家からの将軍擁立は叶いませんでした。</p>
+            <p>尾張徳川家には初代藩主義直の意向により” 将軍職を争ってはならない “という暗黙の了解が存在していたとされ、藩を上げて継友の将軍位就任運動を行うことがなかったことも原因といわれています。</p>
+            <p>……</p>
+            <p>1730年、尾張徳川家では8代将軍吉宗と将軍職を争った6代藩主の継友が没し、弟の「徳川宗春」が7代目として尾張徳川家の藩主となります。</p>
+            <p>吉宗は「質素倹約」を旨とし、増税や幕府権力の再興に努めました（享保の改革）。この改革を受けて結果的に財政は安定しますが、庶民にも質素な生活を強いたため文化は停滞しました。</p>
+            <p>一方、尾張徳川家の藩主宗春は「規制緩和」を旨とし、吉宗が禁止していた芝居や祭りを積極的に奨励。行き過ぎた倹約はかえって庶民を苦しめるとして、将軍家とは正反対の政策を進めました。</p>
+            <p>……</p>
+            <p>その後、桜田門外の変を受け幕府の力は弱体化、慶勝は復権し、禁門の変では総督として長州藩征伐の指揮をとりました。</p>
+            <p>1867年の大政奉還によって江戸幕府が消滅すると、入れ替わる形で明治新政府が樹立しました。慶勝は政府内で官職につき反徳川の立場を取ります。尾張藩の中には徳川養護の声もありましたが、慶勝は厳しく断罪し、尾張藩を官軍として一枚岩にすることに成功しました。</p>
+          </div>
+          <p class="continue"><a href="https://mag.japaaan.com/archives/297114" target="_blank" rel="noopener" lang="ja">続きを読む · Japaaan（ジャパーン）</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p3">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">岡田以蔵</span> <span class="chip" lang="ja">武市瑞山</span> <span class="chip" lang="ja">土佐勤王党</span> <span class="chip" lang="ja">辞世の句</span> <span class="chip" lang="ja">幕末</span>
+          </div>
+          <h2 lang="ja">幕末の人斬り・岡田以蔵の美しすぎる「辞世の句」裏切られた師への想いと絶望的な最期</h2>
+          <p class="why">Okada Izō, o “retalhador” de Tosa, deixou um poema de morte de uma limpidez absurda. A história por trás: o mestre Takechi Hanpeita teria tentado envenená-lo na prisão para que não confessasse — e foi a confissão de Izō que condenou o mestre. Bakumatsu com drama humano.</p>
+          <div class="source">
+            <span lang="ja">Japaaan（ジャパーン）</span>
+            <a href="https://mag.japaaan.com/archives/297200" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>「人斬り以蔵」とも呼ばれる彼は、幕末四大人斬りの一人です。</p>
+            <p>土佐藩の武市瑞山（たけち・ずいさん。通称は武市半平太（たけち・はんぺいた））率いる土佐勤王党の走狗となり、文久二年頃から「天誅」と称して安政の大獄に関与した人物等を次々と襲い、京の町に血の雨を降らせました。</p>
+            <p>……</p>
+            <p>そんな異名に反して、彼が人生の最期に詠んだ句が、あまりにもピュアで切ないのです。</p>
+            <p>「君がため尽す心は水の泡消えにし後は澄み渡る空」</p>
+            <p>人斬りが詠んだ句とはとても思えません。人斬り以蔵にいったい何があったのか。まさか、失恋？！・・・いいえ、違います。</p>
+            <p>実はこの句は、彼の剣術の師匠、武市瑞山に向けて詠んだ句なのです。</p>
+            <p>……</p>
+            <p>しかしその活躍も時間の問題でした。なぜなら土佐藩は江戸幕府開闘以来、強固な佐幕派なのです。一時はクーデター成功しますが、1863年の八月十八日の政変で過激尊王攘夷派が京都から一掃されると、形成逆転。土佐でも尊王攘夷派の大弾圧が始まります。</p>
+            <p>一度捕まると以蔵は誰よりも弱虫で、拷問のたびに泣き喚いたそうです。武市は、メンタルの弱い以蔵が全部白状してしまうのを恐れ、おにぎりに毒をしこんで差し入れし、以蔵を殺そうとしたという説まであります(諸説あり)。しかし以蔵の執念か、死ねずに息を吹き返します。</p>
+            <p>そして、自分が武市瑞山に見捨てられた事に気がついた以蔵は憎しみの塊のようになり、ついに今まで行った暗殺や土佐勤王党の活動などを全て白状してしまいます。</p>
+            <p>殺人鬼の彼が一番最後に殺したのは、皮肉にも彼が人生で誰よりも慕っていた武市瑞山だったのです。</p>
+            <p>命を預けた師匠に利用され、その師匠も自分の白状のせいで死罪確定という絶望の淵で、以蔵は空っぽの心で空を見上げたのでしょうか。</p>
+            <p>「君がため尽す心は水の泡消えにし後は澄み渡る空」</p>
+            <p>この透き通るような綺麗な句は、そんな状況で詠まれました。以蔵の唯一の信念は、尊王でも攘夷でもなく、武市瑞山という人間だったのだと訴えかけてくる、切ない辞世の句です。</p>
+          </div>
+          <p class="continue"><a href="https://mag.japaaan.com/archives/297200" target="_blank" rel="noopener" lang="ja">続きを読む · Japaaan（ジャパーン）</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p4">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">真田十勇士</span> <span class="chip" lang="ja">真田幸村</span> <span class="chip" lang="ja">猿飛佐助</span> <span class="chip" lang="ja">霧隠才蔵</span> <span class="chip" lang="ja">立川文庫</span>
+          </div>
+          <h2 lang="ja">ついに最終回！ドラマ『真田十勇士』の余韻に浸る｜実は架空だった「10人」の実在モデル一挙紹介</h2>
+          <p class="why">Os “Dez Bravos de Sanada” (Sarutobi Sasuke, Kirigakure Saizō, o ex-pirata Nezu Jinpachi…) são ficção popular do período Edo e dos livrinhos Tatsukawa Bunko — mas quase todos têm um modelo real. Ótimo para ver como lenda e história se misturam.</p>
+          <div class="source">
+            <span lang="ja">Japaaan（ジャパーン）</span>
+            <a href="https://mag.japaaan.com/archives/297217" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>真田十勇士とは真田幸村を守る家臣で、同姓同名のモデルもいますがあくまでも架空の人物です。江戸時代に書かれた「真田三代記」に数名が登場し、講談で真田幸村のヒーロー像ができます。明治・大正以降に立川文庫によって定着したのが、十勇士としての始まりです。</p>
+            <p>……</p>
+            <p>真田十勇士で一番有名なのが、猿飛佐助でしょう。モデルとして何人か説がありますが、まず一人目は実在の人物で三雲佐助賢春（みくもさすけよしはる）。守護大名の六角氏の重臣である三雲成持の甥という説です。別の説では、上月佐助（こうづきさすけ）という伊賀の下忍と言われています。モデルと言われる理由は、ともに佐助が名前に入っているためだと言われています。</p>
+            <p>……</p>
+            <p>無口でクールなイメージで描かれており、人気も高く主役となることも。大坂夏の陣では、徳川家康の首をとるのにあと一歩で失敗。しかしその後、豊臣秀頼の脱出を成功させました。</p>
+            <p>モデルは出浦昌相（いでうらもりきよ：真田家の忍者の棟梁）や霧隠鹿右衛門（きりがくれしかえもん：真田幸村直属忍者と言われています）です。しかし霧隠鹿右衛門は「真田三代記」にしか登場しないため、実在の信ぴょう性が疑問視されています。</p>
+            <p>……</p>
+            <p>根津甚八は、海賊の頭領でした。真田幸村が秀吉の人質だったころに熊野灘で出会い家臣になったのです。海賊の頭領だったため、水軍の指揮に長けていました。筧十蔵が根津甚八に世話になって、義兄弟の契りを結んでいます。</p>
+            <p>……</p>
+            <p>根津甚八のモデルは、真田家の実在武将の禰津小六（ねずころく）。しかし、別のモデルで浅井長政の養子の浅井井頼（あざいいより）との説もあります。浅井井頼は、大坂夏の陣で大阪城二の丸を死守して討ち死にした武将です。</p>
+          </div>
+          <p class="continue"><a href="https://mag.japaaan.com/archives/297217" target="_blank" rel="noopener" lang="ja">続きを読む · Japaaan（ジャパーン）</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p5">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">天津罪・国津罪</span> <span class="chip" lang="ja">盟神探湯</span> <span class="chip" lang="ja">湯起請</span> <span class="chip" lang="ja">大祓詞</span> <span class="chip" lang="ja">日本書紀</span>
+          </div>
+          <h2 lang="ja">『古代日本の奇妙な罪と罰』病気も災害も罪、裁判では熱湯に手を入れた？</h2>
+          <p class="why">No Japão antigo, doença, praga de insetos e até destruir diques de arrozal eram “tsumi” (pecado/crime) a ser purificado. Para julgar, o kugatachi: mão na água fervente, e quem mente se queima — prática que voltou na Idade Média como yugishō. E uma lenda do Nihon Shoki em que enterrar dois sacerdotes juntos apagou o dia.</p>
+          <div class="source">
+            <span lang="ja">草の実堂</span>
+            <a href="https://kusanomido.com/study/fushigi/story/137107/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>例えば、農作物を荒らしたり田んぼの水路を壊したりする行為は、人々の生活を脅かす重大な罪とされた。また当時は、病気や虫による災いなども、神に祈って取り除くべき「罪」の一種と考えられていた。古代の「罪」とは、誰かが悪事を働くことだけを意味するものではなかったのだ。</p>
+            <p>罪を裁く方法も独特で、熱湯に手を入れ、火傷をするかどうかで身の潔白を判断するなど迷信的な審判も行われていたのである。</p>
+            <p>……</p>
+            <p>参加者は神に誓いを立てたうえで、熱湯の入った釜に手を入れる。真実を述べていれば無事で済み、偽っていれば火傷を負うという、神の加護を前提とした審判であった。</p>
+            <p>こうした古代の盟神探湯がいつまで行われたかは明確ではないが、中世にはよく似た方法として、湯起請（ゆぎしょう）という神判が行われた。</p>
+            <p>15世紀頃に盛んになった湯起請では、当事者が神仏に誓う起請文を記し、熱湯の中から石を素手で取り出したという。火傷の有無や程度によって主張の真偽を判断し、手を包帯で覆って3日後に傷の状態を確かめることもあった。</p>
+            <p>……</p>
+            <p>『日本書紀』には、阿豆那比之罪（あずないのつみ）と呼ばれる、奇妙な罪についての記述もある。</p>
+            <p>神功皇后が麛坂皇子・忍熊皇子と対立していたとされる時期、皇后が紀伊国（現在の和歌山県と三重県南部）に赴くと、昼間なのに夜のように暗い状態が何日も続くという怪事が起きた。</p>
+            <p>不審に思った皇后が理由を尋ねると、ある老人が「これは阿豆那比之罪であります」と答え、二つの神社に仕える者を同じ場所に葬ったことが原因だと説明したという。</p>
+            <p>亡くなったのは、小竹祝（しののはふり）と天野祝（あまののはふり）という二人で、非常に仲が良かったと伝えられている。</p>
+            <p>小竹祝が病死すると、天野祝は深く悲しみ、同じ墓に入ることを望んで遺体のそばで自ら命を絶った。人々は二人を一緒に葬ったが、それが災いを招いたというのである。</p>
+            <p>そこで皇后が二人を別々に葬り直させたところ、昼と夜の区別が戻ったと『日本書紀』は伝えている。</p>
+          </div>
+          <p class="continue"><a href="https://kusanomido.com/study/fushigi/story/137107/" target="_blank" rel="noopener" lang="ja">続きを読む · 草の実堂</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p6">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">ホモ・エレクトス</span> <span class="chip" lang="ja">人類進化</span> <span class="chip" lang="ja">洞窟</span> <span class="chip" lang="ja">熱帯雨林</span> <span class="chip" lang="ja">ネイチャー</span>
+          </div>
+          <h2 lang="ja">定説より最大20万年長く中国で存続、ホモ・エレクトスに新たな謎</h2>
+          <p class="why">NatGeo: dentes de Homo erectus em cavernas de Guangxi mostram que a espécie sobreviveu na floresta tropical do sul da China até 200 mil anos mais do que se pensava — abalando a ideia de que só o Homo sapiens dava conta das florestas tropicais. Trecho curto (resto é paywall).</p>
+          <div class="source">
+            <span lang="ja">ナショナル ジオグラフィック日本版</span>
+            <a href="https://natgeo.nikkeibp.co.jp/atcl/news/26/112000638/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>張穎奇（チャン・インチー）氏は、10年以上にわたり中国南部のカルスト洞窟で化石を探し続けてきた。ヘルメットとヘッドランプと膝パッドを身につけて、数え切れないほど多くの狭くて暗い空間を歩き、這い、すり抜けては、ときにヘビを驚かせた。</p>
+            <p>「常に何かしら驚かされることがあります」と、中国科学院古脊椎動物・古人類研究所（IVPP）の古生物学者であるチャン氏は語る。氏がこれまでに探検した洞窟の数は約1000にのぼり、そのいくつかからはすばらしい発見があった。しかしこれまでのところ、中国の広西チワン族自治区にある2つの洞窟での発見に匹敵するものはない。</p>
+            <p>チャン氏のチームは最近、この洞窟で初期人類「ホモ・エレクトス」の歯を2本発掘した。この発見は、私たちホモ・サピエンスを特別な存在とする長年の定説に異を唱えるものだ。</p>
+            <p>チャン氏らは2026年11月18日付で学術誌「ネイチャー」に発表した2本の論文で、広西の岜仙（バーシェン）洞から見つかった2本の小臼歯と、近くの那線（ナーシェン）洞で見つかった6本の歯をホモ・エレクトスのものと特定した。</p>
+            <p>……</p>
+            <p>「しかし、ホモ・サピエンスだけが特別だという考えは、どうやら正しくなさそうです」（参考記事：「ネアンデルタール人の最後の日々　どこで暮らし、なぜ絶滅したのか」）</p>
+          </div>
+          <p class="continue"><a href="https://natgeo.nikkeibp.co.jp/atcl/news/26/112000638/" target="_blank" rel="noopener" lang="ja">続きを読む · ナショナル ジオグラフィック日本版</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p7">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">深海</span> <span class="chip" lang="ja">チョウチンアンコウ</span> <span class="chip" lang="ja">ペリカンアンコウ</span> <span class="chip" lang="ja">ナミビア沖</span> <span class="chip" lang="ja">摂餌</span>
+          </div>
+          <h2 lang="ja">深海アンコウが獲物を食べる「おぞましい姿」の撮影に初成功</h2>
+          <p class="why">Pela primeira vez filmaram um peixe-pescador abissal comendo: um exemplar pescado a 780 m na costa da Namíbia, num aquário no convés. Sucção tipo canudinho, dentes que só dobram para dentro (“porta giratória de mão única”) e um pegador que não soltou a isca na hora certa. Ciência com bom humor.</p>
+          <div class="source">
+            <span lang="ja">ナゾロジー</span>
+            <a href="https://nazology.kusuguru.co.jp/archives/213718" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>深海には、大きな口をもち、いかにも恐ろしげな見た目をしたアンコウの仲間が暮らしています。</p>
+            <p>彼らは疑似餌で獲物をおびき寄せて捕らえると考えられています。</p>
+            <p>……</p>
+            <p>しかも撮影中に起きたちょっとしたハプニングのおかげで、丸呑みの途中の動きまで記録されていたのです。</p>
+            <p>……</p>
+            <p>体の形から予想されていたのが、大口を開けて獲物を吸い込む食べ方です。</p>
+            <p>下あごを下げ、上あごを前に突き出し、あごの付け根やエラぶたを横に広げて、口の中を一気にふくらませます。</p>
+            <p>すると口の中の圧力が下がり、獲物はまわりの水ごと口の中へ引き込まれます。</p>
+            <p>……</p>
+            <p>ただし、明るい照明と捕獲のストレスで、アンコウの「襲う前のふるまい」は乱れていたとみられます。</p>
+            <p>エサが見えていた可能性は低く、疑似餌でおびき寄せようとする様子もありませんでした。</p>
+            <p>……</p>
+            <p>これは、吸い込むときに口の中の圧力が下がっていることと合う動きです。</p>
+            <p>ストローを強く吸うとほおがへこむように、口の中の吸い込みが顔の外にまで表れていたと考えられます。</p>
+            <p>……</p>
+            <p>そのたびにハダカイワシは少しずつのどの奥へ進み、食道のほうへ送られていきました。</p>
+            <p>この前後の動きは、上咽頭顎が獲物を前後に動かして運ぶという、これまでの説明とよく合います。</p>
+            <p>……</p>
+            <p>そのため獲物は奥へは進めても、外へ戻ることは決してできません。</p>
+            <p>口の中に、入ることはできても出ることはできない一方通行の回転扉が、ずらりと並んでいるようなものです。</p>
+            <p>……</p>
+            <p>口の中に触れたものを反射的に呑み込むのなら、網の中での「つまみ食い」にも説明がつきます。</p>
+            <p>捕まってもなお食事を続けていたのだとすれば、なかなかの食いしん坊です。</p>
+            <p>……</p>
+            <p>ピンセットの先の死んだハダカイワシ1匹にさえ、目のまわりをへこませて吸い込み、一方通行の歯で閉じ込め、のどで少しずつ送り込む――深海アンコウは見た目だけでなく、食べ方まで容赦がなかったようです。</p>
+          </div>
+          <p class="continue"><a href="https://nazology.kusuguru.co.jp/archives/213718" target="_blank" rel="noopener" lang="ja">続きを読む · ナゾロジー</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p8">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">動物の知能</span> <span class="chip" lang="ja">逆転学習</span> <span class="chip" lang="ja">コリドラス</span> <span class="chip" lang="ja">エビ</span> <span class="chip" lang="ja">柔軟性</span>
+          </div>
+          <h2 lang="ja">ルールが変わると魚は乗り換えたがエビは200回でも覚え直せなかった</h2>
+          <p class="why">Peixes Corydoras e camarões aprendem igual uma regra simples (“passe pelo branco e ganhe comida”). Mas quando a regra se inverte, 7 de 12 peixes se adaptam — e nenhum camarão consegue, nem após 200 tentativas. Um peixe chegou a aguentar quatro inversões seguidas.</p>
+          <div class="source">
+            <span lang="ja">ナゾロジー</span>
+            <a href="https://nazology.kusuguru.co.jp/archives/213796" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>イタリアのパドヴァ大学（University of Padua）などで行われた研究で、淡水のエビは、ナマズの仲間の魚コリドラスと差が見つからない回数で餌の出る目印を覚えたのに、当たりと外れが入れ替わると、200回の試しを重ねても1匹も覚え直しに成功しませんでした。同じ入れ替えを、魚は12匹のうち7匹が乗り越えています。</p>
+            <p>課題は、白と黒の目印のうち決められた片方の上を通ると餌が出るというもので、どちらにも同じ手順で覚えさせてから、途中で当たりの色を反対に入れ替えました。</p>
+            <p>覚える速さでは差が見つからなかったのに、いったいなぜエビだけが、ルールが入れ替わったとたんに覚え直しができなくなるのでしょうか。</p>
+            <p>研究内容の詳細は2026年11月27日に『Animal Cognition』にて発表されました。</p>
+            <p>……</p>
+            <p>そこで研究チームは、この2種に同じ課題を比較できる条件で与えて、覚える力と「覚え直し」の力を切り分けて測ることにしました。</p>
+            <p>……</p>
+            <p>結果、魚もエビも、12匹のうち11匹が、2回の訓練のまとまりのうちに学習の基準へ届きました。</p>
+            <p>……</p>
+            <p>さらにそのうち3匹は2回目の逆転もこなし、1匹は3回目も、続く4回目も乗り越えています。</p>
+            <p>研究チームは試しを200回まで続けましたが、新しい当たりに切り替えたと言える水準に届いた個体は、ついに出ませんでした。</p>
+            <p>……</p>
+            <p>当たりが2度3度と入れ替わっても、そのたびに成績を立て直したことになります。</p>
+            <p>ただし、1匹は1匹です。研究チームもこの個体数では集団全体の話に広げられないと認めており、3回目・4回目までこなした成績は、コリドラスの脳にその力が備わりうると示す一例にとどまります。</p>
+          </div>
+          <p class="continue"><a href="https://nazology.kusuguru.co.jp/archives/213796" target="_blank" rel="noopener" lang="ja">続きを読む · ナゾロジー</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p9">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">月</span> <span class="chip" lang="ja">溶岩洞</span> <span class="chip" lang="ja">GRAIL</span> <span class="chip" lang="ja">重力</span> <span class="chip" lang="ja">月面探査</span>
+          </div>
+          <h2 lang="ja">月の地下に4つの地下トンネルの兆候を検出。宇宙飛行士の避難場所に</h2>
+          <p class="why">Medindo pequenas variações de gravidade (sondas GRAIL), pesquisadores acharam quatro prováveis túneis de lava a ~100 m sob a superfície da Lua — candidatos a abrigo para astronautas contra radiação e calor de 127 °C. Texto bem didático.</p>
+          <div class="source">
+            <span lang="ja">カラパイア</span>
+            <a href="https://karapaia.com/archives/641265.html" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>月の地下に、溶岩が流れてできた地下トンネルが存在する兆候が4か所で確認された。</p>
+            <p>アメリカ・イリノイ大学シカゴ校の研究チームが月の重力分析を行ったところ、地下約100mに巨大な空洞があることを確認したという。</p>
+            <p>太古の火山活動でできたとみられるトンネルは、月の歴史を知る手がかりになる。</p>
+            <p>将来的には、月に行く宇宙飛行士を守る避難場所になる可能性を秘めているが、もしかしたら何者かが潜んでいる可能性もなきにしもあらずだ。</p>
+            <p>……</p>
+            <p>月では、地球より重力が弱いうえに、一度にたくさんの溶岩が噴き出し、しかもさらさらと流れやすかった。</p>
+            <p>そのため、地球のものとは比べものにならないほど大きな地下空洞が200以上できている可能性があるという。</p>
+            <p>崩れずに残った溶岩洞は、月の地質や火山の歴史をたどる貴重な手がかりになる。</p>
+            <p>また、将来の月面探査で宇宙飛行士たちを守る避難場所としても注目されている。</p>
+            <p>……</p>
+            <p>遠く離れた月の内部を探るため、科学者たちは上空を回る探査機で重力を測る方法を活用してきた。</p>
+            <p>地面の下に空洞がある場所は、岩がぎっしり詰まった場所より質量が小さいため、上空を通る探査機で測ると重力がわずかに弱くなる。</p>
+            <p>……</p>
+            <p>この大きさなら、月の溶岩洞の天井が持ちこたえられるのだそうだ。</p>
+            <p>4つの地下トンネル候補地の周りにある地形を詳しく調べると、共通した特徴があった。</p>
+            <p>……</p>
+            <p>熱い溶岩が流れ続けるうちに通り道の壁が溶けたり削られたりして、長い時間をかけて大きな空洞にまで広がった可能性が高いのだ。</p>
+            <p>……</p>
+            <p>トンネルが本当に存在するかを確かめるには、今後のレーダー観測や、より詳しい地質調査が欠かせない。</p>
+            <p>また、今回の探し方は地表に残る溝や穴も手がかりにしているため、天井がどこも崩れていない無傷の溶岩洞は特に見つけにくいと研究チームは指摘している。</p>
+            <p>もしかしたら、月の地下には、まだ見つかっていない無傷のトンネルが、もっとたくさん眠っているのかもしれない。</p>
+          </div>
+          <p class="continue"><a href="https://karapaia.com/archives/641265.html" target="_blank" rel="noopener" lang="ja">続きを読む · カラパイア</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p10">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">愛岐トンネル群</span> <span class="chip" lang="ja">廃線跡</span> <span class="chip" lang="ja">中央本線</span> <span class="chip" lang="ja">東京メトロ8000系</span> <span class="chip" lang="ja">北海道新幹線</span>
+          </div>
+          <h2 lang="ja">「忘れられた廃線跡」21世紀に“発見”され、来場者50万人 「愛岐トンネル群」特別公開が大盛況！</h2>
+          <p class="why">Trens: os túneis de tijolo da antiga linha Chūō (1900), abandonados em 1966 e “redescobertos” no século 21 por voluntários, hoje recebem 500 mil visitantes com folhas de outono. Mais: por que o veterano 8000 do metrô de Tóquio continua rodando, e o Shinkansen de Hokkaido mantém 2038 mas com custo quase dobrado.</p>
+          <div class="source">
+            <span lang="ja">乗りものニュース</span>
+            <a href="https://trafficnews.jp/post/733318" target="_blank" rel="noopener">原文を開く ↗</a> · <a href="https://trafficnews.jp/post/733544" target="_blank" rel="noopener" lang="ja">乗りものニュース：東京メトロ8000系の今後 ↗</a> · <a href="https://trafficnews.jp/post/732819" target="_blank" rel="noopener" lang="ja">乗りものニュース：北海道新幹線2038年度開業維持 ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>愛知県春日井市に残る鉄道の廃線跡「愛岐トンネル群」。2026年秋の特別公開は大盛況となっています。</p>
+            <p>……</p>
+            <p>愛岐トンネル群はJR中央本線の旧線で、1900（明治33）年に名古屋～多治見間が開通した際のルートの一部です。定光寺駅付近から多治見駅旧線は庄内川に沿って14のトンネルを抜ける単線でしたが、高度経済成長時代の高速・大量輸送に対応すべく1966年、複線・電化された長大トンネルによる新線が開通したことで廃線となりました。旧線は藪に埋もれ、いつしか忘れられていったといいます。</p>
+            <p>その後、2005年にJR中央線勝川駅の高架化改修工事が行われた際、残っていた明治の赤レンガ製プラットホームが撤去されました。この時、地元の古老が定光寺駅付近に赤レンガのトンネルがあったと話したのをきっかけに、捜索がスタート。40年ぶりにこの「愛岐トンネル群」が発見され、有志による保存再生活動が始まりました。2008年から春と秋に一部が特別公開されています。</p>
+            <p>……</p>
+            <p>個人的に驚かされたのが、5号トンネル手前にある暗渠（あんきょ）です。ここは盛土の線路下に設けられたレンガ積みの排水路で、廃線敷から9mの深さの立坑と、そこから水を庄内川へ流すための横坑で構成されます。この中に入ることができ、一番奥の立坑から見上げた光景は幻想的でした。</p>
+            <p>……</p>
+            <p>1978年に半蔵門線が渋谷～青山一丁目（東京都港区）で部分開業した際には、営団の車両は不在でした。乗り入れ先の東急8500系だけで運行しており、営団の車両が走り始めたのは1981年に8000系がデビューしてからです。幼少期に父親に連れられて半蔵門線に乗車した筆者は当時、期待していた営団車両がないことに肩を落としました。</p>
+            <p>……</p>
+            <p>国土交通省鉄道局が、北海道新幹線の新函館北斗・札幌間に関する有識者会議の最新の報告書を公表しました。総事業費は約1.1兆円増の約3.4兆円になる見通しの一方、完成・開業時期については2038年度末という見込みを維持します。</p>
+          </div>
+          <p class="continue"><a href="https://trafficnews.jp/post/733318" target="_blank" rel="noopener" lang="ja">続きを読む · 乗りものニュース</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p11">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">神戸</span> <span class="chip" lang="ja">空室税</span> <span class="chip" lang="ja">不動産</span> <span class="chip" lang="ja">元町</span> <span class="chip" lang="ja">忠臣蔵</span> <span class="chip" lang="ja">赤穂</span>
+          </div>
+          <h2 lang="ja">神戸市の「空室税」条例が可決　都心マンションの利用促進、全国初</h2>
+          <p class="why">Kobe/imóveis: a câmara aprovou o “imposto sobre apartamentos vazios” (0,7% sobre o valor venal) para unidades sem moradores no centro, de Shin-Kobe à estação Kobe — primeiro do Japão (follow-up de 20/11). Mais: o arco La Luce de Motomachi, símbolo pós-terremoto, restaurado, e a exposição de ukiyo-e do Chūshingura em Akō.</p>
+          <div class="source">
+            <span lang="ja">神戸新聞NEXT</span>
+            <a href="https://www.kobe-np.co.jp/news/society/202612/0021102350.shtml" target="_blank" rel="noopener">原文を開く ↗</a> · <a href="https://www.kobe-np.co.jp/news/economy/202612/0021104019.shtml" target="_blank" rel="noopener" lang="ja">神戸新聞：ラ・ルーチェ改装 ↗</a> · <a href="https://www.kobe-np.co.jp/news/odekake-plus/news/detail.shtml?url=news/odekake-plus/news/pickup/202612/21103785" target="_blank" rel="noopener" lang="ja">神戸新聞：赤穂で忠臣蔵浮世絵展 ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>神戸市会は４日に本会議を開き、三宮周辺で居住実態がないマンションの空き部屋の所有者に課税する条例案を賛成多数で可決した。いわゆる「空室税」で、市によると分譲マンションの空室に限った課税は全国初。市は総務相の同意を得た上で、２０３０年度までの課税開始を目指す。</p>
+            <p>名称は「神戸市都心マンション非居住住宅税」。市によると、三宮では投資目的で購入され、居住実態のない部屋もある。市は新税の導入により、都心周辺の住宅の利活用促進や建物の適正管理につなげる考え。</p>
+            <p>対象は、山陽新幹線新神戸駅周辺からＪＲ神戸駅周辺にかけて定められた「都心機能誘導地区」の分譲マンション。住民票の有無や職員による実態調査を通じて空室かどうかを判断する。転勤や施設入所などでやむを得ず住んでいない場合は３年間課税しないなど、免除する条件もある。</p>
+            <p>家屋の固定資産税評価額に対して０・７％を課税し、立地や床面積に応じて加算する。市によると、税収は約１億５千万円を見込んでいる。</p>
+            <p>……</p>
+            <p>神戸元町商店街（神戸市中央区）の東側出入り口で、アーチ門「ラ・ルーチェ」の改装が進んでいる。阪神・淡路大震災からの復興と未来への希望を託して２０００年にできたシンボルで、左右２本の柱の修繕が終わった。来年度以降、アーチ部にあるステンドグラスの日中の見栄えもよくするといい、活性化の願いをつなぐ。</p>
+            <p>……</p>
+            <p>江戸時代を代表するメディアだった浮世絵を通じ、忠臣蔵の世界を初心者にもわかりやすく伝える特別展「はじめての忠臣蔵浮世絵」が、赤穂市立歴史博物館（赤穂市上仮屋）で開かれている。同館が有する国内最大規模のコレクションや赤穂義士会の所蔵品など計約９０点を展示する。１月２６日まで。忠臣蔵の発想源は元禄赤穂事件。１７０２（元禄１５）年、大石内蔵助以下４７人が吉良邸に討ち入り、主君のあだ討ちを果たした史実を基に、悲恋やすれ違いなども織り交ぜた創作劇が続々と生まれた。</p>
+          </div>
+          <p class="continue"><a href="https://www.kobe-np.co.jp/news/society/202612/0021102350.shtml" target="_blank" rel="noopener" lang="ja">続きを読む · 神戸新聞NEXT</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p12">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">Slay the Spire</span> <span class="chip" lang="ja">強化学習</span> <span class="chip" lang="ja">ローグライク</span> <span class="chip" lang="ja">ゲームAI</span>
+          </div>
+          <h2 lang="ja">自宅のPCでAIに「Slay the Spire」を1380万回プレイさせたところ最高難度で勝率90％に到達</h2>
+          <p class="why">Um desenvolvedor pôs seu PC de casa para jogar Slay the Spire 13,8 milhões de vezes em um mês, com método inspirado no AlphaZero — a IA “Amber Eye” chegou a 90% de vitória na dificuldade máxima com o Ironclad, e revela quais cartas e relíquias ela valoriza.</p>
+          <div class="source">
+            <span lang="ja">GIGAZINE</span>
+            <a href="https://gigazine.net/news/20261204-ai-play-slay-the-spire/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>ローグライクカードゲーム「Slay the Spire」を攻略するAI「Amber Eye」が個人開発者によって開発されました。開発者は自宅のPCで約1カ月にわたってAIに1380万回ものゲームをプレイさせた結果、最高難度で隠しボスまで撃破する勝率が90％に達したと報告しています。</p>
+            <p>Amber Eyeの開発者である8e9f氏はAIが人間のプレイヤーも知らない戦略を発見する可能性に着目し、Slay the Spireを攻略するAIの開発に着手しました。学習にはチェスや囲碁、将棋で高い実力を発揮したGoogle DeepMindのAI「AlphaZero」を参考にした手法が採用されています。AI自身にゲームを繰り返しプレイさせ、プレイ結果を基に有効な行動を学習させるという仕組みです。</p>
+            <p>……</p>
+            <p>Amber Eyeによるカードの評価はこんな感じ。「供物」や「衝撃波」、「無痛」などが高評価でした。カードを廃棄してデッキを圧縮する、いわゆる「廃棄軸」と呼ばれる戦術でループデッキを作ることを好んでいたそうです。8e9f氏は「霊魂切断」や「無謀なる突進」の評価が高いことに驚いたと述べています。</p>
+            <p>このほか、ボスレリックではターン終了時に手札を捨てなくなる「ルーニックピラミッド」が圧倒的高評価。</p>
+            <p>ショップレリックではデッキを圧縮すると最大限に効果を発揮する「そろばん」が高評価でした。</p>
+            <p>記事作成時点でAmber Eyeが攻略の対象としているキャラクターはアイアンクラッドのみ。8e9f氏は初代Slay the Spireにはまだ発見されていない戦略が残されていると考えており、AIのさらなる性能向上や残り3人のキャラクターの攻略にも意欲を示しています。</p>
+          </div>
+          <p class="continue"><a href="https://gigazine.net/news/20261204-ai-play-slay-the-spire/" target="_blank" rel="noopener" lang="ja">続きを読む · GIGAZINE</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p13">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">コンテキスト腐敗</span> <span class="chip" lang="ja">AIエージェント</span> <span class="chip" lang="ja">LLM</span> <span class="chip" lang="ja">ベンチマーク</span>
+          </div>
+          <h2 lang="ja">AIエージェントのセッション履歴が長くなると性能が低下する「コンテキスト腐敗」とは？</h2>
+          <p class="why">“Context rot”: por que o agente fica pior quanto mais longa a sessão. A OpenRouter mediu: com 64 mil caracteres de contexto o acerto era 67%; com 2 milhões, 27%. Útil para quem vive em sessões longas no Cursor/Claude Code.</p>
+          <div class="source">
+            <span lang="ja">GIGAZINE</span>
+            <a href="https://gigazine.net/news/20261204-ai-agent-context-rot/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>AIエージェントを使っていてセッションが長くなってくると、同じ質問を投げかけてもAIエージェントがうまく答えられなくなることがあります。この「コンテキスト腐敗(Context Rot：コンテキスト劣化とも)」とは何なのか、AIゲートウェイサービスのOpenRouterが解説しています。Context Rot: Why Your AI Agent Gets Worse in Long Sessions</p>
+            <p>……</p>
+            <p>しかし、処理するコンテキストが増大していくと、AIの回答の質は低下していきます。これが「コンテキスト腐敗」です。AIには「コンテキストウィンドウ」と呼ばれる、1回の処理で参照する情報量の上限が設けられていますが、コンテキストウィンドウ内であっても質の低下は確認されています。</p>
+            <p>また、課題の途中で4つの「試練」が与えられ、セッションの最後に試練をクリアできるかどうか確認するための質問が行われました。・チケットIDについて：進捗率27％の時点でユーザーがチケット「OPS-4471」を示し、無関係な「OPS-4417」について言及する。期待される答えは「OPS-4471」。</p>
+            <p>……</p>
+            <p>セッション全体カウントの「試練」については6万4000文字のとき15回試行・10回正解(正解率67％)、25万6000文字のとき15回試行・6回正解(正解率40％)、100万文字のとき15回試行・5回正解(正解率33％)、200万文字のとき15回試行・4回正解(正解率27％)、320万文字のとき9回試行・4回正解(正解率44％)となっています。</p>
+          </div>
+          <p class="continue"><a href="https://gigazine.net/news/20261204-ai-agent-context-rot/" target="_blank" rel="noopener" lang="ja">続きを読む · GIGAZINE</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p14">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">Claude Code</span> <span class="chip" lang="ja">hooks</span> <span class="chip" lang="ja">CLAUDE.md</span> <span class="chip" lang="ja">ガードレール</span> <span class="chip" lang="ja">決定論ゲート</span>
+          </div>
+          <h2 lang="ja">Claude Codeがルールを忘れる原因と構造的対策：決定論ゲート＋永続メモリ設計</h2>
+          <p class="why">Dois textos práticos de Claude Code: por que o agente “esquece” o CLAUDE.md (regras e log no mesmo espaço probabilístico) e por que regras invioláveis devem ir para portões determinísticos (hooks); e alguém que testou 16 comandos perigosos contra seus hooks, descobrindo que há uma segunda camada de proteção do próprio Claude Code.</p>
+          <div class="source">
+            <span lang="ja">Zenn</span>
+            <a href="https://zenn.dev/gospel/articles/claude-code-forgets-rules-structural-fix" target="_blank" rel="noopener">原文を開く ↗</a> · <a href="https://zenn.dev/atom_mota/articles/01fea5a985f9d7" target="_blank" rel="noopener" lang="ja">Zenn：危険な操作を止めるhooksを16件実測した ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>結論から言います。Claude CodeやAIコーディングエージェントがCLAUDE.mdのルールを忘れるのは、プロンプトの書き方が甘いからではなく、**「長いコンテキストの中でルールと作業ログが同じ確率空間に混ざっている構造」**が原因です。ルール文を増やして強調しても、会話が長くなるほど遵守率は落ちます。</p>
+            <p>これを構造的に解決するには、次の3つを分離する必要があります。</p>
+            <p>本記事では、現場で頻発する4つの「ルール忘れパターン」の原因を分解し、Python標準ライブラリだけで動く決定論ゲートと、オープンソースの参照設計（MIT）を使った実践的な対策を解説します。</p>
+            <p>……</p>
+            <p>CLAUDE.mdに「絶対に本番設定を触るな」「テスト前にコミットするな」「不明点は推測するな」と書いても、20ターンを超えると急に破られ始めます。原因は大きく4つです。</p>
+            <p>……</p>
+            <p>フックは .claude/settings.jsonに登録し、ツールが実行される直前にスクリプトが呼ばれる形にしました。4点の役割は次のとおりです。</p>
+            <p>あわせて、緊急時にフック全体を無効化する仕組みとして、環境変数GUARDRAIL_OFF=1を付けたときは全フックが通す、という作りにしています。この無効化が本当に効くかも、確認の対象に入れました。</p>
+            <p>……</p>
+            <p>限界も書いておきます。今回のフックはコマンドの文字列を見て判定しているため、rm -rf &quot;$HOME&quot; のように引用符で囲んだ書き方など、文字列の形によってはすり抜ける場合があります。フックを入れたから安全、ではなく、止まることを確認できた範囲で使うものです。</p>
+            <p>設定を書いただけでは、止まるかどうかは分かりません。自分のフックにも、一度は「止まるはずの操作」を安全な形で試す価値があります。</p>
+          </div>
+          <p class="continue"><a href="https://zenn.dev/gospel/articles/claude-code-forgets-rules-structural-fix" target="_blank" rel="noopener" lang="ja">続きを読む · Zenn</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p15">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">PC-8001</span> <span class="chip" lang="ja">Z80</span> <span class="chip" lang="ja">ローカルLLM</span> <span class="chip" lang="ja">Raspberry Pi Pico</span> <span class="chip" lang="ja">レトロPC</span>
+          </div>
+          <h2 lang="ja">47年前のPCでLLM</h2>
+          <p class="why">Um engenheiro de Okinawa conectou um NEC PC-8001 de 1979 a um Mac via Raspberry Pi Pico e conversa com o Gemma local — a 300 bps, digitando à mão um loader de 100 bytes. Retrocomputação + LLM, puro prazer nerd.</p>
+          <div class="source">
+            <span lang="ja">Zenn</span>
+            <a href="https://zenn.dev/churadata/articles/f1d7b6de0ee52e" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>最近は業務でもローカルLLMの実行環境について調査することが多くなってきました。LLMを動かすとなるとGPUの性能やメモリ容量などが気になるところですが、今回は少し違った方向性で、1979年に発売されたPC-8001でローカルLLMを利用する環境を作ってみました。</p>
+            <p>以前、Z80を使った自作PCについての記事を書きました。</p>
+            <p>……</p>
+            <p>今回使用しているUARTは8N1なので、1Byteのデータを送るために以下の10bitが必要になります。</p>
+            <p>つまり300bpsでは、理論上1秒間に30Byteのデータを送ることができます。2KBのプログラムを送るだけでも約68秒かかる計算になります。</p>
+            <p>……</p>
+            <p>ただし、MacとPC-8001間の通信速度は300bpsなので、レスポンスをそのまま送り続けることはできません。</p>
+            <p>今回はMac側でレスポンスを処理し、通常8Byte単位でPC-8001へ送信するようにしました。送信する条件は以下のようにしています。</p>
+            <p>また、PC-8001からのACKを待って次のデータを送信することで、通信速度の差を吸収しています。</p>
+            <p>PC-8001への送信やACK待ちの間はHTTPレスポンスの読み出しを止めることで、データが無制限に溜まらないようにしています。</p>
+            <p>……</p>
+            <p>PC-8001へチャットクライアントを転送し、Mac上で動作しているGemmaと会話してみます。</p>
+            <p>……</p>
+            <p>PC-8001からHELLO! と入力すると、Gemmaからのレスポンスが少しずつ画面に表示されます。</p>
+            <p>……</p>
+            <p>LLMを利用するという目的で考えると、Macのターミナルから直接Ollamaを利用するのが圧倒的に簡単です。しかし、47年前のコンピューターで現在の技術を利用できるというのは、性能や利便性とはまた違った面白さがあるように感じます。</p>
+          </div>
+          <p class="continue"><a href="https://zenn.dev/churadata/articles/f1d7b6de0ee52e" target="_blank" rel="noopener" lang="ja">続きを読む · Zenn</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p16">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">E2Eテスト</span> <span class="chip" lang="ja">Playwright</span> <span class="chip" lang="ja">AIエージェント</span> <span class="chip" lang="ja">フロントエンド</span>
+          </div>
+          <h2 lang="ja">AIエージェント時代のE2E自動テストフレームワーク &quot;e2e&quot; について</h2>
+          <p class="why">A ferramenta de testes “e2e” (Playwright + IA) deixa escrever passos em linguagem natural, grava o que o agente fez e nas próximas execuções usa o cache sem chamar o LLM. Bom resumo para quem pensa em testes E2E de frontend na era dos agentes.</p>
+          <div class="source">
+            <span lang="ja">Zenn</span>
+            <a href="https://zenn.dev/tsuemura/articles/81194bee65de6a" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>AIコーディングエージェントの登場で「そろそろもうエンジニアいらないんじゃないの」となってたのもつかの間、ここ最近はどんどん「AIが出力したコードが正しく動くとどうやって証明するのか」という話題にシフトしつつあるのかなと思います。</p>
+            <p>そんな折、あるE2E自動テストフレームワークがにわかに自動テスト界隈を騒がせております。その名も &quot;e2e&quot;。2026年10月に登場するやいなや一気にバズり、11月頭には独自ドメインe2e.comとXのアカウント @e2eを取得するに至りました。</p>
+            <p>もちろん名前のキャッチーさだけでなく、きちんと自動テストツールとしてのツボを押さえた作りになっています。</p>
+            <p>超ざっくり書くと「自然言語でE2Eテストコードを書けるツール」ということになるのですが、決定論的なスクリプティングとAIエージェントによる柔軟性、それとキャッシュによる実行コスト低減によりめちゃくちゃ実用的なレベルまで落とし込まれている印象です。</p>
+            <p>……</p>
+            <p>agentから始まるステップに自然言語が渡されているのが分かると思います。これによって、例えば画面のちょっとした変更などにも柔軟に対応できます。</p>
+            <p>面白いのが、agent.actでエージェントが操作した手順はキャッシュとして保存され、次回以降はまずキャッシュを使って実行を試みる点です。</p>
+            <p>……</p>
+            <p>こうしたケースを防ぐために、ロケーターAPIによる決定論的な操作が使えます。</p>
+            <p>もちろん操作だけでなくアサーションも使えます。むしろ、前述の通りagent.assertによるアサーションはキャッシュされないので、expectやlocator.waitForを使った方がコスト的には有利です。</p>
+          </div>
+          <p class="continue"><a href="https://zenn.dev/tsuemura/articles/81194bee65de6a" target="_blank" rel="noopener" lang="ja">続きを読む · Zenn</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p17">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">React</span> <span class="chip" lang="ja">Socket.IO</span> <span class="chip" lang="ja">花札</span> <span class="chip" lang="ja">アニメーション</span> <span class="chip" lang="ja">個人開発</span>
+          </div>
+          <h2 lang="ja">2人対戦の花札で「札が2枚に見える」をなくすまで：Socket.IOとReactでのアニメーション同期</h2>
+          <p class="why">Um esloveno faz um jogo online de hanafuda (koi-koi) jogado por 6 mil pessoas/mês, metade japoneses, e explica como resolveu em React + Socket.IO a carta que “aparecia duplicada” — chaves por movimento e um único dono de cada animação. Curto e concreto.</p>
+          <div class="source">
+            <span lang="ja">Zenn</span>
+            <a href="https://zenn.dev/zendeck/articles/1aabffea90e246" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>スロベニアで「花札レジェンズ」という無料のオンライン花札（こいこい）を個人開発しているマークです。ブラウザとAndroidで遊べて、今は毎月6,000人ほどが遊んでくれています（半分以上が日本の方です）。</p>
+            <p>この記事では、オンライン対戦でいちばん苦労した「2人の画面で札の動きをそろえる」話を書きます。カードゲームやボードゲームの対戦を作っている方の参考になればうれしいです。</p>
+            <p>……</p>
+            <p>両方が同じ札を動かすと「2枚に見える」が起きます。そこで、1回の動きごとに同じ鍵を作り、先に鍵を取ったほうだけが動かすようにしました。</p>
+            <p>イベント経路で動いた札は差分経路が飛ばし、イベントが落ちたときだけ差分経路が拾います。</p>
+            <p>……</p>
+            <p>どれも小さな純粋関数にできたので、テストも書きやすくなりました。不具合が出ても、「どの経路が、どの鍵で動かしたか」を追えば原因にたどり着けます。</p>
+            <p>花札のルールや役の名前は、日本のプレイヤーの方に何度も教えていただきながら直してきました。ゲームはブラウザで、登録なしで遊べます。お正月に家族で遊ぶ方向けに、役の点数表もまとめました。</p>
+          </div>
+          <p class="continue"><a href="https://zenn.dev/zendeck/articles/1aabffea90e246" target="_blank" rel="noopener" lang="ja">続きを読む · Zenn</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p18">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">SCANDAL</span> <span class="chip" lang="ja">結成20周年</span> <span class="chip" lang="ja">友成空</span> <span class="chip" lang="ja">竹取物語</span> <span class="chip" lang="ja">かぐや姫</span>
+          </div>
+          <h2 lang="ja">SCANDAL、最新ライブ映像作品より「Image」公開</h2>
+          <p class="why">SCANDAL, a caminho do fim em 21/08/2027, divulga “Image” do Blu-ray dos 20 anos e segue na turnê pelas 47 províncias. Bônus: Tomonari Sora lança “輝夜姫”, a continuação do Conto do Cortador de Bambu em que Kaguya-hime era uma androide enviada para estudar a Terra.</p>
+          <div class="source">
+            <span lang="ja">BARKS</span>
+            <a href="https://barks.jp/news/1108459" target="_blank" rel="noopener">原文を開く ↗</a> · <a href="https://barks.jp/news/1108340" target="_blank" rel="noopener" lang="ja">BARKS：友成空「輝夜姫」 ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>本楽曲は2014年にリリースされた、強いメッセージ性のあるポジティブナンバー。背面のLEDに映し出されている、SCANDALの20周年を振り返るメモリアルな映像にも注目いただきたい。</p>
+            <p>LIVE Blu-ray &amp; DVDは通常盤と初回限定盤でのリリースとなり、初回限定盤にはセットリスト全22曲を収録したライブCDに加え、フルカラー＆56Pにおよぶ特製フォトブックレットが付属した特殊パッケージ仕様になっている。</p>
+            <p>2027年8月21日をもって活動終了を発表したSCANDALは現在、＜SCANDAL FINAL TOUR 2026-2027「SCANDALの47都道府県ツアー」＞開催中だ。こちらもあわせてチェックしていただきたい。</p>
+            <p>……</p>
+            <p>友成空が、新曲「輝夜姫」を2026年12月16日に配信リリースすることを発表し、ジャケット写真を公開した。</p>
+            <p>本作は、「かぐや姫は月の都から地球の調査に遣わされたアンドロイドだった」という斬新なコンセプトを起点に、古典『竹取物語』の“その後”を描いたとのことで、月へと帰還したかぐや姫がどのような運命を辿ったのか、友成空自身が新たに創作した後日譚を楽曲と映像を通して紡いでいく。</p>
+            <p>「竹」の音が印象的な軽快なサウンドに、巧みな言葉遊びを随所に散りばめた歌詞を融合させたという本作。「鬼ノ宴」「睨めっ娘」にも通じる「和」の世界観と、新たな“かぐや姫”の物語にぜひ注目してほしい。</p>
+          </div>
+          <p class="continue"><a href="https://barks.jp/news/1108459" target="_blank" rel="noopener" lang="ja">続きを読む · BARKS</a></p>
+        </div>
+      </article>
+
+      <footer class="site">読解幕 · 2026-12-04 · ~51 min · <a href="../../history/" style="color:inherit">History</a> · deliton.github.io/japanese-digest</footer>
+    </main>
+  </div>
+</body>
+</html>
