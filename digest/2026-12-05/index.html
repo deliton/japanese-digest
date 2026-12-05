@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>読解幕 · 2026-12-05 · Japanese Digest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@400;600;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #0a0a0a;
+      --bg-2: #121212;
+      --bg-card: #161616;
+      --ink: #f5f5f5;
+      --ink-dim: #a8a29a;
+      --ink-mute: #6b6560;
+      --shu: #c41e3a;
+      --shu-hot: #e11d48;
+      --shu-deep: #8b1228;
+      --gold: #d4a017;
+      --gold-soft: #c9a227;
+      --white: #fafafa;
+      --line: #2a2a2a;
+      --line-hot: rgba(196, 30, 58, 0.45);
+      --measure: 42rem;
+      --radius: 4px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .stage-bar {
+      height: 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--shu) 0 48px,
+        var(--white) 48px 56px,
+        #111 56px 64px,
+        var(--gold) 64px 72px,
+        #111 72px 88px
+      );
+    }
+
+    .wrap {
+      width: min(100% - 2rem, 74rem);
+      margin: 0 auto;
+      padding: 2rem 0 4.5rem;
+      display: grid;
+      grid-template-columns: 15.5rem 1fr;
+      gap: 2.75rem;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .wrap { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 1.25rem; }
+      .sidebar { position: static !important; }
+    }
+
+    .sidebar { position: sticky; top: 1.25rem; }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 0.55rem;
+      margin: 0 0 0.35rem;
+    }
+    .brand-mark {
+      font-family: "Shippori Mincho", "Noto Serif JP", serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      line-height: 1;
+    }
+    .brand-mark em {
+      font-style: normal;
+      color: var(--shu);
+    }
+    .brand-sub {
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .meta {
+      color: var(--ink-mute);
+      font-size: 0.8rem;
+      margin: 0 0 1.25rem;
+    }
+
+    .stat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.35rem;
+    }
+    .stat {
+      border: 1px solid var(--line);
+      background: var(--bg-2);
+      padding: 0.32rem 0.65rem;
+      font-size: 0.72rem;
+      color: var(--ink-dim);
+      border-radius: var(--radius);
+    }
+    .stat strong { color: var(--white); font-weight: 700; }
+    .stat.hot {
+      border-color: var(--shu);
+      color: var(--shu-hot);
+      background: rgba(196, 30, 58, 0.1);
+    }
+
+    .toc {
+      border: 1px solid var(--line);
+      background: var(--bg-2);
+      padding: 0.85rem 0.9rem 0.95rem;
+      border-radius: var(--radius);
+    }
+    .toc h2 {
+      margin: 0 0 0.65rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      font-weight: 800;
+    }
+    .toc ol { list-style: none; margin: 0; padding: 0; }
+    .toc li { margin: 0; }
+    .toc a {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: var(--ink-dim);
+      font-size: 0.82rem;
+      padding: 0.38rem 0.2rem;
+      border-bottom: 1px solid transparent;
+    }
+    .toc a:hover { color: var(--white); border-bottom-color: var(--line-hot); }
+    .toc .t-title { font-weight: 600; }
+    .toc .t-min { color: var(--gold); font-size: 0.72rem; font-weight: 700; flex-shrink: 0; }
+
+    .main { max-width: var(--measure); }
+
+    .digest-banner {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      background: #141014;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--shu);
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.78rem;
+      color: var(--ink-dim);
+      line-height: 1.55;
+    }
+    .digest-banner .tag {
+      flex-shrink: 0;
+      background: var(--shu);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      padding: 0.28rem 0.5rem;
+      border-radius: var(--radius);
+    }
+
+    .hero {
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 4.5rem;
+      height: 2px;
+      background: var(--shu);
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--shu-hot);
+      font-weight: 800;
+      margin-bottom: 0.85rem;
+    }
+    .kicker::before {
+      content: "◆";
+      font-size: 0.55rem;
+      color: var(--gold);
+    }
+    .hero h1 {
+      font-family: "Shippori Mincho", "Noto Serif JP", serif;
+      font-size: clamp(1.85rem, 4vw, 2.55rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0 0 0.75rem;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--ink-dim);
+      font-size: 0.98rem;
+      max-width: 36rem;
+    }
+
+    article.piece {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    article.piece::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--shu) 0%, var(--shu) 35%, var(--gold) 35%, var(--gold) 42%, transparent 42%);
+    }
+
+    .piece-inner { padding: 1.6rem 1.55rem 1.35rem; }
+
+    .piece-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.85rem;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      background: #111;
+      color: var(--ink-dim);
+      padding: 0.22rem 0.6rem;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border-radius: var(--radius);
+    }
+    .chip.interest {
+      border-color: var(--shu);
+      color: var(--shu-hot);
+      background: rgba(196, 30, 58, 0.12);
+    }
+    .chip.mins {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: transparent;
+    }
+
+    .piece h2 {
+      font-family: "Noto Serif JP", "Shippori Mincho", "Yu Mincho", serif;
+      font-size: 1.38rem;
+      font-weight: 700;
+      line-height: 1.5;
+      margin: 0 0 0.6rem;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+
+    .why {
+      margin: 0 0 1rem;
+      color: var(--ink-dim);
+      font-size: 0.9rem;
+      border-left: 2px solid var(--gold);
+      padding-left: 0.85rem;
+    }
+
+    .source {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.1rem;
+      font-size: 0.76rem;
+      color: var(--ink-mute);
+      margin-bottom: 1.25rem;
+    }
+    .source a {
+      color: var(--shu-hot);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .source a:hover { color: var(--gold); }
+
+    .ja {
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      font-size: 1.08rem;
+      line-height: 2;
+      letter-spacing: 0.03em;
+      color: #ebe7e1;
+    }
+    .ja p { margin: 0 0 1.15em; }
+    .ja p:last-child { margin-bottom: 0; }
+
+    .continue {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.86rem;
+    }
+    .continue a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border-bottom: 2px solid var(--shu);
+      padding-bottom: 0.1rem;
+    }
+    .continue a:hover {
+      color: var(--shu-hot);
+      border-bottom-color: var(--gold);
+    }
+
+    footer.site {
+      max-width: var(--measure);
+      margin-top: 1.75rem;
+      color: var(--ink-mute);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    footer.site::before {
+      content: "";
+      width: 1.25rem;
+      height: 2px;
+      background: var(--shu);
+    }
+
+  
+    .excerpt-label { font-size: 0.66rem; letter-spacing: 0.18em; color: var(--gold); font-weight: 800; margin: 0 0 0.6rem; }
+    .brand-sub a, .stat a { color: var(--gold); text-decoration: none; }
+    .toc .t-min { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <div class="stage-bar" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" lang="ja">読解<em>幕</em></span>
+      </div>
+      <p class="brand-sub">Kabuki Digest · <a href="/japanese-digest/history/">History</a></p>
+      <p class="meta">2026-12-05 · America/Sao_Paulo</p>
+      <div class="stat-row">
+        <span class="stat"><strong>49</strong> min</span>
+        <span class="stat"><strong>18</strong> pieces</span>
+        <span class="stat"><strong>~12,000</strong> 字</span>
+        <span class="stat"><a href="/japanese-digest/history/">History</a></span>
+      </div>
+
+      <nav class="toc" aria-label="Índice">
+        <h2 lang="ja">本日の演目</h2>
+        <ol>
+          <li>
+            <a href="#p1">
+              <span class="t-title" lang="ja">なぜ織田・豊臣軍は勝ち続けたのか――「常備軍」神話と長篠・小田原の実像</span>
+              <span class="t-min">4′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p2">
+              <span class="t-title" lang="ja">江戸～京都を3日で――幕府最速の「継飛脚」と町飛脚の料金表</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p3">
+              <span class="t-title" lang="ja">江戸に40年幽閉された宣教師――「転びバテレン」ジュゼッペ・キアラ</span>
+              <span class="t-min">4′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p4">
+              <span class="t-title" lang="ja">秀次と三成、二人の「悲劇の主君」に仕えた武将・高野越中</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p5">
+              <span class="t-title" lang="ja">「公家はプロデューサー」――平安から続く衣紋道・山科家30代目</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p6">
+              <span class="t-title" lang="ja">猫を盾にしてエジプトを征服？――ペルシウムの戦いとカンビュセス2世の末路</span>
+              <span class="t-min">4′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p7">
+              <span class="t-title" lang="ja">国内ジュラ紀最大、長さ70センチの恐竜の足跡――福島・南相馬</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p8">
+              <span class="t-title" lang="ja">外からは割れにくく、内からは割れやすい――卵の殻のふしぎな仕掛け</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p9">
+              <span class="t-title" lang="ja">大西洋の海底火山で新種のクマムシ2種――トゲが突き出た奇妙な生殖器</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p10">
+              <span class="t-title" lang="ja">特急「あずさ」はなぜ60年生き残ったのか――新幹線もバスにも負けなかった理由</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p11">
+              <span class="t-title" lang="ja">爆弾なのに「ハイボール」――水面を跳ねる反跳爆弾と日本海軍攻撃計画</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p12">
+              <span class="t-title" lang="ja">海上300メートルの塔頂から夜景／「魚の画家」大野麥風／忍たまの聖地・尼崎</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p13">
+              <span class="t-title" lang="ja">脳の電気信号をLLMに直接入れて「思考」を文章化する実験</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p14">
+              <span class="t-title" lang="ja">AIスロップでSteam Nextフェスが中止に――インディー勢が立ち上げた代替イベント</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p15">
+              <span class="t-title" lang="ja">コーディングエージェントのハーネスは自作せよ――Bitter Lessonとミニマル主義</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p16">
+              <span class="t-title" lang="ja">ClaudeとCodexでPRレビュー998回、一致した指摘はわずか14%</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p17">
+              <span class="t-title" lang="ja">Vue→Reactリプレイスで障害――AI時代のテスト設計に足りなかったもの</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p18">
+              <span class="t-title" lang="ja">還暦の人間椅子、赤いちゃんちゃんこで2時間半／THE ALFEE×秩父夜祭</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <div class="digest-banner">
+        <span class="tag">TRIAGE</span>
+        <span>Destaque: o mito do “exército permanente” de Oda/Toyotomi (BUSHOO), o correio expresso de Edo (Japaaan), o missionário Chiara que inspirou “Silêncio” e os gatos de Pelúsio (草の実堂). Ciência: pegada jurássica gigante (NatGeo), casca de ovo (ナゾロジー), tardígrados (カラパイア). Trens/guerra: Azusa 60 anos e a bomba Highball (乗りもの). IA/dev: cérebro→LLM e AI slop na Steam (GIGAZINE); harness próprio, Claude×Codex em review, testes na migração Vue→React (Zenn). Música: Ningen Isu + THE ALFEE em Chichibu (BARKS). Pontos fracos: 神戸新聞 só com notas curtas (3 juntadas num item); 産経 com login em manutenção (trechos curtos, o do “Asuka bijin” foi cortado por ser só promo); BUSHOO hoje só tinha 1 artigo de história (resto era mangá/audiência); nada novo de BABYMETAL/DIR EN GREY/BAND-MAID/HYDE/L’Arc/GazettE/Aimer. Cortados: política (NVIDIA, partidos), acidentes/crimes, fofura animal viral e notas de esporte.</span>
+      </div>
+
+      <header class="hero">
+        <div class="kicker">Daily curated reading</div>
+        <h1 lang="ja">織田・豊臣軍の本当の強さ、江戸～京都3日の継飛脚、40年幽閉の宣教師キアラ、秀次と三成に仕えた高野越中、衣紋道の山科家、猫を盾にしたペルシア王、ジュラ紀最大の足跡、卵の殻の仕掛け、海底火山のクマムシ、特急あずさ60年、爆弾「ハイボール」、明石海峡大橋の塔頂、脳とLLM、AIスロップとSteam、ハーネスは自作せよ、PRレビュー一致14%、Vue→Reactのテスト設計、還暦の人間椅子</h1>
+        <p lang="ja">今日の幕開けは、「常備軍だから強かった」という通説を検証する織田・豊臣軍の実像。続いて、江戸から京都を3日で駆け抜けた継飛脚、拷問の末に信仰を捨て40年幽閉された宣教師ジュゼッペ・キアラ、二人の悲劇の主君に仕えた高野越中、平安から続く衣紋道の家、そして猫を盾にエジプトを征服したと伝わるペルシア王。科学では、国内ジュラ紀最大の恐竜の足跡、内からだけ割れやすい卵の殻、海底火山の新種クマムシ。乗りものは60年走り続ける特急「あずさ」と、水面を跳ねる爆弾「ハイボール」。兵庫からは明石海峡大橋の塔頂ツアーなど。AIと開発では、脳活動をLLMに直接入れる実験、AIスロップで中止になったSteamのフェス、ハーネス自作論、ClaudeとCodexのレビュー比較、Vue→Reactリプレイスのテスト設計。最後は還暦を迎えた人間椅子の熱演。約49分の読解です。</p>
+      </header>
+
+      <article class="piece" id="p1">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">4 min</span> <span class="chip" lang="ja">織田信長</span> <span class="chip" lang="ja">豊臣秀吉</span> <span class="chip" lang="ja">長篠の戦い</span> <span class="chip" lang="ja">小田原攻め</span> <span class="chip" lang="ja">兵站</span>
+          </div>
+          <h2 lang="ja">なぜ織田軍と豊臣軍は合戦に強かったのか 武田や上杉とは何が違った？</h2>
+          <p class="why">Por que Oda e Toyotomi venciam? A resposta clássica (“exército profissional que não voltava para a colheita”) cai por terra: Takeda e Uesugi também lutavam na colheita. O texto mostra o “sistema duplo” dos exércitos Sengoku, os debates sobre Nagashino (o tal tiro em três fileiras) e a logística de Odawara — e conclui que a guerra contínua foi o que forjou o exército de Nobunaga.</p>
+          <div class="source">
+            <span lang="ja">BUSHOO!JAPAN（武将ジャパン）</span>
+            <a href="https://bushoojapan.com/bushoo/oda/2026/12/05/223503" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>武田信玄の騎馬軍団や軍神・上杉謙信が率いる越後勢を思い浮かべる方も多いでしょう。</p>
+            <p>しかし、現実的に天下を制したのは織田信長と豊臣秀吉です。</p>
+            <p>……</p>
+            <p>そんな問いかけがあると、必ず返ってくるこんな答えがあります。</p>
+            <p>・織田軍は戦いを専門にする「常備軍」があり、いつでも出陣できた</p>
+            <p>・武田や上杉は、田植えや稲刈りの時期になると兵たちを村へ帰さねばならず、思うように戦えなかった</p>
+            <p>とは、なんとも分かりやすい図式ですが、実際の戦歴を追ってみると、事はそう単純ではありません。</p>
+            <p>……</p>
+            <p>北条氏康が勝利した天文十五年（1546年）の河越夜戦にしても、そもそも連合軍による河越城の包囲は前年9月からずっと続いていました。</p>
+            <p>稲刈りや田植えのたびに軍が解散していたら、こんな戦い方はできません。</p>
+            <p>……</p>
+            <p>例えば決戦前夜に信長は、徳川家康の重臣・酒井忠次らに別働隊を組ませて山中を迂回させ、夜明けとともに長篠城を囲む武田方の砦を襲わせました。</p>
+            <p>その後、砦は次々に落ち、長篠城は包囲から解放された。</p>
+            <p>……</p>
+            <p>長篠の戦場では、馬防柵を挟んで織田徳川連合軍と武田軍の鉄砲隊が撃ち合い、武田軍が押していた場面もあったようです。</p>
+            <p>ただ、時間が経過していけば、兵の多いほうが有利となるのは、戦の常。</p>
+            <p>……</p>
+            <p>これに対して西股氏は、武田軍も足軽や雑兵を大量に集めた点では同じであり、勝敗を分けたのは信長と勝頼の用兵や作戦だったと論じています。</p>
+            <p>いずれにせよ織田徳川軍が兵数からして勝っていたのは事実。</p>
+            <p>……</p>
+            <p>例えば天下統一を目前にした豊臣の大軍は、どうだったのか？</p>
+            <p>天正十八年（1590年）の小田原攻めで、秀吉は大量の兵糧と、それを運ぶための馬や船を用意していました。</p>
+            <p>……</p>
+            <p>こうした補給の難しさを抱えながらも、小田原城は同年7月5日に開城しました。</p>
+            <p>そんな状況の中で、秀吉方が勝利を引き寄せたものは何だったのでしょう？</p>
+            <p>……</p>
+            <p>足利義昭を奉じて京へ入った信長は、その後、四方の敵と同時に戦い続けることになりました。</p>
+            <p>西股氏は、この数々の大敵を相手に戦い抜いた経験こそが織田軍の強さを生み出したと考えています。</p>
+            <p>……</p>
+            <p>一方、旗色が悪くなっても簡単には逃げられない侍は、戦いのたびに数を減らしていきます。</p>
+            <p>戦が頻発しているだけに、腕に覚えのある侍たちが、次々と集まってきます。</p>
+            <p>……</p>
+            <p>兵を集め、組み合わせて働かせ、減った分を補いながら、局面に合った戦い方を選んでいく。</p>
+            <p>その繰り返しのなかで軍団を鍛えていったからこそ織田軍・豊臣軍は強かったと考えられます。</p>
+          </div>
+          <p class="continue"><a href="https://bushoojapan.com/bushoo/oda/2026/12/05/223503" target="_blank" rel="noopener" lang="ja">続きを読む · BUSHOO!JAPAN（武将ジャパン）</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p2">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">飛脚</span> <span class="chip" lang="ja">江戸時代</span> <span class="chip" lang="ja">五街道</span> <span class="chip" lang="ja">東海道</span> <span class="chip" lang="ja">物流</span>
+          </div>
+          <h2 lang="ja">江戸時代の飛脚がハンパない！江戸〜京都をわずか３日で走破した幕府最速「継飛脚」の異常すぎる能力</h2>
+          <p class="why">Edo–Kyoto (quase 500 km) em 60–80 horas, só com pernas humanas: os tsugi-bikyaku do xogunato corriam em revezamento, em duplas, gritando “goyō” e podendo cruzar barreiras à noite. Na pág. 2, o correio privado com tabela de preços (o “expresso de 3 dias” do Bakumatsu custava uma fortuna).</p>
+          <div class="source">
+            <span lang="ja">Japaaan（ジャパーン）</span>
+            <a href="https://mag.japaaan.com/archives/297448" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>自転車も車も電車もなく、頼りにできる運送手段は人の脚のみだった江戸時代。そんな時代に己の脚ひとつで日本全国を駆け回り、大切な手紙や荷物を運んだ「飛脚」。</p>
+            <p>今回はそんな彼らの中でも半端ない速さだった「継飛脚」にクローズアップします。</p>
+            <p>……</p>
+            <p>中世の頃から手紙や荷物を運ぶために始まった飛脚という仕事。</p>
+            <p>江戸時代に入り東海道や中山道などの五街道が整備された事により、そのスピードはさらにアップしました。飛脚にもいくつか種類があり、最速だったのが幕府公用の継飛脚(つぎびきゃく)。彼らは幕府の老中など偉い人のみが使える超重要公文書を運ぶ飛脚でした。</p>
+            <p>……</p>
+            <p>書状・荷物を入れた「御状箱」を棒の先にくっつけて肩に担ぎ、「御用」と書かれた札を持って走りました。</p>
+            <p>飛脚の通常スタイルとして、上半身はもろ肌ぬぎで足に脚絆を着用したスタイルや、股引のようなパッチ1枚で上半身は裸スタイル、さらに自慢の入れ墨を見せたい場合は褌一丁がスタンダードだったようですね。</p>
+            <p>……</p>
+            <p>町飛脚は主に江戸・京都・大坂三都で発達しました。様々な種類がある中、江戸では「定飛脚」という江戸〜大坂間を定期的に往復する町飛脚が発達していました。</p>
+            <p>定飛脚の中でも、速度によって種類が分かれていました。「幸便(こうびん)」、「並便(なみびん)」、「仕立便(したてびん)」、「催合便(もやいびん)」の4種類です。</p>
+            <p>……</p>
+            <p>その中でも「正三日限」というのが3日目にはかならず届くという便だったのですが、なんと料金が銀700匁。金1両=10万円で考えると116万円以上です！！</p>
+            <p>こんな便、誰が利用したんだ・・・とも思いますが、時勢は幕末の動乱の中ですから、需要があったのでしょう。</p>
+          </div>
+          <p class="continue"><a href="https://mag.japaaan.com/archives/297448" target="_blank" rel="noopener" lang="ja">続きを読む · Japaaan（ジャパーン）</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p3">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">4 min</span> <span class="chip" lang="ja">キリシタン</span> <span class="chip" lang="ja">鎖国</span> <span class="chip" lang="ja">切支丹屋敷</span> <span class="chip" lang="ja">新井白石</span> <span class="chip" lang="ja">遠藤周作『沈黙』</span>
+          </div>
+          <h2 lang="ja">江戸に40年幽閉された宣教師ジュゼッペ・キアラ 〜拷問の末に信仰を捨てた「転びバテレン」</h2>
+          <p class="why">O jesuíta siciliano Giuseppe Chiara veio ao Japão para “resgatar” a honra da ordem após a apostasia de Ferreira — e acabou ele mesmo apostatando sob o tormento da fossa. Viveu ~40 anos preso na Kirishitan Yashiki com nome de samurai, escreveu sobre o cristianismo para o xogunato e é o modelo do Rodrigues de “Silêncio”.</p>
+          <div class="source">
+            <span lang="ja">草の実堂</span>
+            <a href="https://kusanomido.com/study/history/japan/edo/137476/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>江戸時代の鎖国体制下では、キリシタン（キリスト教徒）は激しく弾圧され、棄教（改宗）か死を迫られました。</p>
+            <p>今回は、棄教して日本の地に骨を埋めることとなった宣教師ジュゼッペ・キアラ（Giuseppe Chiara）を紹介。キアラは、遠藤周作の小説『沈黙』の主人公ロドリゴのモデルとしても知られています。</p>
+            <p>……</p>
+            <p>ジュゼッペ・キアラは、西暦1602年（慶長7年）ごろにシチリア王国（現イタリア）のキウーザ・スクラーファニで誕生しました。</p>
+            <p>信仰に厚かったキアラは1623年にイエズス会へ入り、宣教師として活動することを志したと言います。</p>
+            <p>……</p>
+            <p>艱難辛苦を乗り越えてようやくたどり着いた喜びも束の間、一行はたちまち捕らわれて長崎へ護送されます。</p>
+            <p>同年8月27日には江戸へ送られ、宗門改役の井上政重（いのうえまさしげ）による詮議を受けることとなりました。</p>
+            <p>詮議の場には沢野忠庵（さわのちゅうあん）と改名させられたフェレイラも通訳として同席しており、お互いどんな気持ちだったのでしょうか。</p>
+            <p>その後も詮議は続き、大老の酒井忠勝や老中の堀田正盛らの取り調べも受けたと伝えられています。</p>
+            <p>さらに第3代将軍の徳川家光までもが詮議に関わったとされ、バテレンに対する幕府当局の警戒がいかに強かったかがうかがわれます。</p>
+            <p>結局、キアラたちはかつてのフェレイラと同じく、穴吊りの拷問を受けた結果、棄教させられてしまいました。</p>
+            <p>……</p>
+            <p>キアラの幽閉生活は数十年にわたって続き、やがてキリスト教の教義について著述するよう迫られました。</p>
+            <p>そこでやむなく、1674年（延宝2年）には『天主教大意』全3巻を執筆します。</p>
+            <p>……</p>
+            <p>その後も幽閉生活は続き、1685年（貞享2年）7月25日（旧暦）にキアラは84歳で世を去りました。</p>
+            <p>実に人生の半分を幽閉されていたキアラですが、寺の檀家となることだけは最後まで拒否したそうです。</p>
+            <p>戒名は入専浄真信士（じゅせんじょうしんしんし）、その遺体は当時のキリスト教で禁忌とされていた火葬にされました。</p>
+            <p>墓所は小石川無量院にあり、墓石にはキリスト教の司祭帽に似た形の笠石が載せられていたと言います。</p>
+            <p>その後、墓碑は紆余曲折を経て、21世紀の現在では調布サレジオ神学院（東京都調布市）内に安置されているそうです。</p>
+          </div>
+          <p class="continue"><a href="https://kusanomido.com/study/history/japan/edo/137476/" target="_blank" rel="noopener" lang="ja">続きを読む · 草の実堂</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p4">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">豊臣秀次</span> <span class="chip" lang="ja">石田三成</span> <span class="chip" lang="ja">若江八人衆</span> <span class="chip" lang="ja">関ヶ原</span> <span class="chip" lang="ja">豊臣兄弟！</span>
+          </div>
+          <h2 lang="ja">【豊臣兄弟！】豊臣秀次と石田三成、二人の悲劇の主君に仕えた武将・高野越中が辿った数奇な運命</h2>
+          <p class="why">Um samurai “azarado” com estilo: serviu a Hidetsugu (forçado ao seppuku por Hideyoshi), depois a Ishida Mitsunari, lutou em Sekigahara do lado perdedor e terminou monge. Bom retrato de como os vassalos sobreviviam à queda dos seus senhores.</p>
+          <div class="source">
+            <span lang="ja">Japaaan（ジャパーン）</span>
+            <a href="https://mag.japaaan.com/archives/296826" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>豊臣秀吉の甥（姉とも長男）として生まれ、一時は後継者候補として関白職を譲られた豊臣秀次には、若江八人衆という家臣団がつけられていました。</p>
+            <p>いずれも知勇を備えた名将揃いで、秀吉が自ら選抜したとも言われています。</p>
+            <p>……</p>
+            <p>幼名は高野左介（さすけ）、元服して越中の官途（官職の私称）を許されました。</p>
+            <p>はじめは三好康長に仕え、宮部信吉（後の秀次）が康長の養子になると、そちらへ転属されます。</p>
+            <p>秀次の側近「若江八人衆」に数えられたほか、親衛隊である馬廻を務めました。</p>
+            <p>やがて秀次は子供のいない秀吉の後継者候補として順調に出世し、左馬助の官職に叙せられます。</p>
+            <p>しかし拾丸（後の豊臣秀頼）が生まれると、秀次主従の前途に暗雲が立ち込めます。</p>
+            <p>実子に家督を継がせたい秀吉は秀次を陥れ、文禄4年（1595年）に謀叛の疑いで切腹へと追い込んでしまいました。</p>
+            <p>……</p>
+            <p>主君を失い牢人となった高野越中は、その才能を惜しんだ石田三成に召し抱えられ、その側近として仕えます。</p>
+            <p>……</p>
+            <p>やがて慶長3年（1598年）に秀吉が世を去り、豊臣政権が揺らぐようになっても、三成や高野越中たちは変わらず豊臣政権を支え続けました。</p>
+            <p>……</p>
+            <p>後に出家して平岡道斎（どうさい）と号し、隠居したと言うことです。</p>
+            <p>そしてどのような最期を遂げたのかについて、詳しいことはよくわかっていません。</p>
+          </div>
+          <p class="continue"><a href="https://mag.japaaan.com/archives/296826" target="_blank" rel="noopener" lang="ja">続きを読む · Japaaan（ジャパーン）</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p5">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★☆☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">山科家</span> <span class="chip" lang="ja">衣紋道</span> <span class="chip" lang="ja">公家</span> <span class="chip" lang="ja">宮廷装束</span> <span class="chip" lang="ja">平安時代</span>
+          </div>
+          <h2 lang="ja">「公家はプロデューサー」平安時代から続く30代目、宮廷文化を次代に伝える</h2>
+          <p class="why">O herdeiro (30ª geração) dos Yamashina, família de corte desde Heian cuja profissão hereditária é o “emon-dō”: confeccionar e vestir os trajes da corte — uma espécie de “produtor de moda” imperial. Curtinho, com uma anedota ótima: o avô foi colega de classe de Mishima Yukio no Gakushūin.</p>
+          <div class="source">
+            <span lang="ja">産経新聞</span>
+            <a href="https://www.sankei.com/article/20261205-WEMYHS4F2RKU5H2M2BR4KJ2EEQ/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>平安時代から続く旧公家の30代目。「山科」は、所領の地名に由来する。</p>
+            <p>「道」と名の付く伝統文化は多いが、衣紋道とは聞きなれない人も多いだろう。公家は和歌や蹴鞠（けまり）など、代々、世襲で受け継ぐ専門的な職務があった。</p>
+            <p>……</p>
+            <p>若宗家とは次の当主となる人のことだが、子供時代は特にその立場を意識したことはなかったそうだ。</p>
+            <p>「自然とそういうことを感じることができたのは祖父のおかげです。遊びに行くたびにいろいろなことを雑談で教えてくれました。昭和天皇にお目にかかったことや学習院の高等科で作家の三島由紀夫とクラスメートだったという話もありましたね」と笑う。</p>
+          </div>
+          <p class="continue"><a href="https://www.sankei.com/article/20261205-WEMYHS4F2RKU5H2M2BR4KJ2EEQ/" target="_blank" rel="noopener" lang="ja">続きを読む · 産経新聞</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p6">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">4 min</span> <span class="chip" lang="ja">古代エジプト</span> <span class="chip" lang="ja">ペルシア帝国</span> <span class="chip" lang="ja">カンビュセス2世</span> <span class="chip" lang="ja">バステト</span> <span class="chip" lang="ja">ヘロドトス</span>
+          </div>
+          <h2 lang="ja">『古代の奇策』ペルシア軍は猫を盾にして勝利した？ペルシウムの戦いとは</h2>
+          <p class="why">Em 525 a.C., Cambises II teria conquistado o Egito pondo gatos — sagrados para Bastet — na frente de seus soldados. O texto separa lenda e fonte (Polieno vs. Heródoto) e segue até o fim trágico do rei: o boi Ápis, o falso Esmérdis e a morte súbita vista como castigo divino.</p>
+          <div class="source">
+            <span lang="ja">草の実堂</span>
+            <a href="https://kusanomido.com/study/overseas/111392/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>「ペルシウムの戦い」とは、紀元前525年にアケメネス朝ペルシアと、古代エジプトの間で起きた戦いである。</p>
+            <p>当時、ペルシア帝国の国王だったカンビュセス2世は、中東一帯を制した偉大な初代国王キュロス2世の後を継ぎ、さらなる領土拡大を目指して古代エジプト攻略に乗り出した。</p>
+            <p>……</p>
+            <p>当時のエジプトは「二万もの都市を擁する」とされるほど強大であった。</p>
+            <p>父キュロスですら手を出さなかったこの大国に対し、カンビュセスは慎重に準備を進め、侵攻の機をうかがっていた。</p>
+            <p>……</p>
+            <p>アマシスの治世下では、強大なペルシア帝国ですら容易には手を出せなかった。</p>
+            <p>しかし、いかに偉大な人物であろうと命には限りがあるもので、紀元前526年にアマシスは死去し、その跡を嫡男であるプサムテク3世が継いだ。</p>
+            <p>アマシスの死は、いつかエジプトを攻略しようと考えていたカンビュセスからすれば、またとない朗報だった。</p>
+            <p>カンビュセス率いるペルシア軍はシナイ半島を越え、エジプト東方の「入り口」と呼ばれたペルシウムへ進軍した。</p>
+            <p>……</p>
+            <p>王族や貴族の多くは公開処刑され、残った者は奴隷とされた。</p>
+            <p>プサムテク自身はその後、反乱を試みたが鎮圧され、ヘロドトスによれば毒を飲まされて死亡したとされる。ただし、自害したとする説もあり、詳細は定かではない。</p>
+            <p>また、カンビュセスは先代ファラオのアマシス2世の墓を暴き、ミイラを鞭打ち、最後には焼却したという。</p>
+            <p>ペルシア軍の犠牲者は約7000人、エジプト側の犠牲者は5万人に及んだと伝えられている。</p>
+            <p>……</p>
+            <p>絶望的な状況に追い込まれたカンビュセスは、帰還途中に急死した。</p>
+            <p>死因については諸説あり、自害、事故死、病死など複数の説が伝わるが、ペルシウムの戦いから約3年後の紀元前522年のこととされる。</p>
+            <p>エジプトでは、カンビュセスの突然の死は神々の怒りによるものだと恐れられた。</p>
+            <p>当時メンフィスでは聖牛アピスが神として崇拝されており、カンビュセスがこの神聖な牛を侮辱し、殺害したために「神罰が下った」と語り継がれたのである。</p>
+            <p>さらに、ペルシウムの戦いで神聖な猫を利用した逸話も重なり、後世の人々の間では「カンビュセスは神々の逆鱗に触れた」とする見方が広く語り継がれることとなった。</p>
+          </div>
+          <p class="continue"><a href="https://kusanomido.com/study/overseas/111392/" target="_blank" rel="noopener" lang="ja">続きを読む · 草の実堂</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p7">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">恐竜</span> <span class="chip" lang="ja">足跡化石</span> <span class="chip" lang="ja">ジュラ紀</span> <span class="chip" lang="ja">南相馬</span> <span class="chip" lang="ja">古生物学</span>
+          </div>
+          <h2 lang="ja">国内ジュラ紀で最大の70センチ、恐竜の足跡化石を発見　南相馬市</h2>
+          <p class="why">A maior pegada de dinossauro jurássica do Japão (~70 cm) achada em Minamisōma, Fukushima, num estrato de 160 milhões de anos. Curto e direto; vocabulário de 地層・化石・学芸員.</p>
+          <div class="source">
+            <span lang="ja">ナショナル ジオグラフィック日本版</span>
+            <a href="https://natgeo.nikkeibp.co.jp/atcl/news/26/120100659/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>国内のジュラ紀（約2億～1億4000万年前）のものとして最大の、長さ約70センチもの恐竜の足跡化石が見つかった。福島県南相馬市博物館と県立博物館などの調査チームが、同市内の地層から発見したと発表した。</p>
+            <p>約1億6000万年前のジュラ紀後期の地層「栃窪層」から、最大で長さ約70センチの足跡が少なくとも12点見つかった。足跡の特徴から、首や尾が長い大型の植物食恐竜「竜脚類」のものとみられる。腰までの高さは3メートルほどあったようだ。これまで国内のジュラ紀の足跡は、山口県下関市で見つかった長さ約33センチが最大とされており、それを大きく塗り替えた。</p>
+            <p>……</p>
+            <p>調査チームの市博物館の仲川邦広主任学芸員は「今回の発見により、国内でジュラ紀の恐竜がいた環境の理解が進展するきっかけになるのでは。これまで、栃窪層から新種を含む多くの植物化石が出てきた。さらに植物食恐竜の竜脚類とみられる足跡が発見されたことは、当時の生態系を理解する上で非常に良い成果だ。偶然の“棚ぼた”の発見ではなく、地元の研究者が長年調査し、市が予算を付け、可能性の高い場所を見立てて掘ったことの意義も大きい」と説明する。</p>
+          </div>
+          <p class="continue"><a href="https://natgeo.nikkeibp.co.jp/atcl/news/26/120100659/" target="_blank" rel="noopener" lang="ja">続きを読む · ナショナル ジオグラフィック日本版</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p8">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">卵の殻</span> <span class="chip" lang="ja">エミュー</span> <span class="chip" lang="ja">生体材料</span> <span class="chip" lang="ja">進化</span> <span class="chip" lang="ja">プリンストン大学</span>
+          </div>
+          <h2 lang="ja">卵の殻は「内側からだけ割れやすい」作りだったと判明</h2>
+          <p class="why">Como uma casca de ovo resiste a uma galinha sentada mas deixa o pintinho sair? Pesquisadores de Princeton, com ovos de emu, acharam a resposta na ligação entre membrana e casca — pequenas “estalagmites” de cálcio. Ciência do café da manhã.</p>
+          <div class="source">
+            <span lang="ja">ナゾロジー</span>
+            <a href="https://nazology.kusuguru.co.jp/archives/214754" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>産み落とされるときも、親鳥に温められるときも、卵をねらう動物に襲われたときも、殻は外からの力に耐えなければなりません。</p>
+            <p>その一方で、ふ化の日が来たら、中のヒナが自分の力で殻を割って出てこられなければいけません。</p>
+            <p>外からは割れにくく、内からは割れやすいという性質を、1枚の殻で両立させているのです。</p>
+            <p>ところが、殻がどうやってこれを実現しているのかは、これまで謎のままでした。</p>
+            <p>これまでの研究は主に硬い殻に注目し、殻をどこも同じ薄い陶器の板のように扱ってきたからです。</p>
+            <p>では、卵の殻には、いったいどんな仕掛けが隠れていたのでしょうか？</p>
+            <p>研究の詳細は、米プリンストン大学らにより、2026年12月2日付で学術誌『Nature』に掲載されました。</p>
+            <p>鳥の卵は、カルシウムでできた硬い殻と、その内側にある柔らかい膜でできています。</p>
+            <p>……</p>
+            <p>たとえば、中身が干からびないように水はほとんど通さず、それでいて呼吸のための気体は通さなければなりません。</p>
+            <p>親鳥が上に乗っても割れない強さが要る一方で、生まれたてのヒナが破れるもろさも要ります。</p>
+            <p>……</p>
+            <p>ストッダード氏らの国際チームが注目したのは、硬い殻よりも、その内側に張っている薄い膜でした。</p>
+            <p>膜が硬い殻とどうつながり、どう力をやりとりしているのかを確かめようとしたのです。</p>
+            <p>……</p>
+            <p>さらにエミューの殻に力をかける試験を行い、ニワトリの卵とも比べたうえで、コンピューターでのシミュレーションも組み合わせました。</p>
+          </div>
+          <p class="continue"><a href="https://nazology.kusuguru.co.jp/archives/214754" target="_blank" rel="noopener" lang="ja">続きを読む · ナゾロジー</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p9">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">クマムシ</span> <span class="chip" lang="ja">新種</span> <span class="chip" lang="ja">海底火山</span> <span class="chip" lang="ja">深海</span> <span class="chip" lang="ja">カーボベルデ</span>
+          </div>
+          <h2 lang="ja">大西洋の海底火山で新種のクマムシを2種発見。うち1種は奇妙な生殖器を持っていた。</h2>
+          <p class="why">Dois tardígrados novos num monte submarino ao largo de Cabo Verde — um deles com espinhos com gancho saindo do órgão reprodutor (só o 2º caso no mundo), o outro que fica “criança” mesmo adulto. Divertido e cheio de vocabulário de biologia.</p>
+          <div class="source">
+            <span lang="ja">カラパイア</span>
+            <a href="https://karapaia.com/archives/640384.html" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>地球最強生物として人間の期待を一身に背負っているクマムシたちだが、その種類は知られているだけで約1500種もある。そしてさらに、海の中で新たな仲間が発見された。</p>
+            <p>ヨーロッパの国際研究チームが、西アフリカ沖の大西洋にある海底火山で過去に採取された砂や泥を調べたところ、新種のクマムシを2種発見したのだ。</p>
+            <p>……</p>
+            <p>今回の2種は、ホルマリンで保存されていた状態で見つかったため、乾眠できるかどうかは調べられていない。</p>
+            <p>……</p>
+            <p>新種2種のうち、メガスティガルクティデス・ヘカタエはひときわ奇妙な生殖器を持っていた。</p>
+            <p>……</p>
+            <p>ポテルカの体も体の表面が硬い板状の組織に分かれていて、体の側面と後ろからは鋭いトゲ状の突起が対になって伸びている。</p>
+            <p>さらにポテルカは、子孫を残せる大人になっても、子供のクマムシに見られる特徴を残していた。</p>
+            <p>……</p>
+            <p>さらに山頂で採取された砂の中には、新種の可能性があるクマムシがほかにも5種含まれているという。</p>
+            <p>サンゴール海山の頂上に広がる平らな台地では、サンゴやウニ、コケムシ、巻貝のかけらが砂に混ざっている。</p>
+            <p>……</p>
+            <p>ただし、山頂で採取した砂や泥の量が多かったため、統計的な結論までは出せない。</p>
+            <p>2016年の研究では、海のクマムシは実際には1000種近くいる可能性があると予測されていおる。</p>
+            <p>深海や海底火山は、調査が進んでいない場所なので、今後も更なる新種の発見が期待できる。</p>
+            <p>海の底には私たちの知らないユニークなクマムシがまだまだたくさん暮らしているのかもしれない。</p>
+          </div>
+          <p class="continue"><a href="https://karapaia.com/archives/640384.html" target="_blank" rel="noopener" lang="ja">続きを読む · カラパイア</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p10">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">特急あずさ</span> <span class="chip" lang="ja">中央本線</span> <span class="chip" lang="ja">在来線特急</span> <span class="chip" lang="ja">高速バス</span> <span class="chip" lang="ja">E351系</span>
+          </div>
+          <h2 lang="ja">特急「あずさ」はなぜ生き残っているのか？ 在来線特急で「唯一無二の実績」を作った“強い60年”を振り返る</h2>
+          <p class="why">O expresso Azusa (Shinjuku–Matsumoto) faz 60 anos — e é quase o único limited express de 1966 que ainda roda no mesmo trajeto. Por quê? Sem Shinkansen paralelo, ganhou a briga contra os ônibus rodoviários com túneis novos e trens pendulares (E351).</p>
+          <div class="source">
+            <span lang="ja">乗りものニュース</span>
+            <a href="https://trafficnews.jp/post/733771" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>運行開始60周年の特急「あずさ」は、なぜ同じ区間で走り続けられたのでしょうか。高速バスとの熾烈な戦いと進化の歴史を紐解きます。</p>
+            <p>中央本線の新宿～松本間に1966（昭和41）年12月12日、特急「あずさ」が1日2往復体制で運行を開始しました。今年でめでたく60周年の還暦を迎えます。</p>
+            <p>……</p>
+            <p>ちなみに「あずさ」の約3年後の1969（昭和44）年10月に常磐線の特急「ひたち」が上野～平（現・いわき）間にデビューします。こちらも2029年には晴れて60周年を祝えることでしょう。</p>
+            <p>……</p>
+            <p>「あずさ」が走り続けてきた時代、在来線特急から乗客を奪ってきたものが二つあります。新幹線と高速バスの台頭です。</p>
+            <p>……</p>
+            <p>1966年3時間57分、途中停車駅は甲府・茅野・上諏訪</p>
+            <p>1968年3時間42分、梁川～猿橋間が新線切替（新桂川橋梁ルート）を含む複線化、途中停車駅は八王子・甲府・茅野・上諏訪</p>
+            <p>……</p>
+            <p>2020年2時間23分（上り）、途中停車駅は八王子・甲府・茅野</p>
+            <p>2026年2時間29分、途中停車駅は立川・八王子・甲府・茅野・上諏訪</p>
+            <p>……</p>
+            <p>車両は181系→183系→189系→E351系→E257系→E353系と進化してきました。「あずさ」での営業最高速度は、181系が95km/h、183系・189系が120km/h、E351系以降が130km/hです。</p>
+            <p>E351系は制御付き自然振り子を採用し、曲線区間でのスピードを大幅にアップさせました。次のＥ257系は非車体傾斜式に戻すことで、車両製造コスト削減や汎用性を重視し、快適性にこだわります。E353系は空気ばね式車体傾斜を採用し、E351系より緩い車体の傾斜で同様の曲線通過速度を達成しています。</p>
+          </div>
+          <p class="continue"><a href="https://trafficnews.jp/post/733771" target="_blank" rel="noopener" lang="ja">続きを読む · 乗りものニュース</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p11">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">反跳爆弾</span> <span class="chip" lang="ja">第二次世界大戦</span> <span class="chip" lang="ja">ダムバスターズ</span> <span class="chip" lang="ja">モスキート</span> <span class="chip" lang="ja">戦史</span>
+          </div>
+          <h2 lang="ja">爆弾なのに名前は「ハイボール」!? イギリス軍が構想した驚きの日本海軍攻撃計画とは</h2>
+          <p class="why">“Highball” era uma bomba saltitante britânica — irmã da “Upkeep” dos Dambusters — e chegou a ser pensada para atacar a frota japonesa. História militar curiosa com vocabulário de 反跳・信管・撃沈.</p>
+          <div class="source">
+            <span lang="ja">乗りものニュース</span>
+            <a href="https://trafficnews.jp/post/733719" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>第2次大戦中にイギリスが開発した「ハイボール」爆弾。それは水面を跳ねて敵艦に迫るという奇妙な爆弾でした。</p>
+            <p>イギリスは第2次大戦中に「ハイボール」という、酔っ払ってしまいそうなネーミングの爆弾で日本の艦船を攻撃しようとしていました。この爆弾は名前も変わっていますが、使い方も変わっています。</p>
+            <p>……</p>
+            <p>モスキートIVシリーズIIタイプ465スペシャルの運用部隊として、新たに第618中隊が編成されました。同中隊の編成目的は、当初は「ハイボール」でドイツ戦艦ティルピッツを攻撃することでした。</p>
+            <p>しかしティルピッツは超大型爆弾「トールボーイ」によって撃沈されたため、第618中隊は改めて太平洋戦域で日本艦船を攻撃することになり、護衛空母「フェンサー」と「ストライカー」に分乗して1945年2月にオーストラリアへと進出。訓練を続けましたが、結局、「ハイボール」爆弾が実戦で使用される機会はありませんでした。</p>
+            <p>なお、反跳爆弾の「アップキープ」と「ハイボール」には、公文書の作成から30年間は非公開とする「30年ルール(thirty year rule)」が適用されていたため、関連の公文書の内容が公開されたのは1974年1月のことでした。</p>
+          </div>
+          <p class="continue"><a href="https://trafficnews.jp/post/733719" target="_blank" rel="noopener" lang="ja">続きを読む · 乗りものニュース</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p12">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★☆☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">明石海峡大橋</span> <span class="chip" lang="ja">神戸</span> <span class="chip" lang="ja">西宮</span> <span class="chip" lang="ja">大野麥風</span> <span class="chip" lang="ja">尼崎</span>
+          </div>
+          <h2 lang="ja">海上300メートルの塔頂、眼下に広がる絶景の夜景　明石海峡大橋でツアー</h2>
+          <p class="why">Hyogo leve: tour noturno no topo da torre da ponte Akashi Kaikyō (300 m acima do mar), a retrospectiva de Ōno Bakufū, o “pintor de peixes” ligado a Nishinomiya, e Amagasaki virando terra de peregrinação de “Nintama Rantarō”. Notas curtas.</p>
+          <div class="source">
+            <span lang="ja">神戸新聞NEXT</span>
+            <a href="https://www.kobe-np.co.jp/news/society/202612/0021107442.shtml" target="_blank" rel="noopener">原文を開く ↗</a> · <a href="https://www.kobe-np.co.jp/news/hanshin/202612/0021104347.shtml" target="_blank" rel="noopener" lang="ja">神戸新聞：大野麥風回顧展 ↗</a> · <a href="https://www.kobe-np.co.jp/news/society/202612/0021106153.shtml" target="_blank" rel="noopener" lang="ja">神戸新聞：忍たまの聖地・尼崎 ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>世界最大級のつり橋「明石海峡大橋」の主塔から夜景を眺めるツアーが５日夜、開催された。参加者は海上約３００メートルの塔頂から、眼下に広がるきらめきを堪能した。</p>
+            <p>神戸観光局が３日とこの日の夜、それぞれ定員６人で開催。日中、主塔に上がることができるツアー「ブリッジワールド」は人気だといい、夜景ツアーのニーズを探ろうと、試行実施の位置付けで企画した。</p>
+            <p>……</p>
+            <p>「魚の画家」として知られる西宮市ゆかりの日本画家大野麥風（ばくふう）（１８８８～１９７６年）の没後５０年に合わせた回顧展が、同市大谷記念美術館（中浜町）で開かれている。日本近代版画史を代表する傑作「大日本魚類画集」全７２点を一堂に展示。丹念な観察によって描かれた魚たちは生命力にあふれ、今にも動き出しそうなほどリアルに描写されている。（地道優樹）</p>
+            <p>……</p>
+            <p>テレビや動画配信サービスで人気のアニメを活用して観光客を呼び込む「アニメツーリズム」に、地方自治体や企業が取り組んでいる。ストーリーの舞台となった土地や建物を訪れる「聖地巡礼」がファンの間で定番化。人気アニメ「忍たま乱太郎」ゆかりの尼崎市をはじめ、兵庫県内の「聖地」も盛り上がりを見せている。先月、東京・池袋で開催された「アニメ＆まんが聖地　ＥＸＰＯ２０２６」を訪ねた。（名倉あかり）</p>
+          </div>
+          <p class="continue"><a href="https://www.kobe-np.co.jp/news/society/202612/0021107442.shtml" target="_blank" rel="noopener" lang="ja">続きを読む · 神戸新聞NEXT</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p13">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">BCI</span> <span class="chip" lang="ja">脳活動</span> <span class="chip" lang="ja">LLM</span> <span class="chip" lang="ja">Qwen</span> <span class="chip" lang="ja">AI研究</span>
+          </div>
+          <h2 lang="ja">人間の脳活動データを大規模言語モデルに直接入力して思考を文章化する技術が登場</h2>
+          <p class="why">Pesquisadores injetaram sinais de eletrodos implantados no cérebro direto dentro de um LLM (Qwen) e conseguiram gerar frases — e investigaram se o modelo “entende” o sentido. AI + neurociência.</p>
+          <div class="source">
+            <span lang="ja">GIGAZINE</span>
+            <a href="https://gigazine.net/news/20261204-thought-transfer-into-qwen/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>AIの内部構造や安全性を研究するRuxyTraceが、人間の脳活動データを大規模言語モデル「Qwen2.5-7B」の内部に直接入力し、被験者が頭の中で唱えた文章を復元する実験に成功したと2026年12月3日に発表しました。大規模言語モデル自体に追加学習を施すことなく、小規模なニューラルネットワークを介して人間の脳からAIへ情報を伝達できたとのことです。</p>
+            <p>実験に使用されたのは、脳の発話に関わる領域に128個の電極を埋め込んだまひ患者が、日常的に使われる50種類の単語で構成された短い文章を頭の中で唱えた際の脳活動データです。RuxyTraceは脳活動データを40個のベクトルに変換するアダプターを開発し、変換したベクトルを全28層で構成されるQwen2.5-7Bの第18層に入力しました。アダプターの規模はQwen2.5-7Bの1％未満で、学習の過程でQwen2.5-7B自体のパラメーターは変更されていません。</p>
+            <p>……</p>
+            <p>RuxyTraceは、文章を一度書き出さなければ正しく回答できない現象が脳活動データの入力に特有のものなのかを調べるため、大規模言語モデル自身が文章を処理した際の内部状態を取り出し、同じモデルの異なる深さの層に入力する実験も行いました。実験にはQwen2.5-7B、Llama-3.1-8B、Qwen2.5-32Bの3種類のモデルが使用されています。</p>
+            <p>RuxyTraceは、Metaの大規模言語モデル「Llama-3.1-8B」に脳活動データを入力する実験も実施しています。文章の復元精度や意味を選択する際の正答率はQwen2.5-7Bを下回ったものの、脳活動データから情報を読み取ることが可能であり、今回の手法がQwen固有のものではないことが示されたと論じました。今回の実験には脳内に埋め込んだ電極に加え、同じ被験者から取得した約1000件の脳活動データによるアダプターの学習が必要でした。</p>
+          </div>
+          <p class="continue"><a href="https://gigazine.net/news/20261204-thought-transfer-into-qwen/" target="_blank" rel="noopener" lang="ja">続きを読む · GIGAZINE</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p14">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">Steam</span> <span class="chip" lang="ja">インディーゲーム</span> <span class="chip" lang="ja">AIスロップ</span> <span class="chip" lang="ja">Next Fest</span> <span class="chip" lang="ja">itch.io</span>
+          </div>
+          <h2 lang="ja">AIスロップの急増で中止となったSteam Nextフェスの代替イベントが多数登場</h2>
+          <p class="why">A Steam cancelou o Next Fest de fevereiro pela enxurrada de jogos “AI slop” — e os devs indie criaram festivais de demos alternativos. Um retrato do efeito da IA generativa no mercado de jogos.</p>
+          <div class="source">
+            <span lang="ja">GIGAZINE</span>
+            <a href="https://gigazine.net/news/20261204-steam-skip-next-fest-many-alternatives/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>ValveのPCゲームプラットフォームであるSteamは、新作ゲームの無料体験版をまとめて遊べるオンラインイベント「Steam Nextフェス」を定期開催しています。2027年2月に予定されていたSteam Nextフェスが中止となったところ、Steam Nextフェスの代替案となるゲームイベントが乱立することとなりました。</p>
+            <p>多くのゲームメーカーが2027年2月22日から3月1日に予定されていたSteam Nextフェスに合わせたマーケティングや開発計画を立てていたため、Steam Nextフェスの中止はゲームメーカーにとって大きな問題となったとGameSpotは指摘。インディーゲームプラットフォームのitch.ioがいち早くSteam Nextフェスの代替となるイベントを発表していますが、他のゲーム団体や開発者も独自の代替イベントの計画を進めています。</p>
+            <p>……</p>
+            <p>ゲーム開発者のgrizzle404氏は、itch.io上でこれから発売される予定のインディーゲームとその開発者を称えるための独立系のコミュニティ主導型フェスティバル「MISSED Fest」を2027年2月に開催予定です。MISSED Festの開催期間も2027年2月22日から3月1日までとなっています。</p>
+          </div>
+          <p class="continue"><a href="https://gigazine.net/news/20261204-steam-skip-next-fest-many-alternatives/" target="_blank" rel="noopener" lang="ja">続きを読む · GIGAZINE</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p15">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">コーディングエージェント</span> <span class="chip" lang="ja">ハーネス</span> <span class="chip" lang="ja">Claude Code</span> <span class="chip" lang="ja">Bitter Lesson</span> <span class="chip" lang="ja">Zenn</span>
+          </div>
+          <h2 lang="ja">コーディングエージェントのハーネスは自作せよ（このように）</h2>
+          <p class="why">CTO da Nowcast defende: construa seu próprio harness de agente, mínimo, em vez de empilhar milhares de linhas de regras — com a Bitter Lesson como argumento e dicas sobre onde os agentes ainda são ruins (ML, texto legível). Direto ao seu dia a dia com Claude/Cursor.</p>
+          <div class="source">
+            <span lang="ja">Zenn</span>
+            <a href="https://zenn.dev/finatext/articles/5f8e8dc8a4bc41" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>完成度の高いコーディングエージェントのハーネスとしてよく言及されるものはpstackをはじめ、いくつかあると思います。ではこうした有名なハーネスを単にインストールして使えば良いのでしょうか？私はそうとは考えません。以下の理由から自作するべきです。</p>
+            <p>AIの性能向上は一向に止まる気配が見えません。そのため、</p>
+            <p>……</p>
+            <p>単に技術力を高められるだけでなく、自作した方が質の高い開発を行うことが出来ます。</p>
+            <p>コーディングエージェントのハーネスに銀の弾丸はありません。例えば弊社はデータエンジニアリングを基幹技術の一つとして位置づけています。一方で、ある程度の完成度がありよく知られているハーネスの中にデータエンジニアリングのことを考慮しているものはありません。よって、自分自身でデータエンジニアリング用のハーネスを構築する必要があります。</p>
+            <p>……</p>
+            <p>ミニマルなハーネスに抑えるためには、AIにプロンプトを書かせることをやめるのがおすすめです。</p>
+            <p>現在のコーディングエージェントは、あくまでコーディングをうまくやるように（やや歪んだ形で）事後訓練されています。その結果、コーディングについては（やや歪んだ形で）うまくやれるようになっています。しかし、そこからコーディングエージェントを万能の存在と見なして何でもやらせようとするとAI slop地獄の始まりです。半ば当然ではありますが、事後訓練フェーズで学習されていない作業については必ずしもうまく出来ません。</p>
+            <p>……</p>
+            <p>ただ、あくまで批判的に内容を吟味することを推奨します。自分自身で検証を行い、有効性が客観的に確認されたものに限り取り入れましょう。</p>
+          </div>
+          <p class="continue"><a href="https://zenn.dev/finatext/articles/5f8e8dc8a4bc41" target="_blank" rel="noopener" lang="ja">続きを読む · Zenn</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p16">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">AIコードレビュー</span> <span class="chip" lang="ja">Claude</span> <span class="chip" lang="ja">Codex</span> <span class="chip" lang="ja">triage</span> <span class="chip" lang="ja">Zenn</span>
+          </div>
+          <h2 lang="ja">Claude と Codex で PR レビューを 998 回実行したら、一致した指摘は 14% だった</h2>
+          <p class="why">998 execuções de revisão de PR com Claude e Codex em paralelo: só 14% dos apontamentos coincidiram. Mas os apontamentos de um só modelo também eram reais — o autor explica como faz a triagem. Ótimo para quem usa reviewers de IA (como no Maestro).</p>
+          <div class="source">
+            <span lang="ja">Zenn</span>
+            <a href="https://zenn.dev/u_zero/articles/25555b57829e60" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>AIの力を借りるようになって、実装のアウトプットの速度はかなり上がりました。その分、人間によるレビューがボトルネックになり、ユーザーに価値を届ける速度が頭打ちになります。人間のレビューに回す前に、AIのレビューでどこまで広く拾えるかを試すために、並列レビューを回しています。</p>
+            <p>2026年5月から、自分のPRとレビューを頼まれたPRに、ClaudeとCodexの2モデルを並べて走らせています。観点はいま11個です。観点ごとに専用のプロンプトを渡したレビュアーを、Claude側に11体（Claude Codeのサブエージェント）、Codex側に11本（Codex CLIのプロセス）立てるので、この記事では合わせて「22体のレビュアー」と呼びます。</p>
+            <p>……</p>
+            <p>一致した指摘は7割が対応行きで、確度が高いのは確かです。それでも、片方だけの指摘も半分以上を対応すると判定していて、件数にすると片方だけが1,631件、一致側の458件の3.5倍あります。一致だけ見ていたら、直すべきものの8割近くを見ないことになります。一致率が低いことだけでは、2モデルが補い合っているとは言えません。それでも、重要度で見ても判定で見ても片方だけの指摘に対応すべきものが多かったので、一致だけを採用の基準にはできませんでした。</p>
+            <p>……</p>
+            <p>7か月の数字から言えるのは、2つのモデルは思った以上に別の場所を見ていて、片方だけの指摘にも重い指摘や直すべき指摘が多く含まれる、ということです。一致した14% に絞らず、残りの86% を理由を書いて捌く運用にしたのはそのためです。人間のレビューがどれだけ楽になったかは、次に測りたいことです。私自身、細かい見落としが多く、レビューは割と苦手なほうなので、拾える幅が広がったのはとても助かっています。</p>
+          </div>
+          <p class="continue"><a href="https://zenn.dev/u_zero/articles/25555b57829e60" target="_blank" rel="noopener" lang="ja">続きを読む · Zenn</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p17">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">React</span> <span class="chip" lang="ja">フロントエンド</span> <span class="chip" lang="ja">リプレイス</span> <span class="chip" lang="ja">テスト設計</span> <span class="chip" lang="ja">テストオラクル</span>
+          </div>
+          <h2 lang="ja">フロントエンドリプレイスのつまずきから考える、AI時代のテスト設計</h2>
+          <p class="why">A Hacobell migrou o frontend de Vue para React com testes desenhados por IA — e mesmo assim teve um incidente grave. A lição: o humano consultava contexto que não estava na spec (impacto no negócio, oráculo de teste). Muito pertinente para frontend.</p>
+          <div class="source">
+            <span lang="ja">Zenn</span>
+            <a href="https://zenn.dev/hacobell_dev/articles/frontend-replace-ai-test-design" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>このプロジェクトは、2024年から続いている息の長いプロジェクトです。</p>
+            <p>私は去年の10月にオーナーを引き継ぎました。このころはプロジェクトのノウハウも蓄積され、開発スピードを上げつつ主要機能のリプレイスも進めていこうというフェーズでした。さらに、当時は社内にClaude Codeが導入された直後だったこともあり、AIを使って爆速で開発してやるぜ、という雰囲気がありました。</p>
+            <p>なんてったって、システムリプレイスには正解がありますからね。</p>
+            <p>で、結果どうなったかというと、今年に入って大きな障害を起こしてしまいました。</p>
+            <p>リプレイスのテストは置き換え対象のすべての仕様について検証した上で、新旧で振る舞いが変わっていないかを確かめる作業です。つまり、テストケースは膨大になります。</p>
+            <p>そこで我々は、テスト設計にAIを活用していました。</p>
+            <p>……</p>
+            <p>我々はテスト設計を、仕様をインプットとして、テストケース、つまりテスト手順や期待結果をアウトプットする作業だと捉えていました。</p>
+            <p>じゃあ、それをAIに置き換えれば効率化できますよね、と。</p>
+            <p>……</p>
+            <p>ここでは、重点的に検証すべきものの例を二つ挙げます。</p>
+            <p>一つ目は利用者数は少ないけれども、その利用者の業務への影響度が高い機能です。</p>
+            <p>……</p>
+            <p>AIに何ができるのかを考えるだけでなく、そもそも人間が何をしていたのかを理解する。業務をAIに移行するのであれば、その業務を支えていたコンテキストも移行する必要がある。</p>
+            <p>これが、今回のフロントエンドリプレイスの経験から得られた教訓です。</p>
+          </div>
+          <p class="continue"><a href="https://zenn.dev/hacobell_dev/articles/frontend-replace-ai-test-design" target="_blank" rel="noopener" lang="ja">続きを読む · Zenn</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p18">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">人間椅子</span> <span class="chip" lang="ja">ドゥームメタル</span> <span class="chip" lang="ja">還暦</span> <span class="chip" lang="ja">THE ALFEE</span> <span class="chip" lang="ja">秩父夜祭</span>
+          </div>
+          <h2 lang="ja">【ライブレポート】人間椅子、還暦記念ツアー第二弾＜猟奇覚醒＞ファイナルに2時間半超えの熱演</h2>
+          <p class="why">Os três do Ningen Isu (doom/hard rock de Aomori) fizeram 60 anos e celebraram com 2h30 de show, kanreki-chanchanko vermelho e anúncio de álbum novo. Bônus: THE ALFEE no matsuri noturno de Chichibu.</p>
+          <div class="source">
+            <span lang="ja">BARKS</span>
+            <a href="https://barks.jp/news/1108575" target="_blank" rel="noopener">原文を開く ↗</a> · <a href="https://barks.jp/news/1108589" target="_blank" rel="noopener" lang="ja">BARKS：THE ALFEE×秩父夜祭 ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>人間椅子が12月1日、東京・Zepp Hanedaにて、還暦記念ツアー＜猟奇覚醒＞の千秋楽公演を開催した。和嶋慎治(G&amp;Vo)、鈴木研一(B&amp;Vo)、ナカジマノブ(Dr&amp;Vo)の3名がそろって60歳になる2026年ならではのこの催しは、半年前に開催の還暦記念ツアー＜『猟奇新生＞の第2弾にあたる。同公演のオフィシャルレポートをお届けしたい。</p>
+            <p>和嶋が2025年12月、鈴木が2026年3月、そしてナカジマが2026年9月に誕生日を迎えたことにより、いよいよ3名全員が還暦に。11月11日の札幌から開始の全8公演＜猟奇覚醒＞は各地でソールドアウト連発の熱い夜となった。そんな流れを受けて、ここZepp Hanedaには平日にもかかわらず、大勢の観客が詰めかけている。人間椅子の歴史を彩ってきたバラエティ豊かな名曲群の中から、今宵はどんな曲が披露されるのだろうか。</p>
+            <p>……</p>
+            <p>序盤のハイライトとなったのは「桜の森の満開の下」のドラマチックな美だ。3人が息ぴったりにこの曲を着地させると、惜しみない拍手がステージに注がれていた。この日のライヴは1曲ごとにあがる客席からの感嘆の声が印象深かった。</p>
+            <p>鈴木曰く、「鉄格子黙示録」は人間椅子のデビュー前のライヴの1曲目を飾っていた曲で、「桜の森の満開の下」でショウを終えるのが通例だったそう。その発言を受けて、和嶋が「ここから先はアンコール」とにこやかに宣言する。本編序盤ではあるが、演者が着席して趣向の異なる曲をやってみようということらしい。</p>
+            <p>……</p>
+            <p>祭りも音楽も、人の心をひとつにする不思議な力を持っています。そして、誰かがその思いを受け継いでいくことで、今日の感動が明日の歴史になっていくのでしょう。</p>
+            <p>寒い中、秩父に足を運んでくださった皆さん、そして、この素晴らしい祭りを守り続けてこられた秩秩父の皆さん、ありがとうございました！</p>
+          </div>
+          <p class="continue"><a href="https://barks.jp/news/1108575" target="_blank" rel="noopener" lang="ja">続きを読む · BARKS</a></p>
+        </div>
+      </article>
+
+      <footer class="site">読解幕 · 2026-12-05 · ~49 min · <a href="/japanese-digest/history/" style="color:inherit">History</a> · deliton.github.io/japanese-digest</footer>
+    </main>
+  </div>
+</body>
+</html>
