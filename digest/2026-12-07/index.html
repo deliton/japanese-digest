@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>読解幕 · 2026-12-07 · Japanese Digest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@400;600;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #0a0a0a;
+      --bg-2: #121212;
+      --bg-card: #161616;
+      --ink: #f5f5f5;
+      --ink-dim: #a8a29a;
+      --ink-mute: #6b6560;
+      --shu: #c41e3a;
+      --shu-hot: #e11d48;
+      --shu-deep: #8b1228;
+      --gold: #d4a017;
+      --gold-soft: #c9a227;
+      --white: #fafafa;
+      --line: #2a2a2a;
+      --line-hot: rgba(196, 30, 58, 0.45);
+      --measure: 42rem;
+      --radius: 4px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .stage-bar {
+      height: 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--shu) 0 48px,
+        var(--white) 48px 56px,
+        #111 56px 64px,
+        var(--gold) 64px 72px,
+        #111 72px 88px
+      );
+    }
+
+    .wrap {
+      width: min(100% - 2rem, 74rem);
+      margin: 0 auto;
+      padding: 2rem 0 4.5rem;
+      display: grid;
+      grid-template-columns: 15.5rem 1fr;
+      gap: 2.75rem;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .wrap { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 1.25rem; }
+      .sidebar { position: static !important; }
+    }
+
+    .sidebar { position: sticky; top: 1.25rem; }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 0.55rem;
+      margin: 0 0 0.35rem;
+    }
+    .brand-mark {
+      font-family: "Shippori Mincho", "Noto Serif JP", serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      line-height: 1;
+    }
+    .brand-mark em {
+      font-style: normal;
+      color: var(--shu);
+    }
+    .brand-sub {
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .meta {
+      color: var(--ink-mute);
+      font-size: 0.8rem;
+      margin: 0 0 1.25rem;
+    }
+
+    .stat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.35rem;
+    }
+    .stat {
+      border: 1px solid var(--line);
+      background: var(--bg-2);
+      padding: 0.32rem 0.65rem;
+      font-size: 0.72rem;
+      color: var(--ink-dim);
+      border-radius: var(--radius);
+    }
+    .stat strong { color: var(--white); font-weight: 700; }
+    .stat.hot {
+      border-color: var(--shu);
+      color: var(--shu-hot);
+      background: rgba(196, 30, 58, 0.1);
+    }
+
+    .toc {
+      border: 1px solid var(--line);
+      background: var(--bg-2);
+      padding: 0.85rem 0.9rem 0.95rem;
+      border-radius: var(--radius);
+    }
+    .toc h2 {
+      margin: 0 0 0.65rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      font-weight: 800;
+    }
+    .toc ol { list-style: none; margin: 0; padding: 0; }
+    .toc li { margin: 0; }
+    .toc a {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: var(--ink-dim);
+      font-size: 0.82rem;
+      padding: 0.38rem 0.2rem;
+      border-bottom: 1px solid transparent;
+    }
+    .toc a:hover { color: var(--white); border-bottom-color: var(--line-hot); }
+    .toc .t-title { font-weight: 600; }
+    .toc .t-min { color: var(--gold); font-size: 0.72rem; font-weight: 700; flex-shrink: 0; }
+
+    .main { max-width: var(--measure); }
+
+    .digest-banner {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      background: #141014;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--shu);
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.78rem;
+      color: var(--ink-dim);
+      line-height: 1.55;
+    }
+    .digest-banner .tag {
+      flex-shrink: 0;
+      background: var(--shu);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      padding: 0.28rem 0.5rem;
+      border-radius: var(--radius);
+    }
+
+    .hero {
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 4.5rem;
+      height: 2px;
+      background: var(--shu);
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--shu-hot);
+      font-weight: 800;
+      margin-bottom: 0.85rem;
+    }
+    .kicker::before {
+      content: "◆";
+      font-size: 0.55rem;
+      color: var(--gold);
+    }
+    .hero h1 {
+      font-family: "Shippori Mincho", "Noto Serif JP", serif;
+      font-size: clamp(1.85rem, 4vw, 2.55rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0 0 0.75rem;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--ink-dim);
+      font-size: 0.98rem;
+      max-width: 36rem;
+    }
+
+    article.piece {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    article.piece::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--shu) 0%, var(--shu) 35%, var(--gold) 35%, var(--gold) 42%, transparent 42%);
+    }
+
+    .piece-inner { padding: 1.6rem 1.55rem 1.35rem; }
+
+    .piece-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.85rem;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      background: #111;
+      color: var(--ink-dim);
+      padding: 0.22rem 0.6rem;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border-radius: var(--radius);
+    }
+    .chip.interest {
+      border-color: var(--shu);
+      color: var(--shu-hot);
+      background: rgba(196, 30, 58, 0.12);
+    }
+    .chip.mins {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: transparent;
+    }
+
+    .piece h2 {
+      font-family: "Noto Serif JP", "Shippori Mincho", "Yu Mincho", serif;
+      font-size: 1.38rem;
+      font-weight: 700;
+      line-height: 1.5;
+      margin: 0 0 0.6rem;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+
+    .why {
+      margin: 0 0 1rem;
+      color: var(--ink-dim);
+      font-size: 0.9rem;
+      border-left: 2px solid var(--gold);
+      padding-left: 0.85rem;
+    }
+
+    .source {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.1rem;
+      font-size: 0.76rem;
+      color: var(--ink-mute);
+      margin-bottom: 1.25rem;
+    }
+    .source a {
+      color: var(--shu-hot);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .source a:hover { color: var(--gold); }
+
+    .ja {
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      font-size: 1.08rem;
+      line-height: 2;
+      letter-spacing: 0.03em;
+      color: #ebe7e1;
+    }
+    .ja p { margin: 0 0 1.15em; }
+    .ja p:last-child { margin-bottom: 0; }
+
+    .continue {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.86rem;
+    }
+    .continue a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border-bottom: 2px solid var(--shu);
+      padding-bottom: 0.1rem;
+    }
+    .continue a:hover {
+      color: var(--shu-hot);
+      border-bottom-color: var(--gold);
+    }
+
+    footer.site {
+      max-width: var(--measure);
+      margin-top: 1.75rem;
+      color: var(--ink-mute);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    footer.site::before {
+      content: "";
+      width: 1.25rem;
+      height: 2px;
+      background: var(--shu);
+    }
+
+  
+    .excerpt-label { font-size: 0.66rem; letter-spacing: 0.18em; color: var(--gold); font-weight: 800; margin: 0 0 0.6rem; }
+    .brand-sub a, .stat a { color: var(--gold); text-decoration: none; }
+    .toc .t-min { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <div class="stage-bar" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" lang="ja">読解<em>幕</em></span>
+      </div>
+      <p class="brand-sub">Kabuki Digest · <a href="/japanese-digest/history/">History</a></p>
+      <p class="meta">2026-12-07 · America/Sao_Paulo</p>
+      <div class="stat-row">
+        <span class="stat"><strong>47</strong> min</span>
+        <span class="stat"><strong>18</strong> pieces</span>
+        <span class="stat"><strong>~12,400</strong> 字</span>
+        <span class="stat"><a href="/japanese-digest/history/">History</a></span>
+      </div>
+
+      <nav class="toc" aria-label="Índice">
+        <h2 lang="ja">本日の演目</h2>
+        <ol>
+          <li>
+            <a href="#p1">
+              <span class="t-title" lang="ja">松永久秀は本当に「戦国の極悪人」だったのか――大仏殿焼失と平蜘蛛の真相</span>
+              <span class="t-min">4′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p2">
+              <span class="t-title" lang="ja">北条氏政の「鶴松誘拐」で一発逆転は可能だったか――聚楽第と毛利輝元の守り</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p3">
+              <span class="t-title" lang="ja">三度目の介錯でようやく――新選組の勘定方・河合耆三郎の切腹劇</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p4">
+              <span class="t-title" lang="ja">「明治の毒婦」は作られた――高橋お伝の薄幸な生涯と標本にされた遺体</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p5">
+              <span class="t-title" lang="ja">地下牢から現れた少年カスパー・ハウザー――暗殺、鏡文字の手紙、DNA鑑定</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p6">
+              <span class="t-title" lang="ja">浅瀬が怖い――数学者・藤原正彦、38度線の渡河の記憶</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p7">
+              <span class="t-title" lang="ja">七不思議「アレクサンドリアの大灯台」――海底の石から甦った67部屋の塔</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p8">
+              <span class="t-title" lang="ja">ティラノサウルスの「体当たり戦法」は命がけすぎた――トリケラトプス押し倒し説を否定</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p9">
+              <span class="t-title" lang="ja">自分の加害は「正義のため」、相手の加害は「悪意」――記憶の中の動機のねじれ</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p10">
+              <span class="t-title" lang="ja">1階に鉄道駅があるマンション――流鉄・幸谷駅と「流鉄カーサ新松戸」</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p11">
+              <span class="t-title" lang="ja">AI運行と夜行列車の復権――ベルリン「イノトランス」に見る世界の鉄道</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p12">
+              <span class="t-title" lang="ja">北野の華僑総会を守る創業130年の塗装会社／三宮のバーテンダーの新著／灘黒岩水仙郷</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p13">
+              <span class="t-title" lang="ja">NSAがAI企業に「暗号研究の一時停止」を要請――AIが見つけた弱点のその後</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p14">
+              <span class="t-title" lang="ja">Anthropicが未公開モデルの「開発進行度」を公開――パープレキシティという物差しの限界</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p15">
+              <span class="t-title" lang="ja">Agentは能力を足し、Harnessは制約を足す――4モデル実測で引いた責務の境界</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p16">
+              <span class="t-title" lang="ja">Claude Codeに仕事を任せて失敗したこと5選――「止まる」仕組みと終了コード</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p17">
+              <span class="t-title" lang="ja">Paledusk、新作EP『LIVE!!』の全貌／吉井和哉「リキッド」がドラマ主題歌に</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p18">
+              <span class="t-title" lang="ja">OSTER project、鬱P、buzzG……ボカロ黎明期の作り手たちの挑戦と復活</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <div class="digest-banner">
+        <span class="tag">TRIAGE</span>
+        <span>Destaque: Matsunaga Hisahide realmente foi vilão? (草の実堂), o sequestro de Tsurumatsu era viável? (BUSHOO), o seppuku de Kawai Kisaburō do Shinsengumi e a “venenosa” Takahashi Oden (Japaaan), o mistério de Kaspar Hauser (草の実堂) e Fujiwara Masahiko no paralelo 38 (産経). Ciência: Farol de Alexandria em 3D e “justiça” na memória (ナゾロジー), T. rex sem investida (カラパイア). Trens: prédio com estação no térreo (乗りもの) e InnoTrans (産経). Kobe: Associação Chinesa de Kitano. IA/dev: NSA e criptografia, perplexidade da Anthropic (GIGAZINE); Agent vs Harness e 5 falhas com Claude Code (Zenn). Música: Paledusk/Yoshii Kazuya (BARKS) e Vocaloid pioneiro (Real Sound). Pontos fracos: 神戸新聞 só com leads curtos de assinante; NatGeo sem matéria nova forte (só culinária/saúde); nada novo de BABYMETAL/DIR EN GREY/BAND-MAID/HYDE/L’Arc/GazettE/Aimer/SCANDAL/HAGANE. Cortados: acidentes e crimes (Kobe), política/defesa (Senkaku, ministros), fofura animal viral e matérias de taiga só de audiência.</span>
+      </div>
+
+      <header class="hero">
+        <div class="kicker">Daily curated reading</div>
+        <h1 lang="ja">松永久秀は本当に悪人か、鶴松誘拐の実現性、新選組・河合耆三郎の切腹、「毒婦」高橋お伝、カスパー・ハウザーの謎、藤原正彦と38度線、アレクサンドリアの大灯台、ティラノの体当たり、自分の加害は正義？、1階が駅のマンション、イノトランス、神戸の華僑総会、NSAとAI暗号研究、パープレキシティ、AgentとHarness、Claude Codeの失敗5選、Paledusk/吉井和哉、ボカロ黎明期</h1>
+        <p lang="ja">今日の幕開けは「戦国の極悪人」松永久秀の再検証。続いて、北条氏政による鶴松誘拐は可能だったのかを史料で確かめる一篇、三度目の介錯でようやく絶命した新選組の勘定方・河合耆三郎、新聞と芝居に「毒婦」に仕立てられた高橋お伝、そして地下牢から現れた謎の少年カスパー・ハウザー。数学者・藤原正彦さんの38度線の記憶も。科学では、海底の石から甦ったアレクサンドリアの大灯台、ティラノサウルスの体当たり説の否定、自分の加害だけを「正義」と覚える人の心。乗りものは1階に駅があるマンションと、ベルリンの鉄道見本市。神戸からは北野の華僑総会を守る塗装会社など。AIでは、NSAの暗号研究停止要請、Anthropicのパープレキシティ公開、AgentとHarnessの切り分け、Claude Codeの失敗5選。最後はPaleduskと吉井和哉、ボカロ黎明期の作り手たち。約47分の読解です。</p>
+      </header>
+
+      <article class="piece" id="p1">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">4 min</span> <span class="chip" lang="ja">松永久秀</span> <span class="chip" lang="ja">三好長慶</span> <span class="chip" lang="ja">東大寺大仏殿</span> <span class="chip" lang="ja">多聞院日記</span> <span class="chip" lang="ja">戦国時代</span>
+          </div>
+          <h2 lang="ja">戦国屈指の極悪人「松永久秀」は本当に悪人だったのか？ 後世に広まった三つの悪事</h2>
+          <p class="why">O “maior vilão do Sengoku” — traiu os Miyoshi, matou um xogum, queimou o Grande Buda de Nara e explodiu com a chaleira Hiragumo? Lendo o diário do mosteiro (Tamon-in nikki) e cartas da época, quase tudo isso desmorona: até o incêndio do Daibutsu-den pode ter sido acidente de batalha.</p>
+          <div class="source">
+            <span lang="ja">草の実堂</span>
+            <a href="https://kusanomido.com/study/history/japan/azuchi/137587/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>1577年（天正5年）10月10日、織田信長に背いた戦国武将・松永久秀が、大和国の信貴山城で最期を迎えました。</p>
+            <p>信長が欲しがった名物の茶釜「平蜘蛛」とともに爆死したという逸話で知られる人物です。</p>
+            <p>久秀は主家の乗っ取り、将軍の暗殺、東大寺大仏殿の焼き討ちという三つの悪事を働いたとされ、戦国屈指の悪人として語られてきました。</p>
+            <p>果たして、久秀は本当にそれほどの悪人だったのでしょうか。</p>
+            <p>今回は、同時代の史料や奈良に残る久秀ゆかりの史跡をもとに、松永久秀の実像に迫ります。</p>
+            <p>……</p>
+            <p>松永久秀の出自には諸説ありますが、阿波国を基盤に畿内へと勢力を広げた戦国大名・三好長慶（みよしながよし）に仕え、次第に頭角を現しました。</p>
+            <p>……</p>
+            <p>三好家と幕府の双方に深く関わるようになった久秀は、翌年には従四位下に昇り、桐紋の使用も許されるなど、三好家の一門ではない家臣として異例の出世を遂げたのです。</p>
+            <p>久秀が出世を重ねる一方、主君の三好長慶は身内を相次いで失っていきます。</p>
+            <p>……</p>
+            <p>主家を乗っ取ったとされる久秀を、三好家の当主自身が頼りにしていたのです。</p>
+            <p>こうして同年4月から、久秀と義継は三好三人衆や大和の有力武将・筒井順慶（つついじゅんけい）らと激しく争うことになります。</p>
+            <p>……</p>
+            <p>しかし、久秀が亡くなった翌日の『多聞院日記』には「昨夜松永父子腹切自燒了」とあり、父子が切腹して自ら火を放ったことが記されています。</p>
+            <p>この同時代の記録からも、茶釜とともに爆死したという有名な逸話は、後世に脚色されたものと考えられます。</p>
+            <p>江戸時代の逸話集『常山紀談』には、信長が徳川家康に久秀を紹介する際、主家の乗っ取り、将軍の殺害、大仏殿の焼き討ちという三つの悪事を挙げたという話があります。</p>
+            <p>こうした逸話によって、久秀は戦国屈指の悪人として語り継がれるようになりました。</p>
+            <p>……</p>
+            <p>1565年にこの城を訪れた宣教師ルイス・デ・アルメイダは、瓦葺きの白壁の建物や障壁画で飾られた城内の豪華さを称賛しています。</p>
+            <p>久秀が最期を迎えた信貴山城も建物は失われていますが、現在も堀や土塁などが残されています。</p>
+            <p>……</p>
+            <p>稱名寺に並ぶ約1900体の地蔵を前にすると、久秀が築いた城の壮大さと、その築城のために石仏までもが利用されたという戦国時代の厳しさを感じずにはいられません。</p>
+            <p>戦国の極悪人という一言では収まりきらない人物だったのでしょう。</p>
+          </div>
+          <p class="continue"><a href="https://kusanomido.com/study/history/japan/azuchi/137587/" target="_blank" rel="noopener" lang="ja">続きを読む · 草の実堂</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p2">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">北条氏政</span> <span class="chip" lang="ja">鶴松</span> <span class="chip" lang="ja">小田原攻め</span> <span class="chip" lang="ja">聚楽第</span> <span class="chip" lang="ja">毛利輝元</span>
+          </div>
+          <h2 lang="ja">北条氏政による「鶴松誘拐」で一発逆転は可能か｜豊臣兄弟第47回史実解説</h2>
+          <p class="why">O taiga sugeriu que Hōjō Ujimasa planejava sequestrar Tsurumatsu, o bebê herdeiro de Hideyoshi. O texto testa a ideia com fontes: quem guardava Kyoto (Mōri Terumoto), como era fortificado o Jurakudai e por que o plano seria suicida.</p>
+          <div class="source">
+            <span lang="ja">BUSHOO!JAPAN（武将ジャパン）</span>
+            <a href="https://bushoojapan.com/taiga/toyobro/2026/12/07/223552" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>天下人となった豊臣秀吉がどれだけ上洛を迫っても一向に動じない北条氏政。</p>
+            <p>大河ドラマ『豊臣兄弟』第47回では、秀吉が大軍を率いて小田原へ向かうその裏で、氏政による一発逆転の策がついに明かされました。</p>
+            <p>……</p>
+            <p>秀吉は自ら大軍を率いて小田原へ出陣し、小田原城を包囲するが、それでも依然として強気の北条氏政。</p>
+            <p>北条側の本当の狙いは「京都にいる鶴松誘拐計画」と判明するのだった。</p>
+            <p>……</p>
+            <p>小田原征伐の陣図photo by R.FUJISE（お城野郎）</p>
+            <p>これほど多くの大名が東国へ駆り出されれば、確かに畿内も西国も防御が手薄になってしまいそうですね。</p>
+            <p>……</p>
+            <p>父も母も東国にいる、数え2歳の跡継ぎを、全力で守らないわけがありません。</p>
+            <p>そこで、京都の守備を任されたのが中国地方の大大名である毛利輝元でした。</p>
+            <p>……</p>
+            <p>鶴松を守る聚楽第そのものは、どんな防御力を有していたのでしょう？</p>
+            <p>聚楽第と聞けば、きらびやかな御殿を思い浮かべるかもしれません。</p>
+            <p>……</p>
+            <p>京都の留守を任された輝元は、聚楽第の造りを自分の城に写した当人でもあったわけです。</p>
+            <p>例えば2012年の発掘調査でも、本丸の南辺とみられる石垣が長さ32mにわたって見つかりました。</p>
+            <p>……</p>
+            <p>では合戦などの騒ぎを起こさず、こっそり忍び込む手はありなのか？</p>
+            <p>ドラマでは、京都に牢人が集まっているという設定でした。何十、何百人かはわかりません。</p>
+            <p>彼らは牢人といっても、おそらく主家を失っただけで合戦の手練れも少なくありませんから、素人の寄せ集めと侮るわけにもいきませんね。</p>
+            <p>ただし、腕の立つ者を多数集めれば、それで鶴松を奪えるかというと話は別。</p>
+            <p>……</p>
+            <p>その間、彼らは鶴松を引き連れたまま、何処に隠れ続けるのでしょう？</p>
+            <p>誘拐に成功することと、秀吉に撤兵を飲ませることは、また別の話になるでしょう。</p>
+            <p>……</p>
+            <p>では、そこまで全て首尾よくいって、その後、秀吉が取引に応じるかどうか。</p>
+            <p>たとえ兵を引かせることができたとしても、鶴松を秀吉のもとへ返したら、再び豊臣軍に攻撃されかねません。</p>
+            <p>……</p>
+            <p>武田家や上杉家と渡り合ってきた歴戦の強者である北条氏政が、果たしてそんな愚を強行するのか。</p>
+          </div>
+          <p class="continue"><a href="https://bushoojapan.com/taiga/toyobro/2026/12/07/223552" target="_blank" rel="noopener" lang="ja">続きを読む · BUSHOO!JAPAN（武将ジャパン）</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p3">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">新選組</span> <span class="chip" lang="ja">河合耆三郎</span> <span class="chip" lang="ja">幕末</span> <span class="chip" lang="ja">粛清</span> <span class="chip" lang="ja">播磨</span>
+          </div>
+          <h2 lang="ja">容赦なき粛清！３度目の介錯でようやく絶命、「新選組」の古参隊士・河合耆三郎の切腹劇</h2>
+          <p class="why">Kawai Kisaburō, tesoureiro do Shinsengumi e filho de comerciante de arroz de Harima (Hyōgo), obrigado ao seppuku por um rombo no caixa — e o kaishaku só deu certo no terceiro golpe. Um retrato cru da disciplina interna do grupo.</p>
+          <div class="source">
+            <span lang="ja">Japaaan（ジャパーン）</span>
+            <a href="https://mag.japaaan.com/archives/297821" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>最盛期には200名以上の隊士を抱えた「新選組（しんせんぐみ）」には厳格な規則が存在し、隊の掟を破った者は容赦無く粛清されました。</p>
+            <p>新選組の古参隊士であり、勘定方として隊の活動資金の管理を任されていた「河合耆三郎（かわいきさぶろう）」も、粛清の対象とされた一人です。</p>
+            <p>今回は、河合耆三郎の活動や死について、エピソードや考察を交えてご紹介します。</p>
+            <p>……</p>
+            <p>幕末の京都周辺における治安維持、尊王攘夷派志士の粛清を目的として結成された組織「新選組」。</p>
+            <p>幕臣で組織された幕府の正規組織ではなく、公募の浪士によって構成された非正規の団体でした。前身は1862年の徳川12代将軍・徳川家茂の上洛に際して募集された浪士組です。度重なる内部抗争を経て、63年に新選組となりました。</p>
+            <p>その後は、組織内の中心派閥であった近藤勇（こんどういさみ）率いる試衛館派（江戸にあった道場の門下生を中心に結成された組織）が実権を掌握しました。</p>
+            <p>……</p>
+            <p>新選組隊士として順調に活動を続けているように見えた河合でしたが、1866年3月、隊から切腹を命じられ死亡しています。</p>
+            <p>表向きの理由としては、隊の活動費用が足りず、そのことで勘定方である河合が責任を取らされたことによる粛清でした。</p>
+            <p>……</p>
+            <p>河合の粛清に至った経緯は不明であり、上述のような説が有力視されているものの確実な背景は判明していません。</p>
+            <p>隊から正式に切腹を命じられた河合でしたが、切腹を免れるために不足分の資金を用意しようと画策します。</p>
+            <p>……</p>
+            <p>三度目でなんとか河合の首を落とした沼尻でしたが、介錯の失敗を河合の縁者に恨まれ襲われました。襲撃による後遺症は後世まで残ったといいます。</p>
+            <p>粛清によって切腹させられた河合の墓は、親族によって京都の壬生寺に建立されました。境内の壬生塚に墓が現存しています。</p>
+          </div>
+          <p class="continue"><a href="https://mag.japaaan.com/archives/297821" target="_blank" rel="noopener" lang="ja">続きを読む · Japaaan（ジャパーン）</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p4">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">高橋お伝</span> <span class="chip" lang="ja">明治</span> <span class="chip" lang="ja">毒婦</span> <span class="chip" lang="ja">仮名垣魯文</span> <span class="chip" lang="ja">斬首</span>
+          </div>
+          <h2 lang="ja">明治の毒婦と呼ばれて…愛する男に尽くし、斬首後に遺体まで標本にされた「高橋お伝」悲劇の生涯</h2>
+          <p class="why">Takahashi Oden, a “mulher venenosa de Meiji”: na verdade cuidou do marido com hanseníase até o fim, matou por dívidas e virou lenda de jornal, romance e kabuki — e seu corpo acabou preservado como “espécime”. Como a imprensa fabrica um monstro.</p>
+          <div class="source">
+            <span lang="ja">Japaaan（ジャパーン）</span>
+            <a href="https://mag.japaaan.com/archives/296842" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>明治時代、男たちを手玉に取ったといわれる稀代の毒婦・高橋お伝。ですが、実際はただ愛しい男に尽くしただけの薄幸な女性でした。</p>
+            <p>たしかに殺人を犯しましたが、それはお伝だけに非があったワケではありません。にもかかわらず、死後も人生や遺体を辱められることになってしまったお伝の数奇な人生とは、一体どのようなものだったのでしょう。</p>
+            <p>……</p>
+            <p>しかし、不治の病と恐れられるハンセン病を患ってしまった浪之助。見た目の変化が起こる病気だったため、差別に遭ってしまうお伝夫婦。</p>
+            <p>それでも献身的に夫を支えたお伝は、最適な治療を求めて明治4年に横浜へ移り住むことに。夫の治療費を稼ぐためお伝は娼婦となりましたが、その甲斐もむなしく、翌年夫は亡くなってしまうのです。</p>
+            <p>夫の死を悲しんだお伝でしたが、その後小川市太郎というヤクザ者と恋仲になります。お伝は市太郎に対しても尽くしていましたが、博打好きの市太郎はどんどんお金を使っていくので借金も膨らみます。</p>
+            <p>明治9年、膨らむ借金に困ったお伝は古着屋の後藤吉蔵に相談します。すると、「一晩付き合うなら貸さないこともない」との返事が。</p>
+            <p>……</p>
+            <p>その実情は定かではありませんが、お伝の性器はホルマリン漬けになり保存されていると囁かれています。実際に東京大学医学部でお伝の性器を見たという話が、昭和30年ごろにあったとか。</p>
+            <p>どうして性器を保存していたのかといえば、「学術的な意義があるというよりも、多情の女だったから」という理由だとある軍医が語っているそうです。</p>
+            <p>……</p>
+            <p>お伝が斬首されて10年後、漢方医の元に旅の僧侶があらわれました。その僧侶は、「お伝の情夫だった小川市太郎」と名乗ります。市太郎はお伝のドクロを撫でて涙を流したとか。</p>
+            <p>お伝は斬首されるまえに市太郎の名を叫び暴れたとされているので、このエピソードが本当なら、少しはお伝の気持ちも晴れたと願いたいですね。</p>
+          </div>
+          <p class="continue"><a href="https://mag.japaaan.com/archives/296842" target="_blank" rel="noopener" lang="ja">続きを読む · Japaaan（ジャパーン）</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p5">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">カスパー・ハウザー</span> <span class="chip" lang="ja">ニュルンベルク</span> <span class="chip" lang="ja">バーデン大公家</span> <span class="chip" lang="ja">DNA鑑定</span> <span class="chip" lang="ja">世界史の謎</span>
+          </div>
+          <h2 lang="ja">【16年監禁】突如現れた謎の野生児カスパー・ハウザー 「その正体と不思議な能力」</h2>
+          <p class="why">Em 1828 aparece em Nuremberg um adolescente que mal fala, com cartas anônimas dizendo que viveu num porão escuro. Sentidos estranhos, um ataque, um assassinato com bilhete em escrita espelhada e a teoria do príncipe herdeiro de Baden — até o teste de DNA de 2024.</p>
+          <div class="source">
+            <span lang="ja">草の実堂</span>
+            <a href="https://kusanomido.com/study/history/western/107057/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>19世紀初頭のドイツ・ニュルンベルクの街に、ある日突然、ひとりの若者が姿を現した。</p>
+            <p>言葉もままならず、異様な振る舞いを見せる彼は、周囲の人々に「野生児」と呼ばれることになる。</p>
+            <p>……</p>
+            <p>今回は、いまだ多くの謎に包まれたカスパー・ハウザーの記録を辿りたい。</p>
+            <p>……</p>
+            <p>1828年5月26日、現在のドイツ・バイエルン州ニュルンベルクの街中で、ある一人の青年が発見された。</p>
+            <p>年齢は10代半ばと見られ、薄汚れた服を着て不自然な歩き方をし、直立することもままならない状態であった。</p>
+            <p>明らかに様子のおかしいこの青年は、声をかけた市民に二通の手紙を手渡したという。</p>
+            <p>……</p>
+            <p>そして「もし面倒なら、追い払っても殺しても構わない」という文で締めくくられていたという。</p>
+            <p>青年は市民によって大尉の元へ案内されたが、大尉にはまったく心当たりがなかったため、警察へと引き渡されて保護された。</p>
+            <p>……</p>
+            <p>また、保護当初のカスパーには、不思議な能力が備わっていたとされる。</p>
+            <p>暗闇の中でも、青や緑などの暗い色を正しく認識し、100m以上離れた家の番地を読むことができた。</p>
+            <p>嗅覚や触覚も異常に鋭く、離れたところから匂いで果物の木を区別したり、触っただけで金属の材質を言い当てたと記録されている。</p>
+            <p>ただし、これらの能力は一般的な生活に順応するにつれ、次第に失われていったという。</p>
+            <p>……</p>
+            <p>犯人はそのまま逃走したが、現場には鏡文字で書かれた謎の手紙が残されていた。</p>
+            <p>……</p>
+            <p>「カスパー・ハウザーは、私の顔も名前も知っている。私はババリア国境、川のほとりの生まれの者だ。名はM・L・Oとだけ名乗っておこう。」</p>
+            <p>この文書の真偽や意味については、現在に至るまで明確な結論は出ていない。</p>
+            <p>カスパー・ハウザーの出自については、当時からさまざまな憶測が飛び交っていた。</p>
+            <p>……</p>
+            <p>カスパー・ハウザーの正体は、今なお謎に包まれたままである。</p>
+          </div>
+          <p class="continue"><a href="https://kusanomido.com/study/history/western/107057/" target="_blank" rel="noopener" lang="ja">続きを読む · 草の実堂</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p6">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">藤原正彦</span> <span class="chip" lang="ja">引き揚げ</span> <span class="chip" lang="ja">38度線</span> <span class="chip" lang="ja">蓼科</span> <span class="chip" lang="ja">もののあはれ</span>
+          </div>
+          <h2 lang="ja">浅瀬が怖い　38度線の渡河の記憶　引き揚げで母が「泣き叫んだらこのまま沈めるぞ」と　話の肖像画　数学者・作家　藤原正彦＜7＞</h2>
+          <p class="why">O matemático e escritor Fujiwara Masahiko (de “Kokka no Hinkaku”) lembra a infância em Tateshina e a fuga da Coreia em 1945: atravessando um rio no paralelo 38, a mãe ameaçou afundá-lo se chorasse. Memória pessoal com vocabulário rico e natural.</p>
+          <div class="source">
+            <span lang="ja">産経新聞</span>
+            <a href="https://www.sankei.com/article/20261207-DEQKF46RPBIRBBB3WPLW67KDIA/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>《藤原さんが「武士道精神」とともに日本人が大切にしなければならないものとして訴える美的情緒。もののあはれなどを理解する繊細な感受性のことだ。四季がはっきりした日本の自然が生み出したと考えている》</p>
+            <p>自然の素晴らしさを一番感じたのが蓼科（たてしな）山のあたりですね。父（作家の新田次郎さん）はコブシの花が一番好きだったけど、私は紅葉です。明治温泉っていうのが奥蓼科への途中にあるんです。母（作家のていさん）の故郷から1里くらいでよく歩きました。今でも秋になると行きます。</p>
+            <p>……</p>
+            <p>『緑響く』の絵には白い馬がいますが、終戦後のころは村のそばには動物なんかいない。今はシカ、サル、イノシシが出てくるらしいけど、あのころは人に食べられちゃうから出てこない。食べ物がなかったから。私も、蜂の子やセミ、イナゴを探して食べたりしてましたから。</p>
+            <p>蜂の巣を取るのは得意だったですよ。物干しざおを持ってきて突っついて落としてバーッと逃げて伏せてね。そういうことを勇気を出してやったから、ガキ大将になれたんですよね。</p>
+            <p>……</p>
+            <p>大人になって、米国で世話になったシュミット教授が京都の学会に来たんで桂川に行ったんですよ。そのときも増水していて、渡月橋のすぐ下まで水が来てたんですね。その夜、眠れなかったんですよ、怖くて。水がここまで来たらどうしようって。そのときに引き揚げとつながったんです。（聞き手　原田成樹）</p>
+          </div>
+          <p class="continue"><a href="https://www.sankei.com/article/20261207-DEQKF46RPBIRBBB3WPLW67KDIA/" target="_blank" rel="noopener" lang="ja">続きを読む · 産経新聞</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p7">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">アレクサンドリア</span> <span class="chip" lang="ja">大灯台</span> <span class="chip" lang="ja">古代世界の七不思議</span> <span class="chip" lang="ja">水中考古学</span> <span class="chip" lang="ja">3D復元</span>
+          </div>
+          <h2 lang="ja">七不思議「アレクサンドリアの大灯台」は67部屋の迷宮だった</h2>
+          <p class="why">O Farol de Alexandria, uma das Sete Maravilhas, caiu num terremoto em 1303. Juntando blocos do fundo do mar, moedas, mosaicos e textos árabes medievais, uma equipe montou um modelo 3D: 103 m, 9 níveis, 67 salas e uma rampa “larga para dois cavaleiros”.</p>
+          <div class="source">
+            <span lang="ja">ナゾロジー</span>
+            <a href="https://nazology.kusuguru.co.jp/archives/215918" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>エジプト・アレクサンドリアにある、フランス国立科学研究センター（CNRS）とフランス東洋考古学研究所（IFAO）の共同研究機関「アレクサンドリア研究センター（CEAlex）」と、CNRSの建築家・考古学者イザベル・エリー（Isabelle Hairy）氏らは、古代世界の七不思議の1つ「アレクサンドリアの大灯台」を、外観から内部まで3Dで復元しました。</p>
+            <p>復元された塔の中には9つの層に67の部屋が入り組み、「騎手2人がすれ違えるほど」と表現される幅の広い斜路と、階段を使うもう1つの道が通っていました。</p>
+            <p>研究チームは、この塔が18回の地震に耐えた力にも、3Dモデルを使って迫っています。</p>
+            <p>とはいえ、現在の海底の遺構は、元の灯台のわずか1割ほどにあたるにすぎません。</p>
+            <p>足りない部分を、研究者たちはどうやって埋めていったのでしょうか？</p>
+            <p>この話題の詳細は2026年10月14日に『CNRS』にて公開されました。</p>
+            <p>……</p>
+            <p>大灯台は紀元前3世紀の初めにプトレマイオス1世のもとで建てられ、息子のプトレマイオス2世の代に落成しました。</p>
+            <p>目的は、低く平らで危険な海岸に近づく船乗りたちを導くことでした。</p>
+            <p>……</p>
+            <p>塔の中に部屋はいくつあったのか。上の階へは、どうやって上ったのか。</p>
+            <p>今手元にある遺構だけでは、こうした問いに答えるための材料が足りないのです。</p>
+            <p>では研究者たちは、この足りない部分をどうやって埋めていったのでしょうか？</p>
+            <p>……</p>
+            <p>大灯台の姿を資料から描き出す試みは、今に始まったことではありません。</p>
+            <p>……</p>
+            <p>その幅は「騎手2人が馬に乗ったまますれ違えるほど」と説明されています。</p>
+            <p>ただしこれは斜路の広さを伝える言い方で、実際に馬に乗って行き来していた証拠が見つかったわけではありません。</p>
+            <p>もう1つの道として、補助的な階に置かれた階段を使い、つながり合った部屋を伝っていくルートもありました。</p>
+            <p>塔の中は、斜路と階段という2通りの道が組み合わさっていたのです。</p>
+            <p>……</p>
+            <p>では、このように組み上げられた塔は、なぜおよそ16世紀もの間、18回の地震に耐えられたのでしょうか？</p>
+          </div>
+          <p class="continue"><a href="https://nazology.kusuguru.co.jp/archives/215918" target="_blank" rel="noopener" lang="ja">続きを読む · ナゾロジー</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p8">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">ティラノサウルス</span> <span class="chip" lang="ja">トリケラトプス</span> <span class="chip" lang="ja">恐竜</span> <span class="chip" lang="ja">生体力学</span> <span class="chip" lang="ja">古生物学</span>
+          </div>
+          <h2 lang="ja">ティラノサウルスの「体当たり戦法」は命がけすぎた。トリケラトプス押し倒し説を否定</h2>
+          <p class="why">Será que o T. rex derrubava o Triceratops com o peito? Simulação biomecânica diz que não: a 27 km/h ele morreria em 1 de cada 3 ataques. Bom debate paleontológico com vocabulário de física e anatomia útil.</p>
+          <div class="source">
+            <span lang="ja">カラパイア</span>
+            <a href="https://karapaia.com/archives/641799.html" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>白亜紀最強と言われる肉食恐竜ティラノサウルスでも、低重心で安定した四足歩トリケラトプスに体当たりし、押し倒して捕食すことは至難の業だった。</p>
+            <p>ウルグアイ共和国大学の研究チームは生体力学の計算で、かつて唱えられた「押し倒し説」を否定した。</p>
+            <p>重戦車のようなトリケラトプスに高速でぶつかれば、命を落としかねない。かといって、速度を落とせば近づく前に気づかれて角を向けられてしまう。</p>
+            <p>体当たりして押し倒す戦法では、自分が負傷するリスクが高すぎるのだ。</p>
+            <p>……</p>
+            <p>全長は最大約13m、体重は推定6〜9tに達し、強力な顎と発達した2本の後ろ脚に対して、短い前腕を持つとされている。</p>
+            <p>同時代、北アメリカに生息していたトリケラトプスは、全長最大約9mの大型草食恐竜だ。</p>
+            <p>……</p>
+            <p>ティラノサウルスの前脚が短い理由もこれで説明できると考えたのである。</p>
+            <p>だがクラウス氏らの仮説は、トリケラトプスが身をかわしたり、反撃したりすることが想定されていない。</p>
+            <p>また、四本歩行で重心が低く、体が安定しているトリケラトプスは、脚を踏ん張れるため、簡単には横倒しにならない。</p>
+            <p>もしティラノサウルスが体当たりしたら自分も相当なダメージを追うはずである。</p>
+            <p>……</p>
+            <p>ではティラノサウルスは、どのようにしてトリケラトプスを狩っていたのか。</p>
+            <p>研究チームは、長い後脚と持久力を生かして追いかけ続け、ライオンのようにお尻のあたりに噛みついて動けなくする狩り方が最も有力だとみている。</p>
+            <p>……</p>
+            <p>また、ティラノサウルスは死体（腐肉）を見つければそれも食べると考えられていて、死後にティラノサウルスにかじられた跡がのこった化石も発見されている。</p>
+            <p>結局、ティラノサウルスがどうやってトリケラトプスを仕留めていたのかは、今も謎のままなのだ。</p>
+          </div>
+          <p class="continue"><a href="https://karapaia.com/archives/641799.html" target="_blank" rel="noopener" lang="ja">続きを読む · カラパイア</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p9">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">心理学</span> <span class="chip" lang="ja">記憶</span> <span class="chip" lang="ja">道徳</span> <span class="chip" lang="ja">対立</span> <span class="chip" lang="ja">罰</span>
+          </div>
+          <h2 lang="ja">人は自分の加害を「正義のため」、相手の加害を「悪意」と覚えていた</h2>
+          <p class="why">Lembramos nossas agressões como “pela justiça” e as dos outros como “maldade”. Experimentos da UC San Diego mostram essa assimetria e que ela muda a escolha entre punir e conversar. Psicologia com aplicação direta no dia a dia.</p>
+          <div class="source">
+            <span lang="ja">ナゾロジー</span>
+            <a href="https://nazology.kusuguru.co.jp/archives/214492" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>米カリフォルニア大学サンディエゴ校の研究者を含む研究チームが、自分が誰かを傷つけた出来事と、誰かに傷つけられた出来事を別々に思い出してもらい、その時の動機を点数にしてもらったところ、「相手はそうされて当然だった」という道徳の動機は、自分が傷つけた側の記憶で高く出て、どちらの側から思い出すかで見立てが食い違いました。</p>
+            <p>食い違いは、向きが反転する形でも現れました。「相手は苦しむのを見たかったのだろう」という残酷さの見方では、傷つけられた側の記憶のほうが高かったのです。</p>
+            <p>……</p>
+            <p>自分の分には「正しいことをしたのだ」という動機が添えられ、相手の分には「意地が悪かったのだ」という動機が貼られるわけです。</p>
+            <p>では、この動機の食い違いは、その後のふるまいにも響くのでしょうか。研究チームは次に、相手の動機をどう見たかで、もめ事のあとに人が罰を選ぶか話し合いを選ぶかが変わるのかを調べました。</p>
+            <p>……</p>
+            <p>相手の動機の見え方は、罰と話し合いの分かれ目を動かしていました。</p>
+            <p>道徳的な動機だと聞いたグループでは79%が罰よりも話し合いを選び、自己利益のためだと聞いたグループでは62%にとどまりました。</p>
+            <p>……</p>
+            <p>もちろんこれは、正しさのつもりなら加害が許されるという意味ではありません。この実験が比べたのは、相手の動機をどう伝えられた人が、そのあと罰と対話のどちらへ傾いたかです。</p>
+            <p>研究チームはさらに、最初に話し合いを試みたものの相手が考えを変えず、うまくいかなかったと想像してもらったあとで、もう一度どちらを選ぶかを尋ねました。</p>
+            <p>……</p>
+            <p>つまり、実験1で食い違いが出たのと同じ「相手の動機の見え方」が、話し合いがこじれても、罰か話し合いかを分けていたということです。「あの人なりの正しさ」が見えると、懲らしめる前にもう少し話そうかとなりやすいわけです。</p>
+            <p>では、立場が入れ替わって自分が罰される側に回った時、罰してくる相手の動機は何を変えるのでしょうか。</p>
+          </div>
+          <p class="continue"><a href="https://nazology.kusuguru.co.jp/archives/214492" target="_blank" rel="noopener" lang="ja">続きを読む · ナゾロジー</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p10">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">流鉄流山線</span> <span class="chip" lang="ja">幸谷駅</span> <span class="chip" lang="ja">マンション</span> <span class="chip" lang="ja">鉄道経営</span> <span class="chip" lang="ja">松戸</span>
+          </div>
+          <h2 lang="ja">なぜマンションの1階に鉄道駅が？ 千葉県松戸市にある分譲マンションが珍しい構造となったワケ</h2>
+          <p class="why">Uma estação de trem no térreo de um prédio residencial de 12 andares: a estação Kōya da pequena ferrovia Ryūtetsu (Matsudo). Por que uma linha local virou incorporadora — história de negócio ferroviário curiosa.</p>
+          <div class="source">
+            <span lang="ja">乗りものニュース</span>
+            <a href="https://trafficnews.jp/post/733827" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>千葉県松戸市にある流鉄流山線の幸谷駅は、12階建て分譲マンションの1階にあります。鉄道会社ならではの特殊な立地と構造に迫ります。</p>
+            <p>駅から近いことは、マンションを選ぶ際の大きな魅力のひとつです。しかし、千葉県松戸市には、究極の“駅チカ物件”ともいえるマンションが存在します。なんと建物の1階が鉄道駅になっているのです。実際に現地を訪れてみると、鉄道会社だからこそ実現できたと思える、特殊な立地と構造が見えてきました。</p>
+            <p>……</p>
+            <p>この建物の名前は「流鉄カーサ新松戸」です。1981（昭和56）年に建てられた総戸数53戸の分譲マンションで、地上12階のうち1階の一部が駅施設として使われています。</p>
+            <p>1階には券売機や有人窓口、改札口などが並び、その脇には1面1線のホームが設けられています。ホームから見上げると、頭上にはマンションのバルコニーが並んでいます。</p>
+            <p>……</p>
+            <p>駅とマンションを一体化させた具体的な経営上の理由までは確認できませんでした。ただ、建物の配置や線路との位置関係を見ると、一般の不動産会社ではなかなか実現できそうにない物件です。</p>
+            <p>普通なら建設の制約にもなりそうな線路の存在を、むしろ物件の魅力に変えてしまう。幸谷駅は、鉄道会社だからこそ建てられたマンションではないかと感じました。</p>
+          </div>
+          <p class="continue"><a href="https://trafficnews.jp/post/733827" target="_blank" rel="noopener" lang="ja">続きを読む · 乗りものニュース</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p11">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">イノトランス</span> <span class="chip" lang="ja">夜行列車</span> <span class="chip" lang="ja">日立</span> <span class="chip" lang="ja">AI</span> <span class="chip" lang="ja">欧州鉄道</span>
+          </div>
+          <h2 lang="ja">AI運行、夜行復権…世界の鉄道技術が集合　ドイツ「イノトランス」に見る最新トレンド</h2>
+          <p class="why">Na InnoTrans de Berlim, a feira mundial de trens: manutenção preditiva com IA da Hitachi, o retorno dos trens noturnos na Europa por causa do clima, assentos que viram camas e o recuo do hidrogênio. Panorama rápido do futuro ferroviário.</p>
+          <div class="source">
+            <span lang="ja">産経新聞</span>
+            <a href="https://www.sankei.com/article/20261203-F3FYWYDJHFKUHE2XO6DLN3YQXQ/?outputType=asynd" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>世界最大規模の鉄道技術に関する展示会「イノトランス2026」が今年9月、ドイツ・ベルリンで開催された。世界各国から計113両の車両が持ち込まれたほか、人工知能（AI）を活用した自動運転技術や蓄電池によって非電化区間を走行する電車、欧州で復権の兆しをみせている夜行列車に関する展示などが並んだ。世界128カ国から17万5000人が来場した会場の様子を報告する。</p>
+            <p>日立製作所は、イタリア向けの高速鉄道車両「ETR1000」の実車を展示したほか、AIを活用した技術として「HMAX」の改良版も発表した。</p>
+            <p>……</p>
+            <p>中国最大手の鉄道車両メーカー「中国中車（CRRC）」は、3車種4両の鉄道車両をドイツに輸送して展示した。なかでも注目を集めたのが、都市鉄道向け自動運転車両のコンセプトモデル「ベリンク」だ。AIを活用してリアルタイムで車両や軌道の状態を監視するほか、完全無人運転（GoA4）を行うことができるという。（写真報道局　桐原正道）</p>
+            <p>2年に1度、ドイツ・ベルリンで開催される世界最大規模の鉄道技術に関する展示会。30周年（15回目）を迎えた今回は、9月22日（火）～25日（金）の4日間開催された。59カ国から3190社・団体が出展し、128カ国から17万5000人が来場。世界中から鉄道関係者が集うため、イノトランスに合わせて新製品を発表する企業も多く、今回は会場で180もの新製品が発表された。</p>
+          </div>
+          <p class="continue"><a href="https://www.sankei.com/article/20261203-F3FYWYDJHFKUHE2XO6DLN3YQXQ/?outputType=asynd" target="_blank" rel="noopener" lang="ja">続きを読む · 産経新聞</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p12">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★☆☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">神戸</span> <span class="chip" lang="ja">北野</span> <span class="chip" lang="ja">華僑</span> <span class="chip" lang="ja">異人館</span> <span class="chip" lang="ja">淡路</span>
+          </div>
+          <h2 lang="ja">異人館守る創業130年の塗装会社　木造洋館「神戸華僑総会」大規模修復を特別公開</h2>
+          <p class="why">Kobe: a empresa de pintura de 130 anos, fundada por um imigrante de Hong Kong, restaurando o casarão Meiji da Associação dos Chineses de Kobe em Kitano (aberto no Kobe Kenchikusai 2027); um bartender de Sannomiya lança livro sobre uísque e comida; e o campo de narcisos de Nada-Kuroiwa (Awaji) não abre nesta temporada.</p>
+          <div class="source">
+            <span lang="ja">産経新聞</span>
+            <a href="https://www.sankei.com/article/20261207-5MZ2MVCXMRIFRGMBOHY3LH3BXE/?outputType=asynd" target="_blank" rel="noopener">原文を開く ↗</a> · <a href="https://www.kobe-np.co.jp/news/economy/202612/0021113460.shtml" target="_blank" rel="noopener" lang="ja">神戸新聞NEXT（バーテンダー） ↗</a> · <a href="https://www.kobe-np.co.jp/news/awaji/202612/0021103969.shtml" target="_blank" rel="noopener" lang="ja">神戸新聞NEXT（水仙郷） ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>神戸・北野にある明治時代の木造洋館「中華民國留日神戸華僑総会」（神戸市中央区）で大規模な外壁修復が行われている。修復内容の特別公開が神戸建築祭実行委員会の企画で実施され、築100年以上が経過する異人館の修復や維持の現状が説明された。案内人を務めた工事責任者で「籍有限会社」代表取締役の梁建宏さん（69）は「建物が残り続ける最善の方法を考えながら、昔のスタイルとテイストを守りたい」としている。</p>
+            <p>梁さんは、明治28（1895）年にイギリス領香港から渡ってきた華僑の職人が創業した塗装店「籍安号塗装店」の系譜を受け継ぐ「籍有限会社」の3代目。約130年間にわたってトアロード（神戸市中央区北長狭通）に店を構え、異人館などの修復を手がけてきた。梁さんは「当時の日本は和風建築で、ペンキ屋という職業はなかったが、神戸の開港で明治期に洋館が次々に造られ、香港から職人が呼び寄せられた」と話す。</p>
+            <p>……</p>
+            <p>神戸・三宮のバーテンダー井伊大輔さん（５６）が、著書「ウイスキーと料理　美味の調和」を出版した。食事と一緒に楽しむお酒としてワインや日本酒が知られる中、自身が長年通う料理店から一皿ずつ取り上げ、それぞれへのウイスキーの合わせ方を提案する。「ウイスキーは食後に楽しむもの」という従来のイメージを変える一冊に仕上がり、台湾や香港で中国語版の販売も決まった。</p>
+            <p>……</p>
+            <p>南あわじ市は、灘黒岩水仙郷（南あわじ市灘黒岩）のスイセン園について、今季の営業を見送る方針を明らかにした。</p>
+          </div>
+          <p class="continue"><a href="https://www.sankei.com/article/20261207-5MZ2MVCXMRIFRGMBOHY3LH3BXE/?outputType=asynd" target="_blank" rel="noopener" lang="ja">続きを読む · 産経新聞</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p13">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">NSA</span> <span class="chip" lang="ja">暗号</span> <span class="chip" lang="ja">Anthropic</span> <span class="chip" lang="ja">OpenAI</span> <span class="chip" lang="ja">耐量子暗号</span>
+          </div>
+          <h2 lang="ja">NSAがGoogle・OpenAI・Anthropicに暗号化の研究を一時停止するよう要請</h2>
+          <p class="why">Continuação de ontem: depois que Anthropic e OpenAI revelaram falhas em criptografia achadas por IA, a NSA pediu que Google, OpenAI e Anthropic pausassem a pesquisa — e quer controle mais amplo. Segurança, IA e Estado no mesmo texto.</p>
+          <div class="source">
+            <span lang="ja">GIGAZINE</span>
+            <a href="https://gigazine.net/news/20261207-nsa-ai-cryptography/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>AIを使った研究によって、インターネットの安全性を支える既存の暗号技術に弱点が発見されています。こうした研究成果が悪用されることを懸念するアメリカ国家安全保障局(NSA)が、AI企業に暗号研究の一時停止を要請し、研究活動に対する規制も検討していると報じられました。</p>
+            <p>その後の12月5日にAnthropicとOpenAIが共同声明を発表し、未公開のAIモデルのテストを通じて、インターネットの安全性を支える暗号技術の一部に弱点を発見したことを明らかにしました。発見されたのはプログラム上の不具合ではなく、暗号技術そのものの安全性を支える数学的な仕組みの弱点で、以前から存在していたものだと報告されています。</p>
+            <p>NSAが懸念しているのは、AI企業が発見した暗号技術の弱点に関する情報が中国などの敵対国に盗み出され、暗号の解読に悪用される可能性です。Axiosによれば、NSAはAnthropicとOpenAIに加えてGoogleからも暗号研究に関する報告を受け、各社に暗号研究を一時停止するよう要請したとのこと。</p>
+            <p>NSAは研究の一時停止にとどまらず、AIを活用した暗号研究に対する広範な規制も検討しています。匿名の関係者によると、機密性の高い暗号研究に携わるAI企業の研究者に対し、政府が機密情報へのアクセスを認める資格である「セキュリティクリアランス」の取得を義務付ける案が浮上しています。また、AI企業の研究者だけでなく、商用AIサービスのユーザーも規制の対象となる可能性があります。</p>
+          </div>
+          <p class="continue"><a href="https://gigazine.net/news/20261207-nsa-ai-cryptography/" target="_blank" rel="noopener" lang="ja">続きを読む · GIGAZINE</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p14">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">Anthropic</span> <span class="chip" lang="ja">OpenAI</span> <span class="chip" lang="ja">パープレキシティ</span> <span class="chip" lang="ja">AI安全性</span> <span class="chip" lang="ja">Claude</span>
+          </div>
+          <h2 lang="ja">Anthropicが未公開モデル3種を含む歴代AIモデルの開発進行度をOpenAIの要求に応じて公開＆「パープレキシティ」の欠点を指摘</h2>
+          <p class="why">Anthropic publicou, a pedido da OpenAI, a curva de “perplexidade” dos seus modelos — incluindo três não lançados — como medidor do ritmo da IA. E aponta por que a métrica engana. Raro vislumbre dos bastidores do treino de modelos.</p>
+          <div class="source">
+            <span lang="ja">GIGAZINE</span>
+            <a href="https://gigazine.net/news/20261207-anthropic-perplexity-pretraining-loss/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>OpenAIは業界全体のAI開発速度を制御するための指標として「パープレキシティ」を提案しており、他社にもパープレキシティの公開を求めています。新たにAnthropicがClaude 1から未公開モデルに至るまでのパープレキシティの推移を2026年12月4日に公開しました。同時に、パープレキシティを指標として用いることの問題点も指摘しています。</p>
+            <p>Anthropicが公開したパープレキシティの推移グラフが以下。横軸がモデルの登場時期、縦軸がパープレキシティを示しています。未公開モデルは二重丸で表示されています。2023年3月に登場したClaude 1から徐々にパープレキシティが低くなっており、未公開モデルのうち2026年9月と2026年11月に社内リリースされたモデルはClaude Fable 5.2よりパープレキシティが低いです。</p>
+            <p>……</p>
+            <p>2つめの欠点が「パープレキシティは意図的に高く保つすることが容易」という点です。パープレキシティの下限値を決めた場合、AI開発企業は「強化学習後の最終的なモデルの性能に悪影響を与えることなく、事前学習済みモデルのパープレキシティを意図的に高く保つ」という対策を実行可能とのこと。Anthropic ECIなどの最終的なモデルを対象としたテストの場合、テスト結果を意図的に低くすると製品の宣伝にも悪影響が出てしまいます。</p>
+          </div>
+          <p class="continue"><a href="https://gigazine.net/news/20261207-anthropic-perplexity-pretraining-loss/" target="_blank" rel="noopener" lang="ja">続きを読む · GIGAZINE</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p15">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">AIエージェント</span> <span class="chip" lang="ja">ハーネス</span> <span class="chip" lang="ja">LLM</span> <span class="chip" lang="ja">設計</span> <span class="chip" lang="ja">Zenn</span>
+          </div>
+          <h2 lang="ja">Agentは能力を足し、Harnessは制約を足す — 4モデル実測で引いた責務の境界</h2>
+          <p class="why">Ensaio claro sobre a diferença entre “Agent” (soma capacidades: ferramentas, loop, memória) e “Harness” (soma restrições: filtros, validação, travas), com medições em 4 modelos. Útil para quem monta agentes como você.</p>
+          <div class="source">
+            <span lang="ja">Zenn</span>
+            <a href="https://zenn.dev/boluoji/articles/c2fc5945242843" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>結論を先に置く。モデルの外側には責務の違う二層があり、どちらを厚くするかを決める判断基準は一つで足りる。以下はその基準に到達するまでに、実際に手を動かして確かめた順序である。</p>
+            <p>出発点は小さな依頼だった。AppleのロゴをSVGで描き、ストロークアニメーションを付ける。そこから発展させて、沿革をなぞるアニメーションまで作ろうとした。ロゴを探し、歴史資料を調べ、地図データを取り、年表を生成し、最後に合成する。この連鎖が途中で切れた。</p>
+            <p>……</p>
+            <p>6箇所を置いた後で確認できることがある。コードで止められることは、プロンプトにだけ書くな。これは標語ではなく、6箇所の共通性質の記述である。6つともコードで終わり、説得で成立しているものは1つもない。</p>
+            <p>……</p>
+            <p>ここまでの切り分けが机上の話でないことを確認する。同一プロンプト、同一採点スクリプト、7項目の機械判定、4モデル、単一エンドポイント。</p>
+            <p>……</p>
+            <p>実装時に詰まった点も記録しておく。ベンダーのドキュメントに書かれた型番と、コードに入れるモデルIDは別物である。ドキュメントどおりに書いた初版は「モデルが存在しない」で落ちた。作業前に利用可能なモデルの一覧でどちらの名前を入れるべきか確認するほうが、後からログを追うより安い。</p>
+            <p>手順を4つ並べたが、実際に現場で使うのは1文だけである。</p>
+            <p>……</p>
+            <p>同じAPIを叩いても、ある人はおもちゃを作り、ある人は製品を作る。差は、選んだモデルではなく、この二層を分けて持てているかどうかに出る。</p>
+          </div>
+          <p class="continue"><a href="https://zenn.dev/boluoji/articles/c2fc5945242843" target="_blank" rel="noopener" lang="ja">続きを読む · Zenn</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p16">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★☆☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">Claude Code</span> <span class="chip" lang="ja">自動化</span> <span class="chip" lang="ja">失敗談</span> <span class="chip" lang="ja">運用</span> <span class="chip" lang="ja">Zenn</span>
+          </div>
+          <h2 lang="ja">Claude Code に仕事を任せて失敗したこと5選と、その防ぎ方</h2>
+          <p class="why">Relato prático de quem deixou o Claude Code rodando tarefas diárias sozinho: 5 falhas reais (relatórios de “concluído” sem verificar, erros agrupados…) e a lição central — o mais importante é o mecanismo que faz a IA PARAR, com código de saída.</p>
+          <div class="source">
+            <span lang="ja">Zenn</span>
+            <a href="https://zenn.dev/kazpn/articles/claude-code-failures-5" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>個人の小さなサイトとストアの作業を、Claude Codeに毎日任せています。記事の作成、テスト、デプロイの準備、日報までを、決めた手順で回しています。</p>
+            <p>この記事では、その運用の中で実際に起きた失敗を5つ紹介します。どの失敗も「次から気をつける」では終わらせず、手順・検査・ログの仕組みに変えました。そのやり方もあわせて書きます。</p>
+            <p>……</p>
+            <p>起きたこと指示書の期限や日報のファイル名に日付を使います。そこで、AIが「今日」を思い込んで判定し、日付がずれたことがありました。</p>
+            <p>原因実行環境の時計はUTCのことがあります。日本時間とは、朝の時間帯で日付が1日ずれます。</p>
+            <p>起きたこと作業の報告に「完了」とありました。しかし、本番の画面を開くと変更が反映されていませんでした。</p>
+            <p>原因手元のテストに合格した時点で、完了と書いていました。本番のURLでは確かめていませんでした。</p>
+            <p>……</p>
+            <p>原因「失敗したらやり直す」に回数の上限がありませんでした。外部のサービスの上限を考えていませんでした。</p>
+            <p>5つに共通するのは、「AIが悪い」ではなく「確かめる手順が無かった」ことでした。次の流れで、同じ失敗が2回起きないようにしています。</p>
+            <p>同じ作業を毎日AIに任せるなら、「上手に頼む」より「止まれる・確かめられる」仕組みが効きました。</p>
+          </div>
+          <p class="continue"><a href="https://zenn.dev/kazpn/articles/claude-code-failures-5" target="_blank" rel="noopener" lang="ja">続きを読む · Zenn</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p17">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★☆☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">Paledusk</span> <span class="chip" lang="ja">メタルコア</span> <span class="chip" lang="ja">吉井和哉</span> <span class="chip" lang="ja">THE YELLOW MONKEY</span> <span class="chip" lang="ja">ロック</span>
+          </div>
+          <h2 lang="ja">Paledusk、新作EP『LIVE!!』全貌が明らかに</h2>
+          <p class="why">Paledusk (metalcore de Fukuoka) detalha a EP “LIVE!!” com Awich e turnê nacional em 2027; e Yoshii Kazuya (THE YELLOW MONKEY) tem a faixa “Liquid” como tema de drama, com comentário dele sobre a música.</p>
+          <div class="source">
+            <span lang="ja">BARKS</span>
+            <a href="https://barks.jp/news/1108891" target="_blank" rel="noopener">原文を開く ↗</a> · <a href="https://barks.jp/news/1108864" target="_blank" rel="noopener" lang="ja">BARKS（吉井和哉） ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>Paledusk、新作EP『LIVE!!』全貌が明らかに。先行配信2曲にはAwich &amp; Aske (Age Factory)、anoが参加</p>
+            <p>Paleduskが、2027年1月6日（水）に発売する新作EP『LIVE!!』の詳細を発表した。</p>
+            <p>……</p>
+            <p>Paleduskは今作EPをひっさげ、2027年1月より全国ツアー＜LIVE!!＞を開催する。チケットは12月9日（水）に1月公演（福岡・広島・北海道・宮城）、EPのリリース日となる2027年1月6日（水）に2月公演（愛知・大阪・東京）の一般発売がスタート。</p>
+            <p>……</p>
+            <p>吉井和哉、アルバム『イキモノエネジー』収録曲「リキッド」が1月ドラマ『美しいこと』主題歌に</p>
+            <p>吉井和哉のオリジナル・フルアルバム『イキモノエネジー』（12月9日発売）の収録曲「リキッド」が、来年1月より放送・配信スタートのドラマ『美しいこと』主題歌に決定した。</p>
+            <p>本ドラマは2007年に発表された作家・木原音瀬による名作BL『美しいこと』の実写ドラマ化作品で、小野寺晃良×近藤頌利のW主演で2027年1月8日（金）25時よりBS11にて放送＆FODにて見放題独占配信開始される。</p>
+            <p>……</p>
+            <p>吉井和哉の濡れた樹海のような「森シリーズ」があるとするならば、この曲は間違いなく過去最高傑作です。</p>
+          </div>
+          <p class="continue"><a href="https://barks.jp/news/1108891" target="_blank" rel="noopener" lang="ja">続きを読む · BARKS</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p18">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★☆☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">ボカロ</span> <span class="chip" lang="ja">VOCALOID</span> <span class="chip" lang="ja">初音ミク</span> <span class="chip" lang="ja">VOCAROCK</span> <span class="chip" lang="ja">ネット音楽</span>
+          </div>
+          <h2 lang="ja">OSTER project、鬱P、buzzG、マチゲリータ、クワガタP……挑戦と復活、2026年を彩ったボカロ黎明期</h2>
+          <p class="why">A geração pioneira do Vocaloid (OSTER project, Utsu-P, buzzG, Machigerita, Kuwagata-P) em 2026: retornos, novos trabalhos e o VOCAROCK que moldou o rock da internet japonesa.</p>
+          <div class="source">
+            <span lang="ja">Real Sound（リアルサウンド）</span>
+            <a href="https://realsound.jp/2026/12/post-2602824.html" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>VOCALOIDの誕生から20年以上が経った。今や日本を代表するアーティストから、多彩な業界のクリエイティブを裏から支える熟練の技術者まで、多くの表現者がこのVOCALOIDという文化から輩出されてきた。近年は、その中でも若くして優れた才能を持つニューカマーの登場に注目が集まりがちだったが、初音ミク誕生20周年という節目を翌年に控えた2026年は、カルチャー黎明期を支えたベテランクリエイターたちに再度スポットが当たる機会も多かったように思う。</p>
+            <p>そこで今回は、直近のVOCALOIDシーンを彩ったトピックスのうち、2000年代から活躍する面々にまつわる話題をピックアップ。長年シーンを走り続ける者や、ライフスタイルの変化を経て活動を再開したカムバック勢など、シーンの特色である“多様性”も窺える、彼らの活躍を取り上げてみたい。</p>
+            <p>……</p>
+            <p>また2008年にボカロPとしての投稿を始め、今なお活動を続ける鬱Pも、今年はさまざまな話題で注目を集めた。生前親交があった椎名もたの没後10年プロジェクトの一環として、トリビュート企画「鬱P meet siinamota」に参加にしたほか、自身初のワンマンライブ開催も2027年に決定。</p>
+            <p>同じく長年VOCAROCKを牽引してきたクリエイターのひとり、buzzGも今年自身の17年にわたるキャリアを総括するベストアルバム『SEVENTEEN REUNIONS』をリリース。「アルビノ」「しわ」「ワールド・ランプシェード」といった代表作を含む全17曲を再解釈し、自身のキャリアの“過去”と“今”をあわせて楽しめる作品として構築した本作。</p>
+          </div>
+          <p class="continue"><a href="https://realsound.jp/2026/12/post-2602824.html" target="_blank" rel="noopener" lang="ja">続きを読む · Real Sound（リアルサウンド）</a></p>
+        </div>
+      </article>
+
+      <footer class="site">読解幕 · 2026-12-07 · ~47 min · <a href="/japanese-digest/history/" style="color:inherit">History</a> · deliton.github.io/japanese-digest</footer>
+    </main>
+  </div>
+</body>
+</html>
