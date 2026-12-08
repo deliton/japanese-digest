@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>読解幕 · 2026-12-08 · Japanese Digest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@400;600;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #0a0a0a;
+      --bg-2: #121212;
+      --bg-card: #161616;
+      --ink: #f5f5f5;
+      --ink-dim: #a8a29a;
+      --ink-mute: #6b6560;
+      --shu: #c41e3a;
+      --shu-hot: #e11d48;
+      --shu-deep: #8b1228;
+      --gold: #d4a017;
+      --gold-soft: #c9a227;
+      --white: #fafafa;
+      --line: #2a2a2a;
+      --line-hot: rgba(196, 30, 58, 0.45);
+      --measure: 42rem;
+      --radius: 4px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .stage-bar {
+      height: 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--shu) 0 48px,
+        var(--white) 48px 56px,
+        #111 56px 64px,
+        var(--gold) 64px 72px,
+        #111 72px 88px
+      );
+    }
+
+    .wrap {
+      width: min(100% - 2rem, 74rem);
+      margin: 0 auto;
+      padding: 2rem 0 4.5rem;
+      display: grid;
+      grid-template-columns: 15.5rem 1fr;
+      gap: 2.75rem;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .wrap { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 1.25rem; }
+      .sidebar { position: static !important; }
+    }
+
+    .sidebar { position: sticky; top: 1.25rem; }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 0.55rem;
+      margin: 0 0 0.35rem;
+    }
+    .brand-mark {
+      font-family: "Shippori Mincho", "Noto Serif JP", serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      line-height: 1;
+    }
+    .brand-mark em {
+      font-style: normal;
+      color: var(--shu);
+    }
+    .brand-sub {
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .meta {
+      color: var(--ink-mute);
+      font-size: 0.8rem;
+      margin: 0 0 1.25rem;
+    }
+
+    .stat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.35rem;
+    }
+    .stat {
+      border: 1px solid var(--line);
+      background: var(--bg-2);
+      padding: 0.32rem 0.65rem;
+      font-size: 0.72rem;
+      color: var(--ink-dim);
+      border-radius: var(--radius);
+    }
+    .stat strong { color: var(--white); font-weight: 700; }
+    .stat.hot {
+      border-color: var(--shu);
+      color: var(--shu-hot);
+      background: rgba(196, 30, 58, 0.1);
+    }
+
+    .toc {
+      border: 1px solid var(--line);
+      background: var(--bg-2);
+      padding: 0.85rem 0.9rem 0.95rem;
+      border-radius: var(--radius);
+    }
+    .toc h2 {
+      margin: 0 0 0.65rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      font-weight: 800;
+    }
+    .toc ol { list-style: none; margin: 0; padding: 0; }
+    .toc li { margin: 0; }
+    .toc a {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: var(--ink-dim);
+      font-size: 0.82rem;
+      padding: 0.38rem 0.2rem;
+      border-bottom: 1px solid transparent;
+    }
+    .toc a:hover { color: var(--white); border-bottom-color: var(--line-hot); }
+    .toc .t-title { font-weight: 600; }
+    .toc .t-min { color: var(--gold); font-size: 0.72rem; font-weight: 700; flex-shrink: 0; }
+
+    .main { max-width: var(--measure); }
+
+    .digest-banner {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      background: #141014;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--shu);
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.78rem;
+      color: var(--ink-dim);
+      line-height: 1.55;
+    }
+    .digest-banner .tag {
+      flex-shrink: 0;
+      background: var(--shu);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      padding: 0.28rem 0.5rem;
+      border-radius: var(--radius);
+    }
+
+    .hero {
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 4.5rem;
+      height: 2px;
+      background: var(--shu);
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--shu-hot);
+      font-weight: 800;
+      margin-bottom: 0.85rem;
+    }
+    .kicker::before {
+      content: "◆";
+      font-size: 0.55rem;
+      color: var(--gold);
+    }
+    .hero h1 {
+      font-family: "Shippori Mincho", "Noto Serif JP", serif;
+      font-size: clamp(1.85rem, 4vw, 2.55rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0 0 0.75rem;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--ink-dim);
+      font-size: 0.98rem;
+      max-width: 36rem;
+    }
+
+    article.piece {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    article.piece::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--shu) 0%, var(--shu) 35%, var(--gold) 35%, var(--gold) 42%, transparent 42%);
+    }
+
+    .piece-inner { padding: 1.6rem 1.55rem 1.35rem; }
+
+    .piece-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.85rem;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      background: #111;
+      color: var(--ink-dim);
+      padding: 0.22rem 0.6rem;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border-radius: var(--radius);
+    }
+    .chip.interest {
+      border-color: var(--shu);
+      color: var(--shu-hot);
+      background: rgba(196, 30, 58, 0.12);
+    }
+    .chip.mins {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: transparent;
+    }
+
+    .piece h2 {
+      font-family: "Noto Serif JP", "Shippori Mincho", "Yu Mincho", serif;
+      font-size: 1.38rem;
+      font-weight: 700;
+      line-height: 1.5;
+      margin: 0 0 0.6rem;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+
+    .why {
+      margin: 0 0 1rem;
+      color: var(--ink-dim);
+      font-size: 0.9rem;
+      border-left: 2px solid var(--gold);
+      padding-left: 0.85rem;
+    }
+
+    .source {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.1rem;
+      font-size: 0.76rem;
+      color: var(--ink-mute);
+      margin-bottom: 1.25rem;
+    }
+    .source a {
+      color: var(--shu-hot);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .source a:hover { color: var(--gold); }
+
+    .ja {
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      font-size: 1.08rem;
+      line-height: 2;
+      letter-spacing: 0.03em;
+      color: #ebe7e1;
+    }
+    .ja p { margin: 0 0 1.15em; }
+    .ja p:last-child { margin-bottom: 0; }
+
+    .continue {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.86rem;
+    }
+    .continue a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border-bottom: 2px solid var(--shu);
+      padding-bottom: 0.1rem;
+    }
+    .continue a:hover {
+      color: var(--shu-hot);
+      border-bottom-color: var(--gold);
+    }
+
+    footer.site {
+      max-width: var(--measure);
+      margin-top: 1.75rem;
+      color: var(--ink-mute);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    footer.site::before {
+      content: "";
+      width: 1.25rem;
+      height: 2px;
+      background: var(--shu);
+    }
+
+  
+    .excerpt-label { font-size: 0.66rem; letter-spacing: 0.18em; color: var(--gold); font-weight: 800; margin: 0 0 0.6rem; }
+    .brand-sub a, .stat a { color: var(--gold); text-decoration: none; }
+    .toc .t-min { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <div class="stage-bar" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" lang="ja">読解<em>幕</em></span>
+      </div>
+      <p class="brand-sub">Kabuki Digest · <a href="/japanese-digest/history/">History</a></p>
+      <p class="meta">2026-12-08 · America/Sao_Paulo</p>
+      <div class="stat-row">
+        <span class="stat"><strong>46</strong> min</span>
+        <span class="stat"><strong>18</strong> pieces</span>
+        <span class="stat"><strong>~11,600</strong> 字</span>
+        <span class="stat"><a href="/japanese-digest/history/">History</a></span>
+      </div>
+
+      <nav class="toc" aria-label="Índice">
+        <h2 lang="ja">本日の演目</h2>
+        <ol>
+          <li>
+            <a href="#p1">
+              <span class="t-title" lang="ja">実は必死だった秀吉の小田原攻め――茶と茶々の陣中、命がけだった諸将</span>
+              <span class="t-min">4′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p2">
+              <span class="t-title" lang="ja">合戦では1日に米6合――戦国武将は何を食べ、どう体を鍛えていたのか</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p3">
+              <span class="t-title" lang="ja">戦国時代、双子はタブー――「死んだこと」にされた徳川家康の息子</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p4">
+              <span class="t-title" lang="ja">秀吉の「高禄で仕えよ」を蹴った男――明国の易者・江夏友賢と島津家</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p5">
+              <span class="t-title" lang="ja">25年の謹慎、死後75年でやっと赦免――吉宗に逆らった名古屋の殿様・徳川宗春</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p6">
+              <span class="t-title" lang="ja">世界初の全身麻酔手術――華岡青洲と、失明したと伝わる妻・加恵</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p7">
+              <span class="t-title" lang="ja">4000年前のメソポタミアの居酒屋――ビールの借用書が刻まれた粘土板</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p8">
+              <span class="t-title" lang="ja">小惑星ベンヌの砂に「生命の留め金」――リン酸エステルはいつ作られたのか</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p9">
+              <span class="t-title" lang="ja">緑色のカエルや鳥はいるのに、なぜ「緑色の哺乳類」はいないのか</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p10">
+              <span class="t-title" lang="ja">夜行列車の復権――品川と青森を結ぶ新特急「ルナ・アズール」</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p11">
+              <span class="t-title" lang="ja">巨大な円筒形の“帆”6本――エアバス部品を運ぶ世界最大のローターセイル船</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p12">
+              <span class="t-title" lang="ja">近江鉄道に「赤電」復活――黄色い元西武電車が節目の年に変身</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p13">
+              <span class="t-title" lang="ja">綱引きで決まる三宮と元町の境界／「語りつごう戦争」展／神戸洋食の三つの系譜</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p14">
+              <span class="t-title" lang="ja">娘に書を教え、娘から生き方を学んだ――金澤翔子さんの母・泰子さんが歩んだ41年</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p15">
+              <span class="t-title" lang="ja">CLAUDE.md と AGENTS.md の最新の書き方――論文7本と公式文書から読む</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p16">
+              <span class="t-title" lang="ja">昨日の私を、今日の Claude Code は覚えていない――/handoff とフックで作る「申し送り」</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p17">
+              <span class="t-title" lang="ja">エージェントが「画面を返す」――A2UI × AG-UI をReactで組み立てる</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p18">
+              <span class="t-title" lang="ja">R指定、ツアー＜-WAR-＞ファイナル／聖飢魔II、新曲「押忍 -Os-」を『ストリートファイター6』へ</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <div class="digest-banner">
+        <span class="tag">TRIAGE</span>
+        <span>Destaque: o lado oculto do cerco de Odawara por Hideyoshi, a dieta dos guerreiros Sengoku (6 gō de arroz) (BUSHOO/草の実堂), o filho gêmeo de Ieyasu “dado como morto” e o adivinho chinês Kōka Yūken (Japaaan), Tokugawa Muneharu e Hanaoka Seishū (BUSHOO). Ciência/arqueologia: taberna mesopotâmica de 4.000 anos (カラパイア), “fivela da vida” em Bennu (ナゾロジー), por que não há mamíferos verdes (GIGAZINE). Trens/navios: noturno Luna Azul, navio com 6 rotores, “Akaden” da Ōmi (乗りものニュース). Kobe: cabo de guerra Sannomiya x Motomachi (神戸新聞). IA/dev: CLAUDE.md/AGENTS.md, handoff do Claude Code, A2UI×React (Zenn). Música: R指定 final e Seikima-II (BARKS). Pontos fracos: nenhum texto da NatGeo; 神戸新聞 só com leads curtos de assinante; música sem as bandas favoritas (BABYMETAL/DIR EN GREY/BAND-MAID/HYDE/L’Arc/GazettE/Aimer); artigos de 宗春/青洲 são de outubro.</span>
+      </div>
+
+      <header class="hero">
+        <div class="kicker">Daily curated reading</div>
+        <h1 lang="ja">秀吉の小田原攻めの裏側、戦国武将の食事と米6合、双子タブーと徳川家康の息子、明国の易者・江夏友賢、吉宗に逆らった徳川宗春、華岡青洲の全身麻酔、メソポタミアの居酒屋、ベンヌの「生命の留め金」、緑色の哺乳類がいない理由、夜行特急ルナ・アズール、ローターセイル船、近江鉄道「赤電」、神戸の綱引き、金澤泰子、CLAUDE.mdの書き方、Claude Codeの申し送り、A2UI×React、R指定／聖飢魔II</h1>
+        <p lang="ja">今日の幕開けは、茶と茶々を陣中に呼んだ秀吉の小田原攻め。余裕の裏で命を落とした諸将がいた。続いて、合戦で1日に米6合を支給された戦国武将の食生活、「死んだこと」にされた徳川家康の双子の息子、秀吉の引き抜きを断った明国の易者・江夏友賢。江戸時代からは、吉宗に逆らい死後75年でやっと赦免された徳川宗春と、世界初の全身麻酔手術を成し遂げた華岡青洲と妻・加恵。世界史・科学では、4000年前のメソポタミアの居酒屋の借用書、小惑星ベンヌの砂に見つかった「生命の留め金」リン酸エステル、緑色の哺乳類がいない理由。乗りものは夜行特急「ルナ・アズール」、ローターセイル6本の帆船、近江鉄道の「赤電」復活。神戸からは三宮と元町の境界を決める綱引きなど。AIでは、CLAUDE.mdとAGENTS.mdの最新の書き方、Claude Codeの「申し送り」、A2UI×AG-UIをReactで組み立てる。最後はR指定のツアーファイナルと聖飢魔IIの新曲。約46分の読解です。</p>
+      </header>
+
+      <article class="piece" id="p1">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">4 min</span> <span class="chip" lang="ja">豊臣秀吉</span> <span class="chip" lang="ja">小田原攻め</span> <span class="chip" lang="ja">北条氏</span> <span class="chip" lang="ja">山中城</span> <span class="chip" lang="ja">戦国時代</span>
+          </div>
+          <h2 lang="ja">実は必死だった秀吉の小田原攻め「遊び半分」どころか諸将は命がけだった</h2>
+          <p class="why">O drama “Toyotomi Kyōdai” mostra Hideyoshi no cerco a Odawara com o mestre do chá Rikyū e a concubina Chacha, parecendo folgado. Mas as cartas de 1590 revelam que ele se preparava para uma campanha longa — e na tomada do castelo de Yamanaka houve muita morte, como a do general Hitotsuyanagi Naosue, sob fogo concentrado.</p>
+          <div class="source">
+            <span lang="ja">BUSHOO!JAPAN（武将ジャパン）</span>
+            <a href="https://bushoojapan.com/bushoo/toyotomi/2026/12/08/223574" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>史実の豊臣秀吉は、陣中に茶人の千利休を伴い、さらには側室の茶々まで呼び寄せていました。</p>
+            <p>その様子は大河ドラマ『豊臣兄弟』でも描かれ、「どんだけ余裕あんのよ！」という印象を受けたかもしれませんが、現実はさにあらず。</p>
+            <p>……</p>
+            <p>さらに秀吉は、小田原城を囲んで間もない4月13日付の書状で、在陣する諸大名に妻を呼び寄せることを認め、自分も茶々を呼ぶと伝えました。</p>
+            <p>研究者の黒田基樹氏の著書『小田原合戦と北条氏』によれば、秀吉は同じ書状で、小田原城を兵糧攻めにすれば奥羽まで平定がかなう、これは将来の天下のためだとして「長陣の覚悟」を示していました。</p>
+            <p>茶々を呼んだのは、すぐには帰らないと腹を括ったからでしょう。</p>
+            <p>一方、陣中の利休は、6月20日付で弟子の古田織部に宛てた手紙で、こちらは富士山ばかりで我慢している、富士にも劣らぬほど蠅が多い、とこぼしていました。</p>
+            <p>しかし同じ手紙には、織部らが敵の城をおおかた片付けたことを喜ぶ一文も記されています。</p>
+            <p>……</p>
+            <p>まず箱根の入口を守る山中城には、豊臣秀次を大将とする大軍が攻めかかり、その日のうちに攻略、城将の松田康長は戦死し、討ち取った首は千余に及んだと報告されました。</p>
+            <p>研究者の西股総生氏は著書『戦国の軍隊』の中で、一柳隊が集中的な銃撃を浴びて大損害を出し、自力では突破できなかったと指摘。</p>
+            <p>部隊を率いていた戦国武将の一柳直末（ひとつやなぎなおすえ）も被弾して戦死しました。</p>
+            <p>同書によれば、渡辺勘兵衛の『渡辺水庵覚書』には、門の前で50〜60人が鉄砲で死傷したとも記されています。</p>
+            <p>勘兵衛自身も銃撃を避けて物陰へ飛び込み、しばらく動けなくなっており、後から駆け込んだ仲間にも撃たれて即死した者がいました。</p>
+            <p>いくら豊臣軍が有利であり、短期間で城を陥落させたからといって、武将や兵たちが無傷で済んだわけではないのです。</p>
+            <p>……</p>
+            <p>主将の陣中には茶と家族があり、その間にも軍勢は城を攻め、囲み、新たな城を築いていた――。</p>
+            <p>天正十八年（1590年）7月5日、北条氏はついに降伏しました。</p>
+            <p>陣中に遊びがあったことと、遊び半分の戦争だったことは、決して同じではありません。</p>
+            <p>秀吉は本城への正面攻撃だけに頼らず、北条の支配基盤を削りながら、腰を据えた長期戦を進めていたのです。</p>
+            <p>その陰では、一柳直末のように命を落とした武将もいました。</p>
+          </div>
+          <p class="continue"><a href="https://bushoojapan.com/bushoo/toyotomi/2026/12/08/223574" target="_blank" rel="noopener" lang="ja">続きを読む · BUSHOO!JAPAN（武将ジャパン）</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p2">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">戦国武将</span> <span class="chip" lang="ja">陣中食</span> <span class="chip" lang="ja">兵糧</span> <span class="chip" lang="ja">武芸</span> <span class="chip" lang="ja">健康管理</span>
+          </div>
+          <h2 lang="ja">合戦では1日に米6合！ 戦国時代の武士は何を食べ、どう体を鍛えていたのか？</h2>
+          <p class="why">Duas refeições por dia, missô como “carne do campo” e, no campo de batalha, 6 gō de arroz por soldado (≈900 g, mais de 10 tigelas, ~3.100 kcal). Como os guerreiros Sengoku comiam, treinavam (falcoaria de Ieyasu) e cultivavam poesia e chá para tecer alianças.</p>
+          <div class="source">
+            <span lang="ja">草の実堂</span>
+            <a href="https://kusanomido.com/study/history/japan/sengoku/137549/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>では、戦国武将は普段どのような食事を摂り、どのように体を鍛えていたのでしょうか。</p>
+            <p>……</p>
+            <p>戦国時代の食生活は、現代とは大きく異なります。当時は1日2食が基本とされ、朝と夕方に食事を摂るのが一般的でした。</p>
+            <p>主食は米で、白米のほか、玄米に近い精米度の低い米や麦、雑穀なども食べられています。</p>
+            <p>おかずは野菜の煮物、漬物、梅干し、海藻、豆類などが中心で、味噌汁や塩汁といった汁物も欠かせない存在です。魚や鳥、獣肉なども貴重な動物性タンパク源で、特に鳥や獣の肉を日常的に豊富に食べられる人は限られていました。</p>
+            <p>……</p>
+            <p>また合戦時には、長時間の行軍や戦闘に備え、栄養価が高く保存の利く食料が求められます。</p>
+            <p>なかでも重宝されたのが、畑の肉とも称される大豆を原料とした味噌です。保存性に優れた貴重なタンパク源でもあり、戦場では干味噌や、里芋の茎を味噌で煮しめて乾燥させた芋がら縄（いもがらなわ）などが兵糧として利用されました。</p>
+            <p>では、主食である米は、どれほどの量が必要とされたのでしょうか。</p>
+            <p>戦国時代の陣中食に関する研究によると、兵士1人につき、1日に6合（約900グラム）もの米が支給されていたといいます。</p>
+            <p>現代の基準で換算すると、炊き上がりで茶碗10杯分以上、約3100キロカロリーにも相当する量です。長時間の行軍や戦闘を支えるうえで、米は極めて重要なエネルギー源だったのです。</p>
+            <p>……</p>
+            <p>戦うことを職業とした武士にとって、身体を鍛え、武術の腕を磨くことは日々の重要な務めでした。</p>
+            <p>代表的な武芸には弓術・馬術・剣術・槍術があり、なかでも馬術と弓術は、古くから武士に求められてきた技能です。</p>
+          </div>
+          <p class="continue"><a href="https://kusanomido.com/study/history/japan/sengoku/137549/" target="_blank" rel="noopener" lang="ja">続きを読む · 草の実堂</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p3">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">徳川家康</span> <span class="chip" lang="ja">結城秀康</span> <span class="chip" lang="ja">永見貞愛</span> <span class="chip" lang="ja">双子</span> <span class="chip" lang="ja">戦国の習俗</span>
+          </div>
+          <h2 lang="ja">戦国時代に双子はタブーだった！徳川家康の息子が出生直後に「死んだこと」にされた当時の過酷な事情</h2>
+          <p class="why">No Sengoku, ter gêmeos era visto como coisa de “animal” (犬畜生). O gêmeo de Yūki Hideyasu, filho de Ieyasu, foi declarado morto ao nascer e criado como sacerdote xintoísta pela família Nagami. Séculos antes, no fim do Heian, os gêmeos Takeda Nobuyoshi e Henmi Mitsunaga foram ambos guerreiros — sinal de que a época era mais tolerante.</p>
+          <div class="source">
+            <span lang="ja">Japaaan（ジャパーン）</span>
+            <a href="https://mag.japaaan.com/archives/297898" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>医療が発達し、現代では双子の出生率が増えたといいます。非常に喜ばしいことですが、戦国時代では双子は忌み嫌われる対象でした。</p>
+            <p>その最たる例が徳川家康で、次男の結城秀康は双子の兄弟の兄だったといわれています。</p>
+            <p>……</p>
+            <p>当時、双子を生むことは犬畜生と同じということで、忌み嫌われていました。</p>
+            <p>犬畜生とは犬などの動物を指す言葉で、一度の妊娠で２人を生むことは動物と同じと捉えられていました。</p>
+            <p>そのため、お万の方のもとで生まれた貞愛は、産まれてすぐに亡くなったことにし、お万の方の実家である永見家に養子として出されています。</p>
+            <p>……</p>
+            <p>しかしながら、貞愛の他に双子で産まれたとされる人物がいました。それは平安時代から鎌倉時代に活躍した甲斐武田氏の祖である武田信義です。</p>
+            <p>信義は兄の逸見光長（へんみ-みつなが）と同じく大治3年（1128）8月15日に産まれたといわれています。</p>
+            <p>秀康と貞愛兄弟と違い、光長は木曽義仲討伐に信義は鉢田の戦いや富士川の戦いや参加し、兄弟それぞれ武将として活躍していました。</p>
+            <p>そのことから、鎌倉時代は戦国時代と比べて双子に寛容だったのではないかとうかがえます。</p>
+          </div>
+          <p class="continue"><a href="https://mag.japaaan.com/archives/297898" target="_blank" rel="noopener" lang="ja">続きを読む · Japaaan（ジャパーン）</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p4">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">江夏友賢</span> <span class="chip" lang="ja">島津家</span> <span class="chip" lang="ja">明国</span> <span class="chip" lang="ja">易学</span> <span class="chip" lang="ja">渡来人</span>
+          </div>
+          <h2 lang="ja">豊臣秀吉の「高禄で仕えよ」を蹴った男！明国の天才易者・江夏友賢が支えた島津家の命運</h2>
+          <p class="why">Kōka Yūken, adivinho genial vindo da China Ming, virou conselheiro político do clã Shimazu. Quando Hideyoshi quis contratá-lo com alto salário, ele recusou citando “um súdito sábio não serve a dois senhores” — lealdade que protegia a si, os Shimazu e o próprio Hideyoshi.</p>
+          <div class="source">
+            <span lang="ja">Japaaan（ジャパーン）</span>
+            <a href="https://mag.japaaan.com/archives/296287" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>今回紹介する江夏友賢（こうかゆうけん）もそのひとり。明国生まれの天才易者でありながら、戦国最強とうたわれた薩摩・島津家の政治を支え、さらには豊臣秀吉の引き抜きさえ断った伝説の人物です。</p>
+            <p>……</p>
+            <p>日本へ来た理由は大陸の戦乱を避けて来たとも、倭寇によって拉致されてしまったとも言われています。</p>
+            <p>はじめは京都に住んでいたと言いますが、後に薩摩へ移住し、易学に通じていたため島津家に召し抱えられました。</p>
+            <p>島津家における吉凶判断や城の縄張りなどを占い、島津家の政治に大きな影響を与えたと言います。</p>
+            <p>そんな友賢の実力は、明国でも広く知られていました。豊臣秀吉が朝鮮征伐（文禄の役・慶長の役）に乗り出した時、和睦交渉の使者として日本を訪れた沈惟敬(しんいけい)は、友賢を訪問します。</p>
+            <p>「戦乱で行方知れずと聞いて心配していたが、日本に来ていたのか。無事でよかった」</p>
+            <p>……</p>
+            <p>普通なら大出世のチャンスですが、友賢はこれを丁重に辞退しました。</p>
+            <p>「我が祖国において『賢臣は二君に仕えず』と申します。殿下の御為、主君の為、そして私の為にもお気持ちだけ頂戴いたします」</p>
+            <p>高禄に釣られて鞍替えすれば、まず自身が愚臣となってしまいます。そうなれば秀吉としても召し抱える価値がなくなり、永年召し抱えてた島津家にも義理が立ちません。</p>
+            <p>自身・島津家・秀吉の三方に対して得も徳も保つため、友賢は節義をまっとうしたのでした。</p>
+          </div>
+          <p class="continue"><a href="https://mag.japaaan.com/archives/296287" target="_blank" rel="noopener" lang="ja">続きを読む · Japaaan（ジャパーン）</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p5">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">徳川宗春</span> <span class="chip" lang="ja">徳川吉宗</span> <span class="chip" lang="ja">尾張藩</span> <span class="chip" lang="ja">名古屋</span> <span class="chip" lang="ja">享保の改革</span>
+          </div>
+          <h2 lang="ja">吉宗に逆らった徳川宗春の最期｜ド派手な名古屋の殿様は25年も蟄居させられ</h2>
+          <p class="why">Tokugawa Muneharu, senhor de Owari, desafiou a política de austeridade do xogum Yoshimune e encheu Nagoya de teatros, festas e bairros de prazer. Pagou caro: 25 anos confinado, translado noturno que parecia um cortejo fúnebre, e só foi reabilitado 75 anos depois de morto.</p>
+          <div class="source">
+            <span lang="ja">BUSHOO!JAPAN（武将ジャパン）</span>
+            <a href="https://bushoojapan.com/jphistory/edo/2026/10/08/221996" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>明和元年（1764年）10月8日は、尾張藩七代藩主・徳川宗春の命日です。</p>
+            <p>将軍・徳川吉宗の倹約令に真っ向から逆らい、名古屋を派手に盛り上げた殿様として知られていますよね。</p>
+            <p>……</p>
+            <p>実はこの宗春、幕府から処罰を喰らい、藩主の座を追われて25年、そして亡くなってから75年、許されなかったのです。</p>
+            <p>御三家・尾張藩の藩主であるのに、なぜそこまで追い込まれてしまったのか。</p>
+            <p>徳川宗春が尾張藩主になったのは、享保十五年（1730年）11月のこと。</p>
+            <p>徳川吉宗が倹約を推し進めるさなか、宗春は真逆の道を選びました。</p>
+            <p>遊廓の設置を認め、芝居小屋を増やし、祭礼を華やかにして、名古屋に空前の賑わいをもたらそうとしたのです。</p>
+            <p>……</p>
+            <p>残念ながら宗春の開放政策は藩財政の悪化をもたらし、重臣たちとの対立も深まってしまいました。</p>
+            <p>……</p>
+            <p>元文四年（1739年）1月13日、幕府は徳川宗春に隠居と謹慎を命じました。</p>
+            <p>行状が悪いうえに藩政が整わず、家臣や領民を困窮させたというのが処分の理由。</p>
+            <p>……</p>
+            <p>そして宝暦四年（1754年）、宗春は城下の御下屋敷へ移されます。</p>
+            <p>夜8時ごろに行列が出発し、道筋には葬式で使う白張提灯がともされたそうですから、まるで葬列のようだったでしょう。</p>
+            <p>この御下屋敷は、かつて藩主時代の宗春が改装し、町民を集めて盆踊り大会を開いた場所でもありました。</p>
+            <p>華やかな思い出の場所が、今度は幽閉の場所になったのです。</p>
+            <p>……</p>
+            <p>処分が続いていることを示すように、その墓には「金網がかけられていた」とも伝わります。</p>
+            <p>宗春がようやく許されたのは、天保十年（1839年）のことです。</p>
+            <p>徳川十一代将軍・家斉の子である斉荘（なりたか）が尾張藩主になったのを機に、宗春は従二位権大納言を追贈され、尾張藩の歴代藩主として復権しました。</p>
+            <p>謹慎を命じられてから100年、亡くなってから実に75年が経過。</p>
+            <p>吉宗の倹約令に逆らい、名古屋を沸かせた8年間の代わりに、払った代償はあまりに大きいものでした。</p>
+          </div>
+          <p class="continue"><a href="https://bushoojapan.com/jphistory/edo/2026/10/08/221996" target="_blank" rel="noopener" lang="ja">続きを読む · BUSHOO!JAPAN（武将ジャパン）</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p6">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">華岡青洲</span> <span class="chip" lang="ja">通仙散</span> <span class="chip" lang="ja">全身麻酔</span> <span class="chip" lang="ja">医学史</span> <span class="chip" lang="ja">有吉佐和子</span>
+          </div>
+          <h2 lang="ja">世界初の全身麻酔手術を成功させた華岡青洲｜妻・加恵はなぜ失明した？</h2>
+          <p class="why">Em 1804 Hanaoka Seishū fez a primeira cirurgia sob anestesia geral do mundo, com o anestésico oral Tsūsensan. O preço foi alto: ele testou a droga em si mesmo e, segundo a tradição, sua esposa Kae perdeu a visão nos experimentos. Quase 40 anos antes do éter de Morton.</p>
+          <div class="source">
+            <span lang="ja">BUSHOO!JAPAN（武将ジャパン）</span>
+            <a href="https://bushoojapan.com/jphistory/edo/2026/10/13/222203" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>文化元年（1804年）10月13日は、紀伊国の医師・華岡青洲（はなおかせいしゅう）が、麻酔をかけての乳がん手術に成功した日です。</p>
+            <p>世界でも前例のない快挙として知られますが、その陰には大きな代償があったとも伝わります。</p>
+            <p>……</p>
+            <p>そこで華岡青洲が取り組んだのが、痛みを消す麻酔薬の開発だったのです。</p>
+            <p>華岡青洲により完成した薬は「通仙散（つうせんさん）」と呼ばれました。</p>
+            <p>チョウセンアサガオ（曼陀羅華）に数種類の薬草を加えた内服薬。</p>
+            <p>アトロピンやスコポラミンといった毒性成分が含まれ、瞳孔が開いたり意識が濁るなど、体が麻痺するといった中毒症状を起こします。</p>
+            <p>動物で効いたからといって、人間でも同じように効くとは限りません。</p>
+            <p>青洲はまず自分で服用し、両脚の麻痺に長く苦しみました。</p>
+            <p>そして母と妻も実験に協力するようになり、母は身体を害し、『朝日日本歴史人物事典』では、研究の過程で被験者となった加恵が失明する事故に遭ったと記しています。</p>
+            <p>詳しい経緯は分かっていませんが、通仙散の副作用により失明したと伝わるのです。</p>
+            <p>昭和41年（1966年）に発表された有吉佐和子『華岡青洲の妻』は、嫁の加恵と姑の於継（おつぎ）が「自分こそ実験台に」と青洲への愛を競い合う物語です。</p>
+            <p>母と妻が人体実験に協力し、加恵が失明したという話は、広く伝わっています。</p>
+            <p>……</p>
+            <p>左の乳房は全体が赤く腫れており、勘は放っておけば命がないと知って、手術に同意したといいます。</p>
+            <p>通仙散は飲み薬だったため、効き始めるまで約2時間、手術を始められるまで約4時間、目覚めるまで6〜8時間を要しました。</p>
+            <p>結果、手術は成功し、勘は二十数日で故郷へ帰りました。</p>
+            <p>ただし、翌年2月26日に彼女は亡くなってしまいます。</p>
+            <p>がんはすでに乳房全体に広がっており、手術の失敗が原因とは考えにくい状況です。</p>
+            <p>実際、その後も青洲は多くの乳がん手術を重ね、『乳巌姓名録』に掲載された患者数は実に152人にものぼりました。</p>
+            <p>……</p>
+            <p>欧米でウィリアム・モートンがエーテル麻酔の公開手術に成功したのは、約40年後の1846年でした。</p>
+          </div>
+          <p class="continue"><a href="https://bushoojapan.com/jphistory/edo/2026/10/13/222203" target="_blank" rel="noopener" lang="ja">続きを読む · BUSHOO!JAPAN（武将ジャパン）</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p7">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">メソポタミア</span> <span class="chip" lang="ja">テル・ムハンマド</span> <span class="chip" lang="ja">居酒屋</span> <span class="chip" lang="ja">楔形文字</span> <span class="chip" lang="ja">考古学</span>
+          </div>
+          <h2 lang="ja">約4000年前のメソポタミアの居酒屋跡から、ビールや食料の借用書となる粘土板を発見</h2>
+          <p class="why">Uma equipe italiana achou perto de Bagdá uma taberna mesopotâmica de ~4.000 anos, com balcão virado para a rua do templo. Tabuletas cuneiformes registram “notas promissórias” de cevada e kurunnum, uma cerveja de luxo, com assinatura de duas testemunhas: a taberna também emprestava comida e bebida.</p>
+          <div class="source">
+            <span lang="ja">カラパイア</span>
+            <a href="https://karapaia.com/archives/641887.html" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>お酒と料理を楽しみながら人と語り合う居酒屋の文化は、数千年前にまでさかのぼる。</p>
+            <p>イタリアの調査チームは、イラクのバグダッド郊外で古代メソポタミアの遺構を発掘した。</p>
+            <p>カウンター付きの建物跡からは、食料とビールの取引を記録した約4000年前の粘土板が見つかった。現代でいうところの借用書だ。</p>
+            <p>当時の居酒屋はお酒や料理を出す他に、客に食料、飲料や物を貸し出す場所でもあったのだ。</p>
+            <p>……</p>
+            <p>部屋の中にはレンガを日干しするための水槽があり、パンを焼くための「かまど」も見つかった。</p>
+            <p>近くには、パン作りやビール造りに使用されたとみられる4つの円形の区画が並んでいた。</p>
+            <p>神殿へ通じる通りに面してカウンターがあり、調理や醸造の設備をそろえた造りで、古代の酒場、居酒屋だった可能性が高いという。</p>
+            <p>食べ物作りに使われたとみられる部屋の床からは、楔形文字が刻まれたいくつかの粘土板が出土した。</p>
+            <p>粘土板の１つは、紀元前1792年から紀元前1712年頃、約4000年前のものだった。</p>
+            <p>専門家が解読を行ったところ、大麦とクルンヌム（kurunnum）、ごま油の借用書だったことがわかった。</p>
+            <p>クルンヌムは当時珍重された上等なビールの一種で、借用書には、2人の証人のサインも刻まれていた。</p>
+            <p>古代メソポタミアの居酒屋では、食べ物や飲み物を提供するだけでなく、貸し出しや配給を行っていたことがわかっている。</p>
+            <p>2枚目の粘土板には、大麦やゴマなどの食料を配給した記録が残されていた。</p>
+            <p>……</p>
+            <p>古代の人々にとって居酒屋は、飲んで食べて、人々と出会い、語り合ってつながりを深める大切な場所だった。</p>
+            <p>それは今も変わらないが、物を貸し出したり、配給を行っていた点では、今よりも重宝された場所だったのだろう。</p>
+          </div>
+          <p class="continue"><a href="https://karapaia.com/archives/641887.html" target="_blank" rel="noopener" lang="ja">続きを読む · カラパイア</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p8">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">小惑星ベンヌ</span> <span class="chip" lang="ja">OSIRIS-REx</span> <span class="chip" lang="ja">リン酸エステル</span> <span class="chip" lang="ja">生命の起源</span> <span class="chip" lang="ja">宇宙化学</span>
+          </div>
+          <h2 lang="ja">小惑星から持ち帰った砂に、生命に欠かせない「リンの結合」を発見</h2>
+          <p class="why">Na areia do asteroide Bennu, trazida pela OSIRIS-REx, acharam “ésteres de fosfato”, a “fivela” que une os blocos da vida (DNA, metabolismo) — algo nunca visto antes fora dos seres vivos. Por ser frágil na água, deve ter se formado na fase final de evaporação do corpo-mãe.</p>
+          <div class="source">
+            <span lang="ja">ナゾロジー</span>
+            <a href="https://nazology.kusuguru.co.jp/archives/215555" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>小惑星ベンヌから地球に持ち帰られた砂には、さまざまな有機物と、水に溶けるリン酸塩が含まれています。</p>
+            <p>一方、地球の生き物では、炭素・酸素・リンが順につながった「リン酸エステル」という結合が、遺伝や代謝を支えています。</p>
+            <p>いわば、生命の部品どうしをつなぐ「留め金」のような存在です。</p>
+            <p>ところが、生き物の手を借りずにできたリン酸エステルの跡は、地球でも宇宙の物質でも、これまで見つかっていませんでした。</p>
+            <p>……</p>
+            <p>分析の結果、ベンヌの砂からは、リン酸エステルをもつ2種類の分子が見つかりました。</p>
+            <p>炭素1個の部品にリン酸がついた「メチルリン酸」と、炭素2個の部品がついた「エチルリン酸」です。</p>
+            <p>……</p>
+            <p>チームは、見つかった分子はおそらくベンヌの砂にもともと含まれていたものだと結論づけました。</p>
+            <p>量はどれもごくわずかでしたが、マーチソン隕石と比べると、ベンヌの砂のほうがはっきり多かったのです。</p>
+            <p>……</p>
+            <p>作られた場所を絞り込むうえで、大きな手がかりになるのが、リン酸エステルの弱さです。</p>
+            <p>この分子は水の中で少しずつ分解され、中性の水が100℃なら、およそ1週間で半分が壊れます。</p>
+            <p>ベンヌの親天体で考えられる25℃ほどの水でも、半分が壊れるまでは1年ほどと見積もられます。</p>
+            <p>1年で半分なら、10年たつと残りはおよそ0.1%です。</p>
+            <p>……</p>
+            <p>残ったのが3つ目、水の作用の最後に、水が蒸発していく段階で作られたという説です。</p>
+            <p>水が減るとリン酸とアルコールが濃くなり、水を手放す形で結びつきます。</p>
+            <p>……</p>
+            <p>実際、ベンヌの砂からは、水が干上がってできた鉱物が順に並んだ跡が見つかっています。</p>
+            <p>そして、その鉱物を多く含むまだらの砂は、混ぜた砂よりメチルリン酸をおよそ2倍含んでいました。</p>
+            <p>エチルリン酸では、まだらの砂は混ぜた砂のおよそ3倍を含んでいました。</p>
+          </div>
+          <p class="continue"><a href="https://nazology.kusuguru.co.jp/archives/215555" target="_blank" rel="noopener" lang="ja">続きを読む · ナゾロジー</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p9">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">哺乳類</span> <span class="chip" lang="ja">体色</span> <span class="chip" lang="ja">メラニン</span> <span class="chip" lang="ja">色素胞</span> <span class="chip" lang="ja">進化</span>
+          </div>
+          <h2 lang="ja">緑色の鳥やカエルはいるのに「緑色の哺乳類」はいないのはなぜか？</h2>
+          <p class="why">Rãs, cobras e pássaros verdes existem, mas quase não há mamíferos verdes. Mamíferos não conseguem produzir pigmento verde de jeito nenhum — e talvez não precisem: a maioria não enxerga o vermelho, então um tigre já parece verde contra o mato para uma presa mamífera.</p>
+          <div class="source">
+            <span lang="ja">GIGAZINE</span>
+            <a href="https://gigazine.net/news/20261208-green-mammal/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>葉っぱと同系色のカエルや濃い緑の鳥など、緑色の体色によって背景に溶け込む種類の動物は数多く存在します。一方で、哺乳類には緑色の動物がほとんど存在しない理由について、教育系YouTubeチャンネルのMinuteEarthがムービーで解説しています。</p>
+            <p>カエルなどの両生類、ヘビなどのは虫類、オウムなどの鳥類には、緑色の皮膚や体毛を持っている種類がいる一方で、哺乳類には森の中で過ごす習性であっても緑色の体色を持つ種類はいません。例外的に、ナマケモノは緑っぽく見えることがありますが、これは毛皮に生息する藻類によるもので、ナマケモノ自身の体毛は茶色です。</p>
+            <p>……</p>
+            <p>哺乳類は色素を作る方法、食べ物から色素を取り込む方法、構造色を生み出す方法のいずれでも、鮮やかな緑色を作ることが得意ではありませんが、これは「哺乳類にとって緑色が必要ない」ということに関係している可能性があります。哺乳類の多くは常に緑色の場所で過ごしているわけではないため、荒野などでは緑色になることが周囲から目立つ原因になります。</p>
+            <p>もう1つの可能性としては、哺乳類の視覚の仕組みが原因として考えられます。哺乳類の多くは、赤色の濃淡を見るのに必要な細胞を持っていないため、トラにとってシカは緑色の背景に溶け込んで見え、シカから見たトラも同様です。哺乳類の多くは別の哺乳類を天敵としているため、相手の目に周囲と同じように見えているのであれば、体色を緑色に変化させる仕組みを持つ必要はないというわけです。</p>
+          </div>
+          <p class="continue"><a href="https://gigazine.net/news/20261208-green-mammal/" target="_blank" rel="noopener" lang="ja">続きを読む · GIGAZINE</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p10">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★☆☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">ルナ・アズール</span> <span class="chip" lang="ja">夜行特急</span> <span class="chip" lang="ja">JR東日本</span> <span class="chip" lang="ja">E657系</span> <span class="chip" lang="ja">観光列車</span>
+          </div>
+          <h2 lang="ja">品川駅と青森駅を結ぶ「新たな夜行特急」2027年4月から運行へ ついに実車登場！ 運行時刻や料金も明らかに</h2>
+          <p class="why">“Luna Azul”: JR East anunciou o novo expresso noturno entre Shinagawa e Aomori a partir de abril de 2027, com vagões E657 reformados, todos em cabines green, saindo às 20h48 e chegando às 9h28. O retorno dos trens noturnos no Japão.</p>
+          <div class="source">
+            <span lang="ja">乗りものニュース</span>
+            <a href="https://trafficnews.jp/post/735111" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>JR東日本は、夜行運転に対応する新たな特急列車「ルナ・アズール」の詳細を明らかにしました。</p>
+            <p>JR東日本は2026年12月8日、夜行運転に対応する新たな特急列車「ルナ・アズール」が、2027年4月16日から品川～青森間で運行を開始すると発表し、運行時刻や料金についても明らかにしました。</p>
+            <p>「ルナ・アズール」とは、スペイン語で「青い月」を意味します。新造の車両ではなく、常磐線特急「ひたち」「ときわ」で使用されているE657系を改造した車両となります。</p>
+            <p>全席グリーン指定席（個室）となるため、定員は現行の600人から125人に減少。1号車と10号車にはプレミアムグリーン、5号車にラウンジ・販売スペースが設定される予定です。</p>
+            <p>春季～秋季の夜に品川～青森を上越・羽越本線経由で週2往復、冬季は昼に品川～長野原草津口を週6往復で結びます。夜の運行では10両編成、昼の運行では4・8・9号車を外した7両編成となります。</p>
+            <p>青森行きは品川駅を20時48分に発車し、青森駅には翌9時28分に到着。品川行きは青森駅を16時9分に発車し、品川駅には翌6時58分に到着します。</p>
+            <p>……</p>
+            <p>JR東日本は、品川駅と長野原草津口駅を結ぶ昼の運行の詳細については決まり次第発表し、上記以外の運行ルートの追加も検討するとしています。</p>
+          </div>
+          <p class="continue"><a href="https://trafficnews.jp/post/735111" target="_blank" rel="noopener" lang="ja">続きを読む · 乗りものニュース</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p11">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">ローターセイル</span> <span class="chip" lang="ja">帆船</span> <span class="chip" lang="ja">エアバス</span> <span class="chip" lang="ja">メタノール燃料</span> <span class="chip" lang="ja">海運</span>
+          </div>
+          <h2 lang="ja">巨大な円筒形の“帆”6本で世界最大！ 飛行機部品を運ぶ「異形の輸送船」が完成 CO2排出一気に削減へ エアバス</h2>
+          <p class="why">O “Spirit of Toulouse”, navio Ro-Ro que leva peças da Airbus pelo Atlântico, tem 6 velas-rotor cilíndricas de 35 m e motor a metanol, com até 70% menos CO2. O maior navio do mundo em número de rotores.</p>
+          <div class="source">
+            <span lang="ja">乗りものニュース</span>
+            <a href="https://trafficnews.jp/post/734955" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>甲板に巨大なローターセイル（円筒帆）を6基も搭載した異形のRORO船が中国で誕生しました。中国船舶集団（CSSC）傘下の武昌船舶重工集団は2026年12月4日、フランス船社ルイ・ドレフュス・アルマトュア（LDA）が発注した新造RORO船「Spirit of Toulouse」を上海にて引き渡したと発表しました。</p>
+            <p>同船にはメタノール燃料を使用できるエンジンに加え、風力補助推進装置としてフィンランド企業ノルスパワー製のローターセイルを6基搭載。同船は風力推進装置を搭載した世界最大のRORO船であると共に、ローターセイルの数で世界最大の船となっています。</p>
+            <p>……</p>
+            <p>同船の大きな特長はローターセイルの6基採用だけでなく、メタノール燃料を採用したことです。環境に配慮した推進システムを採用したことで、ルイ・ドレフュスの従来船と比較してCO2（二酸化炭素）排出量を最大70％削減できます。</p>
+            <p>デッキに搭載されたノースパワーのローターセイルは高さ35m、直径5mで、船首、中央、船尾に2基ずつ計6基が設置されています。RORO船に6基のローターセイルを取り付けることは例がなく、建造を手掛けた武昌船舶のプロジェクトチームは、現場での作業開始前に専門家のレビューを経て役割を明確に定義し、この作業専用の施工計画を策定しました。</p>
+          </div>
+          <p class="continue"><a href="https://trafficnews.jp/post/734955" target="_blank" rel="noopener" lang="ja">続きを読む · 乗りものニュース</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p12">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★☆☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">近江鉄道</span> <span class="chip" lang="ja">赤電</span> <span class="chip" lang="ja">滋賀</span> <span class="chip" lang="ja">ローカル線</span> <span class="chip" lang="ja">復刻塗装</span>
+          </div>
+          <h2 lang="ja">「赤電」が復活！ 黄色い元西武電車が「滋賀のローカル私鉄」節目の年に変身＆デビューへ</h2>
+          <p class="why">Na ferrovia Ōmi (Shiga), um trem ex-Seibu amarelo ganhou a pintura “Akaden” (vermelho e bege) dos anos 1960–80, no 130º aniversário da empresa. Kansai local, nostalgia ferroviária.</p>
+          <div class="source">
+            <span lang="ja">乗りものニュース</span>
+            <a href="https://trafficnews.jp/post/734740" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>近江鉄道線で、「赤電」塗装を復刻した200形電車204編成の運行が始まります。</p>
+            <p>滋賀県の近江鉄道線管理機構と近江鉄道は2026年12月7日、200形電車の204編成を9日から運行すると発表しました。外観は「赤電」塗装を復刻します。</p>
+            <p>200形は、黄色だった西武鉄道の2000系電車を譲り受け、内外装や機器などを近江鉄道向けに改造した車両です。</p>
+            <p>このうち204編成は、204号＋1204号の2両編成。近江鉄道創立130周年と昭和100年の節目に合わせ、2025年11月に引退した近江鉄道800形822編成の「赤電」塗装が復刻されました。2026年8月に運行を開始した203編成のオレンジ単色塗装に続く、カラーリング復刻の第2弾です。近江鉄道の全線（本線・多賀線・八日市線）を走ります。</p>
+            <p>ちなみに近江鉄道の「赤電」は、かつて使用されていた赤とベージュの2色塗装をまとった車両の通称です。1960年代から1980年代にかけて、当時在籍していた車両のほぼすべてがこの赤電塗装でした。</p>
+            <p>過去には、近江鉄道創立120周年の2016年に、当時の近江鉄道800形電車822編成で赤電塗装が復刻されています。</p>
+          </div>
+          <p class="continue"><a href="https://trafficnews.jp/post/734740" target="_blank" rel="noopener" lang="ja">続きを読む · 乗りものニュース</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p13">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★☆☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">神戸</span> <span class="chip" lang="ja">三宮</span> <span class="chip" lang="ja">元町</span> <span class="chip" lang="ja">大綱引き</span> <span class="chip" lang="ja">神戸洋食</span>
+          </div>
+          <h2 lang="ja">雪辱の三宮チーム、生田筋にタペストリー設置　三宮と元町の境界決める綱引き勝利で</h2>
+          <p class="why">Kobe em três notas: Sannomiya x Motomachi decidem a fronteira no cabo de guerra anual; a exposição “語りつごう戦争” com fotos de crianças em uniforme militar; e os três ramos do yōshoku de Kobe (hotel, navio, rua). Leads curtos de assinante.</p>
+          <div class="source">
+            <span lang="ja">神戸新聞NEXT</span>
+            <a href="https://www.kobe-np.co.jp/news/kobe/202612/0021110400.shtml" target="_blank" rel="noopener">原文を開く ↗</a> · <a href="https://www.kobe-np.co.jp/news/kobe/202612/0021104600.shtml" target="_blank" rel="noopener" lang="ja">神戸新聞NEXT（語りつごう戦争展） ↗</a> · <a href="https://www.kobe-np.co.jp/news/economy/202612/0021113896.shtml" target="_blank" rel="noopener" lang="ja">神戸新聞NEXT（神戸洋食） ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>１０月に開かれた神戸の繁華街「三宮」と「元町」の境界線を決める「第２回神戸大綱引き大会」で三宮チームが勝利したことを受け、主催した神戸大綱引き実行委員会は４日、新たな境界線を示すタペストリーを生田筋に設置した。</p>
+            <p>大綱引き大会は１０月３日に開催された。昨年の第１回では元町チームが勝利し、境界線が約１００メートル東の京町筋になった。今年も三宮チームが負ければフラワーロードまで押し込まれる危機的局面だったが、３勝２敗の逆転勝利で意地を見せ、生田筋に戻した。</p>
+            <p>……</p>
+            <p>戦前・戦中の写真や資料などを集めた「兵庫の『語りつごう戦争』展」が、神戸市兵庫区永沢町４の妙法華院で開かれている。今年は「戦争と教育」をテーマに、軍服姿で七五三の記念撮影をする男児や、学徒動員を受けて工場で働く生徒たちの写真など約１５０点が並ぶ。９日まで。</p>
+            <p>……</p>
+            <p>エム・シーシー食品（神戸市東灘区）は、神戸の洋食文化をテーマにカレー、シチュー、ハヤシのレトルト３品を新たに商品化した。「ホテル」「船」「街」という三つの系譜に着目。地元の名店に監修を頼み、受け継がれている味を表現した。（谷口夏乃）</p>
+          </div>
+          <p class="continue"><a href="https://www.kobe-np.co.jp/news/kobe/202612/0021110400.shtml" target="_blank" rel="noopener" lang="ja">続きを読む · 神戸新聞NEXT</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p14">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">金澤翔子</span> <span class="chip" lang="ja">金澤泰子</span> <span class="chip" lang="ja">書道</span> <span class="chip" lang="ja">ダウン症</span> <span class="chip" lang="ja">母娘</span>
+          </div>
+          <h2 lang="ja">娘に書を教え、娘から生き方を学んだ　書家金澤翔子さんの母、泰子さんが娘と歩んだ41年</h2>
+          <p class="why">Kanazawa Yasuko, mãe da calígrafa Shōko (síndrome de Down), chegou a pensar em morrer com a filha; 41 anos depois dizia “que bom que Shōko nasceu com Down”. Shōko escreveu o título do taiga “Taira no Kiyomori”. Biografia comovente e vocabulário de vida e arte.</p>
+          <div class="source">
+            <span lang="ja">産経新聞</span>
+            <a href="https://www.sankei.com/article/20261206-DZUUUKW3TZCGHMBN4VOYHJUYME/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>書家、金澤翔子さん（41）の母で随筆家の金澤泰子さんが11月25日、82歳で亡くなった。幼い頃から娘に書道を教え、国内外で活躍する書家へと育てた泰子さんだが、かつては娘の障害を受け入れられず、「翔子と2人で死んでしまおうと思ったこともあります」と苦悩した。母娘で歩んだ歳月の中で人生観は一変した。「翔子がダウン症を持って生まれてきて本当に良かった」。生前のインタビューで、泰子さんは言い切った。</p>
+            <p>「この社会には存在してはいけない子供だと思っていました」</p>
+            <p>……</p>
+            <p>個展はメディアに取り上げられ話題を呼んだ。多くの来場者が翔子さんの書を見て涙を流した。爾来（じらい）、各地から書展や揮毫（きごう）の依頼が舞い込むようになった。伊勢神宮や東大寺などに作品を奉納し、NHK大河ドラマ「平清盛」の題字も手がけた。29年の上野の森美術館（東京）での個展には8日間で約4万人が来場した。</p>
+            <p>泰子さんの心境が変わるきっかけは、娘が書家として世に出る前にもあった。自宅で半年ほど般若心経を書いて過ごした翔子さんが、特別支援学級に移った初日の出来事だ。母親の心配をよそに、楽しそうに帰宅した娘の姿を見て、「苦しんでいたのは親の私だけだった」と気づいたという。</p>
+          </div>
+          <p class="continue"><a href="https://www.sankei.com/article/20261206-DZUUUKW3TZCGHMBN4VOYHJUYME/" target="_blank" rel="noopener" lang="ja">続きを読む · 産経新聞</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p15">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">CLAUDE.md</span> <span class="chip" lang="ja">AGENTS.md</span> <span class="chip" lang="ja">Claude Code</span> <span class="chip" lang="ja">指示ファイル</span> <span class="chip" lang="ja">論文</span>
+          </div>
+          <h2 lang="ja">CLAUDE.md と AGENTS.md の最新の書き方 ── 論文7本と Anthropic・OpenAI の公式文書から読む</h2>
+          <p class="why">Quando você adiciona IMPORTANT e MUST a cada erro, o CLAUDE.md vira um monstro. Sete artigos e documentos da Anthropic e OpenAI apontam o contrário: arquivos curtos (menos de 200 linhas), sem ênfase exagerada, e com o “porquê” de cada regra.</p>
+          <div class="source">
+            <span lang="ja">Zenn</span>
+            <a href="https://zenn.dev/singularity/articles/claude-md-agents-md-research" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>CLAUDE.mdを使い始めると、だんだん長くなっていきます。</p>
+            <p>AIが同じミスをしたら一行足す。それでも守らないので、行頭にIMPORTANTを付ける。まだ守らないので、MUSTやNEVERを大文字にする。気がつくと数百行になっていて、どこに何が書いてあるのか自分でも分からない。そんなCLAUDE.mdを抱えている人は多いのではないでしょうか。</p>
+            <p>ところが、今のAnthropicとOpenAIの公式文書を読むと、こうした書き方の多くは「もうやらなくてよい」側に入っています。2026年に入ってからは、指示ファイルが本当に効いているのかを実際に測った論文もいくつか出ました。</p>
+            <p>そこで、今の時点で何が分かっているのかを調べ直しました。根拠にしたのは次の資料だけです。ブログやまとめ記事は使っていません。</p>
+            <p>……</p>
+            <p>AnthropicのCLAUDE.mdの説明には、具体的な数字があります。1ファイル200行未満を目安にすること。長くなるほど文脈を消費し、指示が守られにくくなるからです。</p>
+            <p>OpenAIの書き方はもっと端的で、「曖昧な規則だらけの長いファイルより、短く正確なAGENTS.mdの方が役に立つ」とあります。</p>
+            <p>……</p>
+            <p>強調でAIを動かしていた頃の書き方が、今のモデルでは効きすぎてしまう。両社が同じことを言っています。</p>
+            <p>では、普通に書いても守られない行があったらどうするか。Anthropicの答えは二つです。ファイルが長すぎてその行が埋もれているなら、ファイルを短くする。その規則に例外がまったくないなら、文章ではなく設定で強制する（次の節で書きます）。どちらの場合も、強調を足すのは解決になりません。</p>
+            <p>もう一つ効くのが、理由を書くことです。Anthropicのプロンプトの書き方の指針に、分かりやすい例があります。</p>
+            <p>理由があると、AIはそこから一般化できます。規則に書かれていない似た場面でも、同じ判断をしてくれるようになります。</p>
+          </div>
+          <p class="continue"><a href="https://zenn.dev/singularity/articles/claude-md-agents-md-research" target="_blank" rel="noopener" lang="ja">続きを読む · Zenn</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p16">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">Claude Code</span> <span class="chip" lang="ja">ハンドオフ</span> <span class="chip" lang="ja">セッション</span> <span class="chip" lang="ja">フック</span> <span class="chip" lang="ja">AIエージェント</span>
+          </div>
+          <h2 lang="ja">昨日の私を、今日の Claude Code は覚えていない ── /handoff とフックで作る「申し送り」</h2>
+          <p class="why">“O Claude de ontem e o de hoje são pessoas diferentes.” Um comando /handoff e 20 linhas de hook montam uma “passagem de turno” (申し送り) entre sessões do Claude Code — o autor usou 27 vezes em dois meses. Prático para o seu fluxo.</p>
+          <div class="source">
+            <span lang="ja">Zenn</span>
+            <a href="https://zenn.dev/deepgroove_blog/articles/47cf4fce0e9fb2" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>朝、Claude Codeを開いて「続きをやろう」と打つ。</p>
+            <p>Claudeは丁寧に聞き返してくる。何の続きか。どのリポジトリか。何が終わっていて、何が残っているのか。</p>
+            <p>昨日の夕方まで一緒に作っていたのに、覚えていない。昨日のClaudeと今日のClaudeは、別人である。</p>
+            <p>この記事では、Claude Codeに何日もかかる開発を引き継がせる仕組みを紹介する。名前は申し送り。病院や工場の交代勤務で、前の当番が次の当番へ渡す、あれだ。</p>
+            <p>コマンド1枚と20行ほどのスクリプトは、そのまま使える形で載せる。置いたあとの手順も付けた。</p>
+            <p>私はこの2か月（10〜11月）だけで、 /handoffを27回使っている。</p>
+            <p>後半では、作りながら、使いながら入れた3つの工夫と、始める順番を書く。</p>
+            <p>以下、1本の会話を「セッション」と呼ぶ。内容は2026年12月時点のClaude Codeに基づく。</p>
+            <p>……</p>
+            <p>置き場所を決めてCLAUDE.mdに書き、そのあともClaudeとやり取りしながら少しずつ直して、今の形になった。情報の寿命で4つに分け、その入口に申し送りを1枚置く形だ。</p>
+            <p>申し送りは、次のセッションが最初に読む1枚だ。4つのどこを見ればよいかを指す入口になる。</p>
+            <p>……</p>
+            <p>地図をCLAUDE.mdに書いておく。どこに何を書くかをClaude自身に持たせると、毎回聞かれなくて済む。私は全プロジェクト共通の ~/.claude/CLAUDE.mdに書いている。プロジェクト直下のCLAUDE.mdでもよい。</p>
+          </div>
+          <p class="continue"><a href="https://zenn.dev/deepgroove_blog/articles/47cf4fce0e9fb2" target="_blank" rel="noopener" lang="ja">続きを読む · Zenn</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p17">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">A2UI</span> <span class="chip" lang="ja">AG-UI</span> <span class="chip" lang="ja">React</span> <span class="chip" lang="ja">AIエージェント</span> <span class="chip" lang="ja">フロントエンド</span>
+          </div>
+          <h2 lang="ja">A2UI × AG-UI で「エージェントが画面を返す」をモックで組み立ててみた</h2>
+          <p class="why">Um agente que “devolve uma tela”: A2UI descreve o formulário, AG-UI transporta estado e eventos, e o React monta tudo. Protótipo em 7 passos com um formulário de viagem, sem LLM conectado.</p>
+          <div class="source">
+            <span lang="ja">Zenn</span>
+            <a href="https://zenn.dev/aishift/articles/8a72fe2b666ab8" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>本記事では、A2UIとAG-UIを7ステップで組み立ててみました。LLMはまだつながず、決まったJSONを返すだけのモックのエージェントで、画面が届いて操作が戻るまでの流れを確かめています。題材は「出張申請フォーム」です。</p>
+            <p>エージェントの返事がテキストだけだと、「フォームに入力して送る」のような操作は難しいですよね。A2UIとAG-UIを組み合わせると、エージェントがその場に合った画面を出し、ユーザーの操作をまたエージェントに戻せます。</p>
+            <p>「エージェントが画面を返す」という発想が単純に面白そうだったのが一番の理由です。あわせて、自分の手で一度組み立てて仕組みを理解しておけば、担当しているプロダクトの機能として取り入れられるのでは？と考えました。まずはLLMをつながないモックで、どこまで動くのかを確かめてみることにしました。</p>
+            <p>ページを開くとエージェントがフォームを返し、送信すると申請ステータスがsubmittedになって完了画面に切り替わります。</p>
+            <p>……</p>
+            <p>画面はPOSTを1回送り、SSEで届いたイベントのうち状態はHttpAgentが、画面の設計図はMessageProcessorが受け取ります。</p>
+          </div>
+          <p class="continue"><a href="https://zenn.dev/aishift/articles/8a72fe2b666ab8" target="_blank" rel="noopener" lang="ja">続きを読む · Zenn</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p18">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">R指定</span> <span class="chip" lang="ja">ヴィジュアル系</span> <span class="chip" lang="ja">聖飢魔II</span> <span class="chip" lang="ja">ヘヴィメタル</span> <span class="chip" lang="ja">ロック</span>
+          </div>
+          <h2 lang="ja">【ライブレポート】R指定、ワンマンツアー＜-WAR-＞ファイナル「死にたいと言ってもいい。でも死ぬなよ」</h2>
+          <p class="why">R指定 fecha a turnê ＜-WAR-＞ na Zepp Shinjuku lotada; o vocalista Mamo aos fãs: “死ぬんじゃねーぞ” (“não morram, viu”). E Seikima-II compõe “押忍 -Os-” para o “Meka Honda” do Street Fighter 6 — volta aos games 40 anos depois.</p>
+          <div class="source">
+            <span lang="ja">BARKS</span>
+            <a href="https://barks.jp/news/1108505" target="_blank" rel="noopener">原文を開く ↗</a> · <a href="https://barks.jp/news/1109035" target="_blank" rel="noopener" lang="ja">BARKS（聖飢魔II） ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>戦いの終着点にして、新たな物語の始まりでもある夜だった──。2026年11月6日（金）、ヴィジュアル系バンド・R指定のワンマンツアー＜-WAR-＞ファイナル公演がZepp Shinjukuにて開催された。</p>
+            <p>……</p>
+            <p>「いよいよね、このツアーもここでフィナーレです。ほんとに一箇所でも集まってくれた皆さまに感謝しております。ありがとうございます。こんな長いツアーしたのは久々なんで、楽しかったよ。楽しかったし、ライブが終わっても次の日ライブがあるのってすごく素敵だなって。ライブが終わっても一週間経ったらまたライブ会場で会えるっていうのは、NO LIVE，NO LIFEといいますか。</p>
+            <p>……</p>
+            <p>聖飢魔IIが、対戦格闘ゲーム『ストリートファイター6』に登場するエドモンド本田の新コスチューム“メカ本田”のために、新曲「押忍 -Os-」を書き下ろしたことを発表した。</p>
+            <p>音楽を媒介に悪魔教を布教し、地球『実存界』を征服をした聖飢魔II。その勢力拡大はとどまることを知らず、魔暦前13（1986）年の「聖飢魔II悪魔の逆襲！」以来、40年ぶりに再びゲーム業界に進出することとなった。</p>
+            <p>……</p>
+            <p>本日（魔暦28(’26)年12月8日）、エドモンド本田「Outfit 4メカ本田」のショーケース映像も公開。映像内では、新曲「押忍 -Os-」とともに鋼鉄の肉体を手に入れたメカ本田の勇姿を楽しむことができる。さらに、魔暦28(’26)年12月17日には、新曲「押忍 -Os-」が各配信サイトにて発布される。</p>
+            <p>地球征服後もなお勢力拡大を続ける悪魔たち。次なる啓蒙先であるゲーム業界にて生み落とされた「押忍 -Os-」を、ぜひ体感していただきたい。</p>
+          </div>
+          <p class="continue"><a href="https://barks.jp/news/1108505" target="_blank" rel="noopener" lang="ja">続きを読む · BARKS</a></p>
+        </div>
+      </article>
+
+      <footer class="site">読解幕 · 2026-12-08 · ~46 min · <a href="/japanese-digest/history/" style="color:inherit">History</a> · deliton.github.io/japanese-digest</footer>
+    </main>
+  </div>
+</body>
+</html>
