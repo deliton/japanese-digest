@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>読解幕 · 2026-12-11 · Japanese Digest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@400;600;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #0a0a0a;
+      --bg-2: #121212;
+      --bg-card: #161616;
+      --ink: #f5f5f5;
+      --ink-dim: #a8a29a;
+      --ink-mute: #6b6560;
+      --shu: #c41e3a;
+      --shu-hot: #e11d48;
+      --shu-deep: #8b1228;
+      --gold: #d4a017;
+      --gold-soft: #c9a227;
+      --white: #fafafa;
+      --line: #2a2a2a;
+      --line-hot: rgba(196, 30, 58, 0.45);
+      --measure: 42rem;
+      --radius: 4px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .stage-bar {
+      height: 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--shu) 0 48px,
+        var(--white) 48px 56px,
+        #111 56px 64px,
+        var(--gold) 64px 72px,
+        #111 72px 88px
+      );
+    }
+
+    .wrap {
+      width: min(100% - 2rem, 74rem);
+      margin: 0 auto;
+      padding: 2rem 0 4.5rem;
+      display: grid;
+      grid-template-columns: 15.5rem 1fr;
+      gap: 2.75rem;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .wrap { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 1.25rem; }
+      .sidebar { position: static !important; }
+    }
+
+    .sidebar { position: sticky; top: 1.25rem; }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 0.55rem;
+      margin: 0 0 0.35rem;
+    }
+    .brand-mark {
+      font-family: "Shippori Mincho", "Noto Serif JP", serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      line-height: 1;
+    }
+    .brand-mark em {
+      font-style: normal;
+      color: var(--shu);
+    }
+    .brand-sub {
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .meta {
+      color: var(--ink-mute);
+      font-size: 0.8rem;
+      margin: 0 0 1.25rem;
+    }
+
+    .stat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.35rem;
+    }
+    .stat {
+      border: 1px solid var(--line);
+      background: var(--bg-2);
+      padding: 0.32rem 0.65rem;
+      font-size: 0.72rem;
+      color: var(--ink-dim);
+      border-radius: var(--radius);
+    }
+    .stat strong { color: var(--white); font-weight: 700; }
+    .stat.hot {
+      border-color: var(--shu);
+      color: var(--shu-hot);
+      background: rgba(196, 30, 58, 0.1);
+    }
+
+    .toc {
+      border: 1px solid var(--line);
+      background: var(--bg-2);
+      padding: 0.85rem 0.9rem 0.95rem;
+      border-radius: var(--radius);
+    }
+    .toc h2 {
+      margin: 0 0 0.65rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      font-weight: 800;
+    }
+    .toc ol { list-style: none; margin: 0; padding: 0; }
+    .toc li { margin: 0; }
+    .toc a {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: var(--ink-dim);
+      font-size: 0.82rem;
+      padding: 0.38rem 0.2rem;
+      border-bottom: 1px solid transparent;
+    }
+    .toc a:hover { color: var(--white); border-bottom-color: var(--line-hot); }
+    .toc .t-title { font-weight: 600; }
+    .toc .t-min { color: var(--gold); font-size: 0.72rem; font-weight: 700; flex-shrink: 0; }
+
+    .main { max-width: var(--measure); }
+
+    .digest-banner {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      background: #141014;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--shu);
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.78rem;
+      color: var(--ink-dim);
+      line-height: 1.55;
+    }
+    .digest-banner .tag {
+      flex-shrink: 0;
+      background: var(--shu);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      padding: 0.28rem 0.5rem;
+      border-radius: var(--radius);
+    }
+
+    .hero {
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 4.5rem;
+      height: 2px;
+      background: var(--shu);
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--shu-hot);
+      font-weight: 800;
+      margin-bottom: 0.85rem;
+    }
+    .kicker::before {
+      content: "◆";
+      font-size: 0.55rem;
+      color: var(--gold);
+    }
+    .hero h1 {
+      font-family: "Shippori Mincho", "Noto Serif JP", serif;
+      font-size: clamp(1.85rem, 4vw, 2.55rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0 0 0.75rem;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--ink-dim);
+      font-size: 0.98rem;
+      max-width: 36rem;
+    }
+
+    article.piece {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    article.piece::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--shu) 0%, var(--shu) 35%, var(--gold) 35%, var(--gold) 42%, transparent 42%);
+    }
+
+    .piece-inner { padding: 1.6rem 1.55rem 1.35rem; }
+
+    .piece-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.85rem;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      background: #111;
+      color: var(--ink-dim);
+      padding: 0.22rem 0.6rem;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border-radius: var(--radius);
+    }
+    .chip.interest {
+      border-color: var(--shu);
+      color: var(--shu-hot);
+      background: rgba(196, 30, 58, 0.12);
+    }
+    .chip.mins {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: transparent;
+    }
+
+    .piece h2 {
+      font-family: "Noto Serif JP", "Shippori Mincho", "Yu Mincho", serif;
+      font-size: 1.38rem;
+      font-weight: 700;
+      line-height: 1.5;
+      margin: 0 0 0.6rem;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+
+    .why {
+      margin: 0 0 1rem;
+      color: var(--ink-dim);
+      font-size: 0.9rem;
+      border-left: 2px solid var(--gold);
+      padding-left: 0.85rem;
+    }
+
+    .source {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.1rem;
+      font-size: 0.76rem;
+      color: var(--ink-mute);
+      margin-bottom: 1.25rem;
+    }
+    .source a {
+      color: var(--shu-hot);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .source a:hover { color: var(--gold); }
+
+    .ja {
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      font-size: 1.08rem;
+      line-height: 2;
+      letter-spacing: 0.03em;
+      color: #ebe7e1;
+    }
+    .ja p { margin: 0 0 1.15em; }
+    .ja p:last-child { margin-bottom: 0; }
+
+    .continue {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.86rem;
+    }
+    .continue a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border-bottom: 2px solid var(--shu);
+      padding-bottom: 0.1rem;
+    }
+    .continue a:hover {
+      color: var(--shu-hot);
+      border-bottom-color: var(--gold);
+    }
+
+    footer.site {
+      max-width: var(--measure);
+      margin-top: 1.75rem;
+      color: var(--ink-mute);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    footer.site::before {
+      content: "";
+      width: 1.25rem;
+      height: 2px;
+      background: var(--shu);
+    }
+
+  
+    .excerpt-label { font-size: 0.66rem; letter-spacing: 0.18em; color: var(--gold); font-weight: 800; margin: 0 0 0.6rem; }
+    .brand-sub a, .stat a { color: var(--gold); text-decoration: none; }
+    .toc .t-min { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <div class="stage-bar" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" lang="ja">読解<em>幕</em></span>
+      </div>
+      <p class="brand-sub">Kabuki Digest · <a href="/japanese-digest/history/">History</a></p>
+      <p class="meta">2026-12-11 · America/Sao_Paulo</p>
+      <div class="stat-row">
+        <span class="stat"><strong>47</strong> min</span>
+        <span class="stat"><strong>17</strong> pieces</span>
+        <span class="stat"><strong>~11,900</strong> 字</span>
+        <span class="stat"><a href="/japanese-digest/history/">History</a></span>
+      </div>
+
+      <nav class="toc" aria-label="Índice">
+        <h2 lang="ja">本日の演目</h2>
+        <ol>
+          <li>
+            <a href="#p1">
+              <span class="t-title" lang="ja">待てと言われたのに川を渡った――戸次川の惨敗と、長宗我部信親の死</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p2">
+              <span class="t-title" lang="ja">二人の皇子に愛された歌人？――額田王と「あかねさす」の本当の舞台</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p3">
+              <span class="t-title" lang="ja">怪僧か、忠臣か――悪名千年の道鏡と、称徳天皇の「謎の神託」</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p4">
+              <span class="t-title" lang="ja">亡き我が子に花嫁を――山形に今も残る「ムカサリ絵馬」</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p5">
+              <span class="t-title" lang="ja">偽書か、宝の山か――『武功夜話』が大河ドラマに残した影</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p6">
+              <span class="t-title" lang="ja">裏切りを重ねた王弟の最期――薔薇戦争、ジョージとマルムジー酒の伝説</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p7">
+              <span class="t-title" lang="ja">一家惨殺を生き延びた皇女？――アナスタシア伝説とラスプーチン</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p8">
+              <span class="t-title" lang="ja">AIはインダス文字を読めたのか――100万ドルの懸賞と、学者たちの異論</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p9">
+              <span class="t-title" lang="ja">砂漠の石の儀式場で焚かれた、7000年前の「世界最古のお香」</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p10">
+              <span class="t-title" lang="ja">50万年前の人類も「思い出の品」を持ち帰っていた？</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p11">
+              <span class="t-title" lang="ja">2800kmを歩かされた少年――インカの生贄カパコチャ、凍死ではなく「頭部への一撃」</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p12">
+              <span class="t-title" lang="ja">兵庫で人口が増えたのは明石と神戸の3区だけ――国勢調査が描く地図</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p13">
+              <span class="t-title" lang="ja">JR以外で初の「新快速」／さらば「泊まれる駅」――2027年3月ダイヤ改正の話題</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p14">
+              <span class="t-title" lang="ja">AGENTS.md・CLAUDE.md・SKILL.mdは何が違う？――「いつ読まれるか」で整理する</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p15">
+              <span class="t-title" lang="ja">1日350本のPRを人間はどうさばく？――@potetoさんのpstackを読む</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p16">
+              <span class="t-title" lang="ja">ホバーでプレビューを出すHTMLの新属性「interestfor」とReact AriaのPreviewTrigger</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p17">
+              <span class="t-title" lang="ja">coldrain、結成20周年へ「最適化」の夜／ELECTRIC CALLBOY×BABYMETAL「RATATATA」</span>
+              <span class="t-min">4′</span>
+            </a>
+          </li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <div class="digest-banner">
+        <span class="tag">TRIAGE</span>
+        <span>Destaque: Batalha de 戸次川 (BUSHOO), Nukata no Ōkimi, ムカサリ絵馬 e Clarence (草の実堂), Dōkyō (産経), 『武功夜話』 (Japaaan). Arqueologia: escrita do Indo e IA (NatGeo), incenso de 7.000 anos, menino inca e Anastásia (ナゾロジー), “lembrancinhas” de 500 mil anos (GIGAZINE). Hyōgo: censo (神戸新聞). Trens (乗りものニュース). Dev: AGENTS/CLAUDE/SKILL.md, pstack, interestfor (Zenn). Música: coldrain (BARKS) e ELECTRIC CALLBOY×BABYMETAL (激ロック). Pontos fracos: NatGeo e 産経 (道鏡) só com trecho aberto curto; Anastásia é artigo de junho, atemporal.</span>
+      </div>
+
+      <header class="hero">
+        <div class="kicker">Daily curated reading</div>
+        <h1 lang="ja">戸次川の惨敗、額田王と二人の皇子、道鏡の悪名、ムカサリ絵馬、『武功夜話』偽書論争、クラレンス公の最期、アナスタシア伝説、AIとインダス文字、7000年前のお香、50万年前の「思い出の品」、インカの少年、兵庫の人口地図、新快速と泊まれる駅、AGENTS.md/CLAUDE.md/SKILL.md、pstack、interestfor、coldrain／ELECTRIC CALLBOY×BABYMETAL</h1>
+        <p lang="ja">今日の幕開けは、秀吉の「待て」を破って川を渡り、長宗我部信親を失った戸次川の戦い。続いて、二人の皇子に愛されたと伝わる額田王、悪名千年の道鏡、亡き子に花嫁を描く山形のムカサリ絵馬、そして大河ドラマを彩った『武功夜話』の偽書論争。世界史では、兄王に処刑された薔薇戦争の王弟ジョージと、ロマノフ家のアナスタシア伝説。考古学は、AIによるインダス文字「解読」への異論、砂漠で見つかった7000年前のお香、50万年前の「思い出の品」、2800kmを歩いたインカの少年。兵庫からは国勢調査の人口地図、鉄道はJR以外初の新快速と「泊まれる駅」の廃止。AI・開発ではAGENTS.md・CLAUDE.md・SKILL.mdの違い、@potetoさんのpstack、HTMLのinterestfor。最後はcoldrainとELECTRIC CALLBOY×BABYMETAL。約47分の読解です。</p>
+      </header>
+
+      <article class="piece" id="p1">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">戸次川の戦い</span> <span class="chip" lang="ja">九州征伐</span> <span class="chip" lang="ja">仙石秀久</span> <span class="chip" lang="ja">長宗我部信親</span> <span class="chip" lang="ja">島津家久</span>
+          </div>
+          <h2 lang="ja">豊臣軍はなぜ戸次川の戦いで惨敗した？秀吉の命令が悪いのか</h2>
+          <p class="why">Dezembro de 1586: Hideyoshi manda a vanguarda de Shikoku segurar Bungo e esperar reforços — e Sengoku Hidehisa atravessa o rio 戸次川 mesmo assim. Shimazu Iehisa usa a velha isca de poucas tropas + emboscada, e morre Chōsokabe Nobuchika, herdeiro de Motochika. Uma batalha que reescreveu a sucessão de um clã.</p>
+          <div class="source">
+            <span lang="ja">BUSHOO!JAPAN（武将ジャパン）</span>
+            <a href="https://bushoojapan.com/bushoo/toyotomi/2026/12/11/223656" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>大河ドラマ『豊臣兄弟』ではナレーションだけで終わった九州征伐。</p>
+            <p>薩摩の島津家を屈服させた軍事遠征として知られますが、実はその緒戦、豊臣軍の先鋒隊がこっぴどく返り討ちにされていたのをご存知でしょうか？</p>
+            <p>天正十四年12月12日（1587年1月20日）戸次川の戦いです。</p>
+            <p>といっても敗れたのはあくまで四国勢であり、秀吉の本隊ではありません。</p>
+            <p>仙石秀久や長宗我部元親らの軍勢が島津家久を相手に完膚なきまでにボロ負けしてしまったのです。</p>
+            <p>豊臣秀吉がすでに関白となり、四国征伐も終えていた天正十四年（1586年）冬。</p>
+            <p>薩摩の島津四兄弟が破竹の勢いで北進を続け、特に大友家は瀕死の状態となっていたのです。</p>
+            <p>そこで大友宗麟は豊臣政権に助けを求め、秀吉もまたこれに応じ、天正十三年（1585年）10月には島津へ停戦を命じ、翌年には九州の国分け案を示していました。</p>
+            <p>しかし、実力で九州を席巻する島津勢が受け入れるわけもありません。</p>
+            <p>配下の仙石秀久や、長宗我部元親・信親父子ら四国勢を先手として送り、彼らと相談して動くことを同年7月、宗麟の子・大友義統に伝えています。</p>
+            <p>……</p>
+            <p>しかし、彼らへの指示は援軍を待って守りを固めることで、島津勢との決戦ではありません。</p>
+            <p>その方針から外れて味方を救援すべく、川を渡ったのはあくまで仙石秀久の判断であり、実際、待ち構えていた島津家久の迎撃によって大敗しております。</p>
+            <p>秀吉が仙石一人を領地没収にまで罰したのは、責任を明確に線引きするためとも言えるでしょう。</p>
+            <p>元親にとって、長宗我部信親はかけがえのない嫡男でした。</p>
+            <p>研究者の津野倫明氏は著書『長宗我部元親と四国』の中で、信親が長宗我部の家督を継ぐ予定であり、父と共に政治・外交にあたっていたと指摘しています。</p>
+            <p>秀吉が、仙石と信親の二人に宛てた手紙からも、信親を次の当主として扱っていたことがうかがえます。</p>
+            <p>長宗我部家は跡継ぎを一から決め直す必要に迫られ、その後継者選びは家中に波乱を呼び、最終的に四男の盛親が選ばれることになります。</p>
+            <p>戸次川の一日は、合戦の勝敗だけでなく、一つの大名家の跡継ぎまで書き換えてしまったのでした。</p>
+          </div>
+          <p class="continue"><a href="https://bushoojapan.com/bushoo/toyotomi/2026/12/11/223656" target="_blank" rel="noopener" lang="ja">続きを読む · BUSHOO!JAPAN（武将ジャパン）</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p2">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">額田王</span> <span class="chip" lang="ja">万葉集</span> <span class="chip" lang="ja">天智天皇</span> <span class="chip" lang="ja">天武天皇</span> <span class="chip" lang="ja">飛鳥時代</span>
+          </div>
+          <h2 lang="ja">二人の天皇が一人の女性を奪い合った？ 万葉集の名歌から読み解く額田王</h2>
+          <p class="why">Nukata no Ōkimi, a poeta “disputada” pelos irmãos Naka no Ōe (Tenji) e Ōama (Tenmu)? O texto lê 「あかねさす」 e 「紫草の」 e mostra que o triângulo amoroso pode ter sido um jogo de banquete — e que ela foi, antes de tudo, a voz poética da corte de Asuka.</p>
+          <div class="source">
+            <span lang="ja">草の実堂</span>
+            <a href="https://kusanomido.com/study/history/japan/asuka/137595/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>世界遺産「飛鳥・藤原の宮都」が注目を集めるなか、古代の宮廷文化を彩った女性歌人・額田王（ぬかたのおおきみ）に目を向けてみたい。</p>
+            <p>飛鳥時代後期を代表する二人の貴公子、中大兄皇子（なかのおおえのみこ）と大海人皇子（おおあまのみこ）に愛されたと伝えられる額田王だが、その実像は恋愛物語だけでは語り尽くせない。</p>
+            <p>彼女は天皇や皇族の思いを歌に託し、宮廷の重要な場面で活躍した、日本最初期の宮廷歌人の一人と考えられている。</p>
+            <p>生没年は明らかではないが『万葉集』に残された歌から、斉明天皇の時代から持統天皇の時代にかけて活動したと考えられている。</p>
+            <p>額田王の出自について、『日本書紀』の天武天皇紀には、即位前の天武天皇（大海人皇子）が鏡王（かがみのおおきみ）の娘である額田姫王を娶り、十市皇女（とおちのひめみこ）をもうけたと記されている。</p>
+            <p>この額田姫王が額田王のことであり、二人の間に生まれた十市皇女は、後に天智天皇の子・大友皇子（弘文天皇）の妃となった。</p>
+            <p>……</p>
+            <p>額田王を語るうえで欠かせないのが、中大兄皇子（後の天智天皇）と大海人皇子（後の天武天皇）兄弟との関係である。</p>
+            <p>大海人皇子との間に十市皇女をもうけた額田王は、その後、大海人皇子と別れ、兄の中大兄皇子の妻になったといわれてきた。</p>
+            <p>こうした三角関係を想像させるのが、中大兄皇子が天智天皇として即位した668年（天智天皇7年）5月5日、近江の蒲生野（がもうの）で行われた遊猟の折に交わされた有名な贈答歌である。</p>
+            <p>「あかねさす　紫野行き　標野行き　野守は見ずや　君が袖振る」『万葉集』巻一・二〇</p>
+            <p>……</p>
+            <p>いずれにせよ額田王は、宮廷の宴席で皇族を相手に、機知に富んだ歌を披露する優れた歌人であったと言えるだろう。</p>
+          </div>
+          <p class="continue"><a href="https://kusanomido.com/study/history/japan/asuka/137595/" target="_blank" rel="noopener" lang="ja">続きを読む · 草の実堂</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p3">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">道鏡</span> <span class="chip" lang="ja">称徳天皇</span> <span class="chip" lang="ja">宇佐八幡宮神託事件</span> <span class="chip" lang="ja">奈良時代</span> <span class="chip" lang="ja">八尾</span>
+          </div>
+          <h2 lang="ja">悪名千年の道鏡　女帝の寵愛を一身に浴びたが…謎多い神託</h2>
+          <p class="why">Dōkyō, o monge “devasso” que teria seduzido a imperatriz Shōtoku e cobiçado o trono — um dos 日本三悪人. O Sankei revisita o mito: de Sakaguchi Ango à mangaká Satonaka Machiko, que o desenhou como um monge sincero. (Trecho curto; o resto é para assinantes.)</p>
+          <div class="source">
+            <span lang="ja">産経新聞</span>
+            <a href="https://www.sankei.com/article/20261211-MHLBAGFREFLB5FK7TICEUP3TEU/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>怪僧、妖僧、悪僧、淫僧、色僧―。幾重にもレッテルを貼られ、平将門や足利尊氏と並んで「日本三悪人」の一角と称される。挙げ句の果てには、ロシア帝国末期に宮廷を揺るがした〝正真正銘の怪僧〟ラスプーチンに重ねられることさえある。奈良時代を生きた僧、道鏡だ。「女帝に取り入った野心家」というイメージは、千年もの間、彼につきまとっている。</p>
+            <p>「道鏡と称徳天皇のラブロマンスを描こうと思ったとき、母に『頼むからやめて、そんなやらしい話を描くなんて、恥ずかしくて親戚にも近所にも顔向けできない』って言われました」</p>
+            <p>平成30年、大阪府八尾市の「由義（ゆげ）寺跡」が国史跡に指定された記念のシンポジウムで、漫画家の里中満智子さんはこんな話を披露している。</p>
+            <p>戦前、皇位を狙った人物として悪名を馳せた道鏡を、里中さんは『女帝の手記』全5巻（平成4年、読売新聞社）で、素直で愚直に仏道に精進する人物として描いた。この作品は奈良時代に、史上初めて女性で皇太子となり、孝謙天皇、そして重祚（退位した天皇が再び皇位につく）して称徳天皇となった女帝を軸にしたもので、最終巻では道鏡と称徳天皇の純粋な恋物語が展開されている。</p>
+            <p>道鏡は現在の八尾市周辺に、700年初頭に生まれたとされる。作家の坂口安吾は『道鏡』（昭和22年、「改造」誌）という作品で皇胤説（天智天皇の孫で、志貴皇子の子）を唱えている。</p>
+          </div>
+          <p class="continue"><a href="https://www.sankei.com/article/20261211-MHLBAGFREFLB5FK7TICEUP3TEU/" target="_blank" rel="noopener" lang="ja">続きを読む · 産経新聞</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p4">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">ムカサリ絵馬</span> <span class="chip" lang="ja">冥婚</span> <span class="chip" lang="ja">山形</span> <span class="chip" lang="ja">民俗</span> <span class="chip" lang="ja">供養</span>
+          </div>
+          <h2 lang="ja">亡くなった我が子に結婚式を挙げさせたい… 山形に今も伝わる「ムカサリ絵馬」</h2>
+          <p class="why">Em Yamagata, pais que perderam filhos solteiros encomendam um ema com o casamento que nunca aconteceu — o noivo ou a noiva é imaginário. O ムカサリ絵馬, um raro 冥婚 japonês, ainda é oferecido hoje. Folclore tocante e muito vocabulário útil de luto e família.</p>
+          <div class="source">
+            <span lang="ja">草の実堂</span>
+            <a href="https://kusanomido.com/study/history/japan/137683/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>結婚を希望せず「選択的シングル」として生きる人々もいる昨今、「結婚して所帯を持ってこそ一人前」という考え方は時代遅れのものとなりつつある。</p>
+            <p>しかし、生き方の多様性が尊重される世の中になったとて「できれば結婚して幸福な家庭を築いてほしい」と願う親心が、この世から絶えることはない。</p>
+            <p>山形県内の寺院に伝わる、我が子の結婚式の情景を描いて奉納する「ムカサリ絵馬」は、我が子の幸福を願う親心から生まれた風習であると考えられている。</p>
+            <p>ただし「ムカサリ絵馬」は現世での縁結びを願う絵馬ではない。描かれる新郎新婦の片方は架空の人物であり、主役であるもう片方は、結婚することなく亡くなってしまった人なのだ。</p>
+            <p>日本では珍しい「冥婚（めいこん）」の一種とされるこの風習は、いつの時代、何をきっかけにして始まり、現代まで続いているのだろうか。</p>
+            <p>……</p>
+            <p>結婚や結婚相手に対する価値観が昭和の時代から大きく変わった現代では、婚礼衣装や髪型など、絵馬に描かれる婚礼の情景にも時代ごとの変化が表れている。</p>
+            <p>だが価値観が多様化し、世間的に結婚自体が幸福な人生の条件ではなくなりつつある今でも、ムカサリ絵馬は奉納され続けている。</p>
+            <p>かけがえのない我が子を育みながら過ごした日々の喜怒哀楽や、結婚生活が自らの人生にもたらした豊かな色彩を、我が子にも経験してほしかったと願う親もいる。</p>
+            <p>ムカサリ絵馬は、人生における多くの喜びを十分に経験しないまま、早くに亡くなってしまった我が子の運命を哀れみ悲しみ続ける、親たちの心を慰める役目も担っているのだ。</p>
+            <p>たとえ先立たれてしまったとしても、我が子の幸福を願い、幸せな将来に向かって歩んでほしいと思う親心がこの世にあり続ける限り、ムカサリ絵馬の奉納はこれからも続いていくだろう。</p>
+          </div>
+          <p class="continue"><a href="https://kusanomido.com/study/history/japan/137683/" target="_blank" rel="noopener" lang="ja">続きを読む · 草の実堂</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p5">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">武功夜話</span> <span class="chip" lang="ja">偽書</span> <span class="chip" lang="ja">豊臣秀長</span> <span class="chip" lang="ja">墨俣一夜城</span> <span class="chip" lang="ja">史料批判</span>
+          </div>
+          <h2 lang="ja">“偽書”と疑われつつ愛される史料『武功夜話』</h2>
+          <p class="why">O 『武功夜話』 deu ao Taiga 「豊臣兄弟！」 muitos de seus detalhes humanos (Hachisuka, Maeno, o castelo de uma noite de Sunomata). Só que o documento, que só veio a público no século XX, é suspeito de ser uma falsificação. Bom debate sobre crítica de fontes: por que historiadores o rejeitam — e por que alguns o defendem.</p>
+          <div class="source">
+            <span lang="ja">Japaaan（ジャパーン）</span>
+            <a href="https://mag.japaaan.com/archives/298223" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>そして振り返ってみると、このドラマは豊臣秀吉と秀長の兄弟だけでなく、登場する人物たちも実に人間味にあふれていたように感じられます。</p>
+            <p>ただ、主人公の秀長をはじめ、戦国時代の人物たちには史料が少なく、その実像がはっきりしない人も少なくありません。となれば、ドラマや映画として成立させるために、ある程度のフィクションを盛り込むのは仕方のないことでしょう。</p>
+            <p>そうしたなか、『豊臣兄弟！』の登場人物や出来事には、『武功夜話』に描かれた内容を思わせる要素があるとの指摘も見られました。</p>
+            <p>その人物とは、秀吉は秀長はもとより、その宿老である蜂須賀正勝や前野長康であり、出来事とは墨俣城の築城などです。</p>
+            <p>……</p>
+            <p>このほかにも、同書を参考にした小説やドラマ、映画も少なくありません。しかし、『武功夜話』をめぐっては偽書ではないかとの説が唱えられ、現在も肯定的に評価する人々と否定的に見る人々との間で議論が続いています。</p>
+            <p>武功夜話を参考に男の一生を書いた遠藤周作（Wikipedia）</p>
+            <p>では、『武功夜話』とはどのような書物なのでしょうか。</p>
+            <p>歴史ファン、なかでも戦国ファンなら重々承知という人も多いでしょう。そこで、ここでは簡単なおさらいにとどめたいと思います。</p>
+            <p>……</p>
+            <p>つまり、『武功夜話』に書かれた内容を、そのまま戦国時代の史実として受け入れることは難しいというわけです。</p>
+            <p>このように、同書をめぐっては、発見から70年弱が経過した現在も、肯定派と否定派の間で議論が続いているのです。</p>
+            <p>……</p>
+            <p>しかし、これらの史料にも、登場人物の細かな感情や日常生活にまで踏み込んだ記述は決して多くありません。</p>
+            <p>その点、『武功夜話』には、読者を戦国時代にタイムスリップさせるような臨場感があります。</p>
+            <p>……</p>
+            <p>そして、『武功夜話』に描かれた世界が反映されたことで、『豊臣兄弟！』の登場人物たちも、より生き生きと人間味を帯びた人物として感じられたのかもしれません。</p>
+            <p>史実は史実、そしてフィクションはフィクションであることを意識すること。</p>
+            <p>『豊臣兄弟！』が従来の戦国ドラマとは異なる感動を視聴者に与えたのは、このような理由であったと考えるのです。</p>
+          </div>
+          <p class="continue"><a href="https://mag.japaaan.com/archives/298223" target="_blank" rel="noopener" lang="ja">続きを読む · Japaaan（ジャパーン）</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p6">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">薔薇戦争</span> <span class="chip" lang="ja">エドワード4世</span> <span class="chip" lang="ja">クラレンス公ジョージ</span> <span class="chip" lang="ja">リチャード3世</span> <span class="chip" lang="ja">ロンドン塔</span>
+          </div>
+          <h2 lang="ja">『薔薇戦争の暗部』なぜ国王は実の弟を処刑したのか？</h2>
+          <p class="why">George, duque de Clarence: traiu o irmão Eduardo IV, voltou, escondeu a cunhada vestida de criada para não dividir herança, ficou paranoico após a morte da esposa — e foi executado na Torre de Londres em 1478, segundo a lenda afogado num barril de vinho Malmsey.</p>
+          <div class="source">
+            <span lang="ja">草の実堂</span>
+            <a href="https://kusanomido.com/study/history/western/131130/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>15世紀のイングランドでは、国王の座を巡って親族同士が激しい争いを繰り広げていました。</p>
+            <p>赤バラを掲げるランカスター家と、白バラを掲げるヨーク家による「薔薇戦争」です。</p>
+            <p>その争いの中で1461年、ヨーク家のエドワード4世が王位を獲得しました。</p>
+            <p>今回の主人公ジョージ・プランタジネットはエドワード4世の弟であり、後に国王となるリチャード3世の兄でもありました。</p>
+            <p>しかしジョージは気まぐれで猜疑心が強く、一族の団結よりも自身の利益や保身を優先する激しい気性の持ち主でした。</p>
+            <p>兄の国王エドワード4世と弟リチャードの間で、ジョージは自らの領地と権力を広げようと立ち回ります。</p>
+            <p>……</p>
+            <p>妻の死を境に噴き出した疑念と怒りは、やがて兄である国王そのものへの敵意へと変わっていったのです。</p>
+            <p>もはや弟を放置できないと判断したエドワード4世は、1478年1月に議会を召集し、ついにジョージを国家反逆罪で正式に告発しました。</p>
+            <p>異例だったのは、実の兄である国王自身が弟を追及したことです。</p>
+            <p>国王はこれまでの反乱や王権への挑戦、従者たちを通じた不穏な動きなどを次々と問題にします。ジョージも自ら反論しましたが、最終的に議会は彼を有罪とし、私権剥奪と死刑を認めました。</p>
+            <p>そして1478年2月18日、ジョージはロンドン塔の内部で処刑されました。</p>
+            <p>具体的な処刑方法は不明ですが『クロイランド年代記』によれば、王族であるジョージに公開処刑の屈辱を与えることは避けられ、人目につかない塔の内部で秘密裏に執行されたといいます。</p>
+            <p>……</p>
+            <p>ジョージの死によってエドワード4世に対抗し得る有力者はさらに減り、王の権力は以前にも増して強固なものとなっていきます。</p>
+            <p>しかし、ジョージの死によって王位をめぐる争いが終わったわけではありません。</p>
+            <p>ジョージの息子エドワードは後にヘンリー7世によって処刑され、娘マーガレットもまた、ヘンリー8世の治世に処刑されました。</p>
+            <p>王位継承の可能性を秘めたジョージの血筋は、テューダー朝が成立した後も、歴代の国王にとって無視できない存在であり続けたのです。</p>
+          </div>
+          <p class="continue"><a href="https://kusanomido.com/study/history/western/131130/" target="_blank" rel="noopener" lang="ja">続きを読む · 草の実堂</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p7">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">アナスタシア</span> <span class="chip" lang="ja">ロマノフ朝</span> <span class="chip" lang="ja">ラスプーチン</span> <span class="chip" lang="ja">ロシア革命</span> <span class="chip" lang="ja">血友病</span>
+          </div>
+          <h2 lang="ja">一家惨殺を生き延びた皇女？「アナスタシア伝説」の真相</h2>
+          <p class="why">A grã-duquesa Anastásia teria escapado do fuzilamento dos Romanov? Antes da lenda, o pano de fundo: a hemofilia do herdeiro Alexei, Rasputin e o colapso de uma dinastia de 300 anos (ナゾロジー, artigo de 2026 mas atemporal).</p>
+          <div class="source">
+            <span lang="ja">ナゾロジー</span>
+            <a href="https://nazology.kusuguru.co.jp/archives/196953" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>1613年から1917年まで、およそ300年にわたりロシアに君臨した「ロマノフ王朝」。</p>
+            <p>1918年、ロシア最後の皇帝となるニコライ2世は、革命軍により監禁され、一家もろとも暗い地下室で惨殺されたのです。</p>
+            <p>しかし、その中で奇妙な噂が人々の間に広まることになります。</p>
+            <p>「一家の第4皇女にして、末娘のアナスタシアだけは惨殺を免れ、今もどこかで生き延びている」というのです。</p>
+            <p>この噂はやがて、アナスタシアを名乗る謎の女性の登場という一大騒動にまで発展し、今なお語り継がれる歴史ミステリーとして記憶されています。</p>
+            <p>……</p>
+            <p>しかし、この家族には外からは見えにくい大きな不安がありました。</p>
+            <p>それが、唯一の男子である皇太子アレクセイの血友病です。</p>
+            <p>血友病とは、傷口から出血が止まりにくくなる病気です。</p>
+            <p>小さなけがや内出血でも命に関わることがあり、皇位継承者であるアレクセイにとっては極めて深刻な問題でした。</p>
+            <p>母アレクサンドラは、息子を救いたい一心で、祈祷や宗教的な力にもすがるようになります。</p>
+            <p>……</p>
+            <p>ロマノフ家は、それ以前からすでに揺らぎ始めていた帝政ロシアの中で、ますます国民の不信を深めていったのです。</p>
+            <p>……</p>
+            <p>1914年に第一次世界大戦が始まると、ロシアの状況は急速に悪化していきました。</p>
+            <p>戦場では多くの兵士が命を落とし、国内では物資不足と物価高騰が進みます。</p>
+            <p>人々の不満は、皇帝ニコライ2世とその家族に向けられました。</p>
+            <p>ドイツと戦争をしている最中に、ドイツと縁のある皇后が政治に影響力を持っているというだけで、疑念は膨らみました。</p>
+            <p>……</p>
+            <p>1613年に始まり、300年以上続いたロマノフ王朝は、ここで終焉を迎えたのです。</p>
+            <p>帝国の姫君として生まれた少女は、一夜にして「倒された王朝の娘」となったのです。</p>
+          </div>
+          <p class="continue"><a href="https://nazology.kusuguru.co.jp/archives/196953" target="_blank" rel="noopener" lang="ja">続きを読む · ナゾロジー</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p8">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">インダス文字</span> <span class="chip" lang="ja">未解読文字</span> <span class="chip" lang="ja">AI</span> <span class="chip" lang="ja">インダス文明</span> <span class="chip" lang="ja">ヘルクラネウム</span>
+          </div>
+          <h2 lang="ja">AIでインダス文字を「解読」、100万ドルの謎解きに異論百出</h2>
+          <p class="why">Um cientista de dados diz ter decifrado quase 2/3 das inscrições do Indo usando o Claude — há até um prêmio de US$ 1 milhão do governo de Tamil Nadu. A NatGeo explica por que os especialistas desconfiam. IA + arqueologia, bem na sua praia. (Trecho aberto curto.)</p>
+          <div class="source">
+            <span lang="ja">ナショナル ジオグラフィック日本版</span>
+            <a href="https://natgeo.nikkeibp.co.jp/atcl/news/26/120900676/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>手のひらに載るほどの小さい石の印章。1列の小さな記号の下に、1本角の動物が刻まれている。動物の装具は精巧で、石に刻まれて4000年ほどたった今もくっきりしているが、その上の文字は謎のままだ。</p>
+            <p>これらの記号は、最も偉大な古代文明の一つであるインダス文明のものだ。同文明では、現在のパキスタンとインド北西部を流れる河川に沿って、綿密に計画された都市が栄えた。</p>
+            <p>……</p>
+            <p>未解読の古代文字の中でも、特にインダス文字の解読は極めて大きな可能性を秘めている。2025年にはインドのタミルナドゥ州の首相が、考古学者たちを納得させる解読に成功した人に100万ドル（約1億6000万円）の賞金を与えると表明したほどだ。</p>
+            <p>11月25日（日本時間）、独立データサイエンティストのシヴァ・ラージ氏は、人工知能（AI）アシスタント「クロード（Claude）」を使ってインダス文字を解読したとX（旧ツイッター）に投稿した。氏と共同研究者の研究によって、「古代世界で最大の未解読文字」の碑文の3分の2近くを読めるようになったという。この主張はネット上で拡散されたが、根拠となる論文は査読前（プレプリント）の段階だ。</p>
+            <p>……</p>
+            <p>AIはかつて「読むことができない」とされたヘルクラネウムの巻物を解読し、最近では世界で最も難解な数学問題の一つを解いた可能性がある。そのAIが、長年謎に包まれてきたインダス文明を知る窓をついに開くのだろうか？　開くのだとしたら、その事実はインダス文字の解読に人生を捧げてきた研究者たちにとってどんな意味があるのだろうか？</p>
+          </div>
+          <p class="continue"><a href="https://natgeo.nikkeibp.co.jp/atcl/news/26/120900676/" target="_blank" rel="noopener" lang="ja">続きを読む · ナショナル ジオグラフィック日本版</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p9">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">お香</span> <span class="chip" lang="ja">ムスタティール</span> <span class="chip" lang="ja">アラビア半島</span> <span class="chip" lang="ja">新石器時代</span> <span class="chip" lang="ja">考古学</span>
+          </div>
+          <h2 lang="ja">砂漠の遺跡で7000年前の「世界最古のお香」を発見</h2>
+          <p class="why">Dentro de um 「ムスタティール」, monumento de pedra de 127 m no deserto árabe, arqueólogos acharam cinzas de resina de pistácia queimada em brasa baixa: o incenso mais antigo conhecido, ~7.000 anos, mil anos antes do recorde egípcio. Química de detetive.</p>
+          <div class="source">
+            <span lang="ja">ナゾロジー</span>
+            <a href="https://nazology.kusuguru.co.jp/archives/216677" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>アラビア半島北部の砂漠には、新石器時代の牧畜民が築いた巨大な石の建造物「ムスタティール」が残されています。</p>
+            <p>そこでは、ウシなど角のある動物の頭を供える、手の込んだ儀式が行われていました。</p>
+            <p>一方で古代の人々にとって、よい香りを放つ植物を手に入れ、使い、取り引きすることは大きな関心事でした。</p>
+            <p>この地ではやがて、乳香や没薬（もつやく）といった香りのよい樹脂を運ぶ有名な交易路「香の道」も生まれます。</p>
+            <p>ところが、人がいつからお香を焚くようになったのか、その始まりはよく分かっていませんでした。</p>
+            <p>……</p>
+            <p>ところが、熱で壊れていくはずの樹脂のもとの成分も、はっきり残っていました。</p>
+            <p>過去の実験では、こうした成分は温度が高いほど、熱する時間が長いほど減っていきます。</p>
+            <p>400℃まで熱すると、目印になる成分は1つも残りません。</p>
+            <p>研究チームは、樹脂が炎の中で燃料として燃やされたのではなかった可能性が高いとみています。</p>
+            <p>おき火の上やそのすぐそばで、低い温度でじんわりといぶし、香りの煙を立たせたと考えられるのです。</p>
+            <p>……</p>
+            <p>ただし、集めた樹脂そのものを焚いたのか、樹脂を多く含む枝などを焚いたのかは、まだ見分けられていません。</p>
+            <p>一緒に見つかった炭の年代は、紀元前4938〜4728年、今からおよそ6800〜7000年前でした。</p>
+            <p>これまで最古とされたお香は、エジプトのマアディで見つかった紀元前3900年ごろのものです。</p>
+            <p>砂漠の牧畜民が焚いたこのお香は、知られているお香の歴史を1000年以上さかのぼらせたのです。</p>
+          </div>
+          <p class="continue"><a href="https://nazology.kusuguru.co.jp/archives/216677" target="_blank" rel="noopener" lang="ja">続きを読む · ナゾロジー</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p10">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">旧石器時代</span> <span class="chip" lang="ja">ケセム洞窟</span> <span class="chip" lang="ja">石器</span> <span class="chip" lang="ja">記憶</span> <span class="chip" lang="ja">考古学</span>
+          </div>
+          <h2 lang="ja">50万年前の人類も思い出の品として「お土産」を集めていた可能性</h2>
+          <p class="why">Pedrinhas coloridas e ferramentas com fósseis guardadas sem uso: hominídeos de ~500 mil anos atrás talvez colecionassem “lembrancinhas” — e isso pode ter ajudado a evoluir a memória autobiográfica. Curto e curioso (GIGAZINE).</p>
+          <div class="source">
+            <span lang="ja">GIGAZINE</span>
+            <a href="https://gigazine.net/news/20261211-early-humans-collect-keepsakes/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>旅行先で購入したお土産や旅先で拾った貝殻など、思い出の詰まった品を手元に残している人は多いはず。イスラエルのテルアビブ大学やイギリスのオックスフォード大学の研究チームは、約50万年前の人類も思い出を残すために物を収集・保管していた可能性があり、こうした習慣が人間の記憶能力の進化にも影響を与えた可能性があるとする論文を発表しました。</p>
+            <p>……</p>
+            <p>研究チームによると、人類がこうした物の収集を始めたのは約50万年前にさかのぼる可能性があるとのこと。イスラエルにあるケセム洞窟では約40万年前から約20万年前にわたってさまざまな色の小石が集められていたことが分かっていますが、小石には道具として使われた形跡が見当たりませんでした。また、イスラエルのサフニン渓谷で発見された200点以上の石器のうち約10点は、石に含まれる化石や珍しい模様を残すように加工されていました。</p>
+            <p>……</p>
+            <p>研究チームは古い石器が道具としての価値に加えて、過去の出来事や訪れた場所を思い出すための「お土産」としての価値を持っていた可能性を指摘しています。人間には自分が過去に経験した出来事を思い出す「自伝的記憶」と呼ばれる能力が備わっています。思い出の品を見たり触ったりすることで記憶が呼び起こされるだけでなく、物の色や形、手触りといった情報が実際に経験した出来事と想像上の出来事を区別する手がかりにもなったと考えられています。</p>
+          </div>
+          <p class="continue"><a href="https://gigazine.net/news/20261211-early-humans-collect-keepsakes/" target="_blank" rel="noopener" lang="ja">続きを読む · GIGAZINE</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p11">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">インカ帝国</span> <span class="chip" lang="ja">カパコチャ</span> <span class="chip" lang="ja">ミイラ</span> <span class="chip" lang="ja">同位体分析</span> <span class="chip" lang="ja">CT</span>
+          </div>
+          <h2 lang="ja">インカのミイラ化少年、2800kmの巡礼のあと「頭部殴打」で神へ</h2>
+          <p class="why">A múmia do menino de El Plomo (Chile, 5.400 m) não morreu de frio: isótopos no cabelo mostram uma peregrinação de até 2.800 km em 9 meses, e a tomografia revela um golpe na testa. O ritual capacocha reconstruído como uma investigação forense.</p>
+          <div class="source">
+            <span lang="ja">ナゾロジー</span>
+            <a href="https://nazology.kusuguru.co.jp/archives/198042" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>1954年、チリ・アンデスの標高5400メートルを超える山中で、膝を抱えて眠るように座ったインカの少年のミイラが発見されました。</p>
+            <p>少年はわずか8～9歳で、長い間、極寒の山中で凍死したと考えられてきました。</p>
+            <p>しかし最新の分析から、少年は死亡前の約9カ月間に最大2800キロを移動し、最後は頭部に強い打撃を受けて神々へ捧げられた可能性が浮かび上がったのです。</p>
+            <p>この研究は、スペインのバレンシア大学（Universitat de València）などの国際研究チームによって行われ、2026年7月15日付で科学誌『Science Advances』に掲載されました。</p>
+            <p>インカ帝国では、選ばれた子どもや若者を聖なる山へ捧げる「カパコチャ」と呼ばれる国家儀礼が行われていました。</p>
+            <p>……</p>
+            <p>セロ・エスメラルダの少女も約5カ月、若い女性は約3カ月をかけ、それぞれ900～1200キロほど移動した可能性があります。</p>
+            <p>ただし、同位体分析は地図のように正確な道順を示すものではありません。</p>
+            <p>異なる食物や飲み水、乾燥度、標高の影響を受けた値が数カ月にわたって変化したことから、生態環境の異なる土地を継続的に移動したと判断されたのです。</p>
+            <p>旅の途中では、複数の個体でトウモロコシの摂取が増えた痕跡も確認されました。</p>
+            <p>さらに死亡前の最終段階には、異なる生活を送ってきた3人の同位体記録が近づいていました。</p>
+            <p>……</p>
+            <p>ただし、遺体は発見後の回収や解剖で大きく損傷しているため、2人の死因は現在も特定できていません。</p>
+            <p>少年の毛髪と頭蓋骨に刻まれた痕跡は、カパコチャが最後の犠牲だけでなく、長い巡礼と食事、死後の配置までが、人々と土地をインカ帝国の秩序へ組み込む儀礼だったことを物語っています。</p>
+          </div>
+          <p class="continue"><a href="https://nazology.kusuguru.co.jp/archives/198042" target="_blank" rel="noopener" lang="ja">続きを読む · ナゾロジー</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p12">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★☆☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">国勢調査</span> <span class="chip" lang="ja">明石市</span> <span class="chip" lang="ja">神戸市</span> <span class="chip" lang="ja">人口</span> <span class="chip" lang="ja">兵庫</span>
+          </div>
+          <h2 lang="ja">兵庫県内の人口増、明石市と神戸市の3区のみ　山間部は減少</h2>
+          <p class="why">Censo 2025: em Hyōgo só Akashi e três distritos de Kobe (Chūō, Hyōgo, Nada) cresceram; Kobe caiu abaixo de 1,5 milhão e Suma, Tarumi e Nishi encolhem. Útil para quem olha imóveis e a vida urbana na região.</p>
+          <div class="source">
+            <span lang="ja">神戸新聞NEXT</span>
+            <a href="https://www.kobe-np.co.jp/news/society/202612/0021124301.shtml" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>総務省が発表した２０２５年の国勢調査で、兵庫県内４９市区町のうち、前回の２０年調査から人口が増えたのは明石市と神戸市の３区にとどまった。前々回の１５年は１１市区町、２０年は８市区町で人口が伸びたが、２５年は阪神間などの都市部でも人口減に転じる自治体が増えた。この３回分の調査を基に、神戸新聞が人口増減率を地図で色分けすると、山間部を中心に減少幅が拡大している状況も浮き彫りになった。（久保田麻依子、若林幹夫）</p>
+            <p>国勢調査は５年に一度、人口や世帯構成を調べるために国が実施し、２５年の調査結果は今年９月末に確定値が公表された。兵庫県の総人口は５３１万７７９２人で、２０年調査から１４万７２１０人（２・７％）減少した。都道府県別の人口順位では７番目に多く、前回から変動はなかった。</p>
+            <p>神戸市は２５年調査で中央、兵庫、灘の３区で人口が増えたが、市全体では２％減の１４９万４９９７人と１５０万人を割り込み、ピーク時の１０年（１５４万４２００人）から徐々に減っている。郊外やニュータウンを抱える須磨区や垂水区、西区では減少幅が大きくなっており、人口の偏在が顕著になっている。</p>
+            <p>明石市は人口増が続き、２５年調査でも３０万６５８７人と１％の伸びをみせたが、前回の増加率（３・５％）からは鈍化した。</p>
+          </div>
+          <p class="continue"><a href="https://www.kobe-np.co.jp/news/society/202612/0021124301.shtml" target="_blank" rel="noopener" lang="ja">続きを読む · 神戸新聞NEXT</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p13">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★☆☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">新快速</span> <span class="chip" lang="ja">ハピラインふくい</span> <span class="chip" lang="ja">JR北海道</span> <span class="chip" lang="ja">比羅夫駅</span> <span class="chip" lang="ja">ダイヤ改正</span>
+          </div>
+          <h2 lang="ja">JR以外の鉄道路線で「新快速」誕生へ</h2>
+          <p class="why">Duas da revisão de horários de março/2027: a ハピラインふくい será a primeira ferrovia fora das JR com um “新快速”; e a JR Hokkaido vai fechar 5 estações, incluindo 比羅夫, a famosa estação onde dá para dormir no prédio.</p>
+          <div class="source">
+            <span lang="ja">乗りものニュース</span>
+            <a href="https://trafficnews.jp/post/736735" target="_blank" rel="noopener">原文を開く ↗</a> · <a href="https://trafficnews.jp/post/736640" target="_blank" rel="noopener" lang="ja">乗りものニュース（北海道の5駅廃止） ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>「ハピラインふくい」は、2027年3月13日に実施するダイヤ改正で、多客期に「新快速」を設定します。</p>
+            <p>福井県の敦賀駅から石川県の大聖寺駅までの84.3kmを運営する第三セクター鉄道「ハピラインふくい」は2026年12月11日、2027年3月13日に実施するダイヤ改正の概要を発表しました。その中で多客期に「新快速」列車を設定することを明らかにしました。</p>
+            <p>「新快速」という列車種別は現在、JR西日本とJR東海のみに存在します。</p>
+            <p>ハピラインふくいの「新快速」は、GWやお盆、年末年始、3連休などの多客期（計52日間）に、敦賀～福井間で上下各2本が設定される予定です。</p>
+            <p>所要時間は約37分で、普通列車から最大約16分短縮します。</p>
+            <p>……</p>
+            <p>JR北海道が2026年12月11日、「2027年3月ダイヤ改正」の内容を発表しました。ここでは管轄内の5つの駅を、廃止する方針が盛り込まれました。</p>
+            <p>函館線では森町の「赤井川駅」、八雲町の「山崎駅」、倶知安町の「比羅夫駅」が、室蘭線では岩見沢市の栗丘駅が、宗谷線では士別市の「瑞穂駅」が廃止されます。このほか4月より、釧網線の「美留和駅（弟子屈町）」、富良野線の「鹿討駅（中富良野町）」が自治体による維持管理へと移行されます。</p>
+            <p>なお比羅夫駅は、ここは駅舎が宿泊施設になっている「泊まれる閑散駅」として、鉄道ファンのあいだでは知られていました。</p>
+          </div>
+          <p class="continue"><a href="https://trafficnews.jp/post/736735" target="_blank" rel="noopener" lang="ja">続きを読む · 乗りものニュース</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p14">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">AGENTS.md</span> <span class="chip" lang="ja">CLAUDE.md</span> <span class="chip" lang="ja">SKILL.md</span> <span class="chip" lang="ja">Claude Code</span> <span class="chip" lang="ja">Codex</span>
+          </div>
+          <h2 lang="ja">AGENTS.md・CLAUDE.md・SKILL.md は何が違う？</h2>
+          <p class="why">AGENTS.md, CLAUDE.md e SKILL.md explicados pelo critério “quando é lido”: regras de sempre vs. manuais carregados só sob demanda (progressive disclosure). Direto para o seu dia a dia com Cursor/Claude Code e os .agents/skills do maestro-web.</p>
+          <div class="source">
+            <span lang="ja">Zenn</span>
+            <a href="https://zenn.dev/masafumi_ai/articles/00021-agents-claude-skill-md-diff" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>3つの違いは、「いつ読まれるか」で見ると分かりやすい。</p>
+            <p>……</p>
+            <p>AGENTS.mdの公式サイトは、AGENTS.mdを「エージェント向けのREADME」と説明している。人向けのREADMEとは別に、ビルド手順、テスト、決まりごとなど、コーディングエージェントがプロジェクトで作業するのに要る情報を置く場所だ。必須の項目はなく、普通のMarkdownで書く。</p>
+            <p>……</p>
+            <p>公式ドキュメントは、CLAUDE.md 1ファイルあたり200行未満を目安にしている。長くなるほど、読む量が増えて、指示が守られにくくなるためだ（同ページ）。</p>
+            <p>なお、公式ドキュメントは、CLAUDE.mdを「文脈として扱うもので、強制される設定ではない」とも書いている。書いておけば必ずそのとおりに動く、というものではない。</p>
+            <p>……</p>
+            <p>Agent Skillsの仕様は、スキルを「段階的に（progressively）」読む仕組みを説明している。</p>
+            <p>……</p>
+            <p>トークンは、AIが文章を扱うときの単位だ。毎回読まれるのは各スキルの名前と説明だけで、本文は使うときまで読まれない。</p>
+            <p>……</p>
+            <p>置き場所のフォルダ名がツールで違う点に注意したい。Claude Codeは .claude/skills/、Codexは .agents/skillsだ。</p>
+            <p>説明用の例を2つ置く。1つ目は、毎回読まれる決まりとして書くAGENTS.mdだ。</p>
+            <p>……</p>
+            <p>AGENTS.mdとCLAUDE.mdは、毎回読まれる「いつもの決まり」を書く場所だ。SKILL.mdは、使うときだけ本文が読まれる「手順書」で、最初は名前と説明だけが一覧に入る。毎回チャットに貼っている説明があれば、それが「どの作業でも守ってほしい決まり」か「その作業のときだけ要る手順」かを分けて、置き場所を決めてみてほしい。</p>
+            <p>依頼の前に貼る3行をAGENTS.mdに育てる話は、Cursorに『全部やって』と頼む前にコピペする3行に書いた。</p>
+          </div>
+          <p class="continue"><a href="https://zenn.dev/masafumi_ai/articles/00021-agents-claude-skill-md-diff" target="_blank" rel="noopener" lang="ja">続きを読む · Zenn</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p15">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">pstack</span> <span class="chip" lang="ja">Cursor</span> <span class="chip" lang="ja">AIエージェント</span> <span class="chip" lang="ja">PR運用</span> <span class="chip" lang="ja">Linear</span>
+          </div>
+          <h2 lang="ja">@potetoさんは1日350本のPRをどう管理しているのか</h2>
+          <p class="why">Como o @poteto (Lauren Tan) lida com centenas de PRs por dia: a unidade é “uma verificação”, e um bot (Benny) escreve as issues. Análise do pstack com pontos práticos sobre handoff entre sessões.</p>
+          <div class="source">
+            <span lang="ja">Zenn</span>
+            <a href="https://zenn.dev/khayashida/articles/pstack-issue-management" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>シリーズ「@potetoさんのpstack深掘り研究」 @potetoさん（Lauren Tan）のpstackを、1回1テーマで深掘りしています。</p>
+            <p>前回、 @potetoさんの自律型エージェント「pstack」解説：poteto-modeとstacked PRで細かいPRを安全に回すという記事を書きました。pstackがGitをどう管理しているかを説明した記事で、思っていた以上に多くの方に読んでいただきました。ありがとうございます。</p>
+            <p>その記事で私が自分でも疑問に思っていた点の答えは、「1 Issue = 1 PR」ではなく、人間が確認できる単位（検証できる1つの変更）が1 PRになる、というものでした。</p>
+            <p>では、PRがそこまで細かくなったとき、人間は課題をどう管理しているのでしょうか。</p>
+            <p>……</p>
+            <p>本人のX記事によると、バグは次のように流れます。</p>
+            <p>公式pstackに入っているBennyの設定とスキルを読むと、チケットを作る条件が厳しいことが分かります。</p>
+            <p>……</p>
+            <p>長い作業では、show-me-your-workスキルが1判断1行のTSVを残します。既定ではコミットしません。</p>
+            <p>セッションを引き継ぐときは、Issueを読み直すのではなく、ブランチ・git log・git diff・開いているtodo・判断ログから状態を組み立て直します。</p>
+            <p>……</p>
+            <p>公式のBennyは、追加後ほとんど更新されていません（コミット2回）。移植したら、止めたまま無害なテスト報告を流し、自分の環境で動くことを確かめてから有効にしてください。</p>
+          </div>
+          <p class="continue"><a href="https://zenn.dev/khayashida/articles/pstack-issue-management" target="_blank" rel="noopener" lang="ja">続きを読む · Zenn</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p16">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">interestfor</span> <span class="chip" lang="ja">React Aria</span> <span class="chip" lang="ja">アクセシビリティ</span> <span class="chip" lang="ja">ポップオーバー</span> <span class="chip" lang="ja">HTML</span>
+          </div>
+          <h2 lang="ja">HTMLのinterestfor属性とReact AriaのPreviewTriggerにみるアクセシビリティ</h2>
+          <p class="why">O novo atributo HTML interestfor (popover ao “demonstrar interesse” com hover/foco/toque longo) e o PreviewTrigger do React Aria, com olhar de acessibilidade: o que o leitor de tela anuncia, como o Tab se comporta.</p>
+          <div class="source">
+            <span lang="ja">Zenn</span>
+            <a href="https://zenn.dev/newt_st21/articles/interestfor-previewtrigger" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>この記事は、アクセシビリティAdvent Calendar 2026の8日目の記事です。</p>
+            <p>リンクにマウスカーソルを乗せると、リンク先の概要やユーザーのプロフィールが小さなカードで表示されるUIがあります。GitHubのユーザー名やWikipediaの記事内リンクで見かけるものです。</p>
+            <p>……</p>
+            <p>interestforは、リンクやボタンに対して利用者が「関心を示した」ときに、別の要素で何かを起こすための属性です。</p>
+            <p>この例に枠線などのスタイルを足してChromeでリンクにホバーすると、下の画像のようにポップオーバーが表示されます。</p>
+            <p>……</p>
+            <p>キーボードでは、フォーカスが関心を示す操作になります。次の画像は、見出しとボタンを含むポップオーバーを持つリンクにTabキーでフォーカスしたところです。</p>
+            <p>Tabキーでリンクにフォーカスするとポップオーバーが開く</p>
+            <p>……</p>
+            <p>このとき、Chromeのアクセシビリティツリーではポップオーバーがtooltipとして現れ、リンクにはaria-expandedにあたる展開状態が付いていました。文字だけのポップオーバーと違い、中身はリンクの説明にはなりません。中身を読むには、もう一度Tabキーを押してポップオーバーの中に移る必要があります。</p>
+          </div>
+          <p class="continue"><a href="https://zenn.dev/newt_st21/articles/interestfor-previewtrigger" target="_blank" rel="noopener" lang="ja">続きを読む · Zenn</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p17">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">4 min</span> <span class="chip" lang="ja">coldrain</span> <span class="chip" lang="ja">ラウドロック</span> <span class="chip" lang="ja">ELECTRIC CALLBOY</span> <span class="chip" lang="ja">BABYMETAL</span> <span class="chip" lang="ja">ライブレポート</span>
+          </div>
+          <h2 lang="ja">【ライブレポート】coldrain、全国ツアー＜OPTIMIZE = OPTDEMISE＞ファイナル</h2>
+          <p class="why">coldrain fecha a turnê de OPTIMIZE = OPTDEMISE em Toyosu e anuncia o ano dos 20 anos de banda em 2027; e a ELECTRIC CALLBOY solta o vídeo ao vivo de “RATATATA”, a parceria com BABYMETAL, gravado em Berlim.</p>
+          <div class="source">
+            <span lang="ja">BARKS</span>
+            <a href="https://barks.jp/news/1109693" target="_blank" rel="noopener">原文を開く ↗</a> · <a href="https://gekirock.com/news/2026/12/electric_callboy_ratatata_live.php" target="_blank" rel="noopener" lang="ja">激ロック（ELECTRIC CALLBOY × BABYMETAL） ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>ドイツのセンチュリーメディアレコードへ移籍後初にして、通算8枚目のフルアルバム『OPTIMIZE = OPTDEMISE』をリリースしたcoldrainが、10月6日より全国10都市12公演を巡るツアー＜OPTIMIZE = OPTDEMISE JAPAN TOUR 2026＞を開催した。</p>
+            <p>……</p>
+            <p>前のめりなビートで楽曲を突き動かすKatsuma (Dr)も、向かい合って弾き倒すY.K.C (G)とSugi(G/Cho)も、声を張り上げながら低音を響かせるRxYxO(B)も、もちろん早くもカオティックに爆発しているフロアも。この場にいる全員がとっくにブレーキを手放して加速し続けている。</p>
+            <p>……</p>
+            <p>ライブ中盤では、「REVOLUTION」や「RABBIT HOLE」がステージとフロアをがっちりと結びつけ、「DIGITOLL」がさらなる盛り上がりを見せたのち、久しぶりに披露するという「JANUARY 1ST」が少しだけフロアを落ち着かせる。</p>
+            <p>……</p>
+            <p>今のcoldrainは自分たちの物語だけを生きているのではない。ラウドロックを通して、シーンを、世界を、塗り替えようと思って音を鳴らしている。『OPTIMIZE = OPTDEMISE』はそういうアルバムだった。</p>
+            <p>……</p>
+            <p>そして「次の曲はそのときは歌わないつもりでいます。あなたたちが歌ってくれるといいなって思ってます。ルールは取っ払ったけど、理想みたいなものはたくさん掲げていこうと思ってます」──そう言ってMasatoは「SING」を歌い始めた。彼の音楽を信じる思いが注ぎ込まれた1曲が壮大なスケールで鳴り響いた。</p>
+            <p>……</p>
+            <p>ELECTRIC CALLBOYが、&quot;TANZNEID WORLD TOUR&quot;のベルリン公演で披露した「RATATATA」のライヴ映像を公開した！Electric Callboy - RATATATA live in BERLIN - TANZNEID WORLD TOUR「RATATATA」は2024年5月にリリースされたBABYMETALとのコラボレーション楽曲。今年8月にリリースとなった7thアルバム『Tanzneid』にも収録されている。</p>
+          </div>
+          <p class="continue"><a href="https://barks.jp/news/1109693" target="_blank" rel="noopener" lang="ja">続きを読む · BARKS</a></p>
+        </div>
+      </article>
+
+      <footer class="site">読解幕 · 2026-12-11 · ~47 min · <a href="/japanese-digest/history/" style="color:inherit">History</a> · deliton.github.io/japanese-digest</footer>
+    </main>
+  </div>
+</body>
+</html>
