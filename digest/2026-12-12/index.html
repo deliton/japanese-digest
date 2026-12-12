@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>読解幕 · 2026-12-12 · Japanese Digest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@400;600;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #0a0a0a;
+      --bg-2: #121212;
+      --bg-card: #161616;
+      --ink: #f5f5f5;
+      --ink-dim: #a8a29a;
+      --ink-mute: #6b6560;
+      --shu: #c41e3a;
+      --shu-hot: #e11d48;
+      --shu-deep: #8b1228;
+      --gold: #d4a017;
+      --gold-soft: #c9a227;
+      --white: #fafafa;
+      --line: #2a2a2a;
+      --line-hot: rgba(196, 30, 58, 0.45);
+      --measure: 42rem;
+      --radius: 4px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .stage-bar {
+      height: 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--shu) 0 48px,
+        var(--white) 48px 56px,
+        #111 56px 64px,
+        var(--gold) 64px 72px,
+        #111 72px 88px
+      );
+    }
+
+    .wrap {
+      width: min(100% - 2rem, 74rem);
+      margin: 0 auto;
+      padding: 2rem 0 4.5rem;
+      display: grid;
+      grid-template-columns: 15.5rem 1fr;
+      gap: 2.75rem;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .wrap { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 1.25rem; }
+      .sidebar { position: static !important; }
+    }
+
+    .sidebar { position: sticky; top: 1.25rem; }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 0.55rem;
+      margin: 0 0 0.35rem;
+    }
+    .brand-mark {
+      font-family: "Shippori Mincho", "Noto Serif JP", serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      line-height: 1;
+    }
+    .brand-mark em {
+      font-style: normal;
+      color: var(--shu);
+    }
+    .brand-sub {
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .meta {
+      color: var(--ink-mute);
+      font-size: 0.8rem;
+      margin: 0 0 1.25rem;
+    }
+
+    .stat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.35rem;
+    }
+    .stat {
+      border: 1px solid var(--line);
+      background: var(--bg-2);
+      padding: 0.32rem 0.65rem;
+      font-size: 0.72rem;
+      color: var(--ink-dim);
+      border-radius: var(--radius);
+    }
+    .stat strong { color: var(--white); font-weight: 700; }
+    .stat.hot {
+      border-color: var(--shu);
+      color: var(--shu-hot);
+      background: rgba(196, 30, 58, 0.1);
+    }
+
+    .toc {
+      border: 1px solid var(--line);
+      background: var(--bg-2);
+      padding: 0.85rem 0.9rem 0.95rem;
+      border-radius: var(--radius);
+    }
+    .toc h2 {
+      margin: 0 0 0.65rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      font-weight: 800;
+    }
+    .toc ol { list-style: none; margin: 0; padding: 0; }
+    .toc li { margin: 0; }
+    .toc a {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: var(--ink-dim);
+      font-size: 0.82rem;
+      padding: 0.38rem 0.2rem;
+      border-bottom: 1px solid transparent;
+    }
+    .toc a:hover { color: var(--white); border-bottom-color: var(--line-hot); }
+    .toc .t-title { font-weight: 600; }
+    .toc .t-min { color: var(--gold); font-size: 0.72rem; font-weight: 700; flex-shrink: 0; }
+
+    .main { max-width: var(--measure); }
+
+    .digest-banner {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      background: #141014;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--shu);
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.78rem;
+      color: var(--ink-dim);
+      line-height: 1.55;
+    }
+    .digest-banner .tag {
+      flex-shrink: 0;
+      background: var(--shu);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      padding: 0.28rem 0.5rem;
+      border-radius: var(--radius);
+    }
+
+    .hero {
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 4.5rem;
+      height: 2px;
+      background: var(--shu);
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--shu-hot);
+      font-weight: 800;
+      margin-bottom: 0.85rem;
+    }
+    .kicker::before {
+      content: "◆";
+      font-size: 0.55rem;
+      color: var(--gold);
+    }
+    .hero h1 {
+      font-family: "Shippori Mincho", "Noto Serif JP", serif;
+      font-size: clamp(1.85rem, 4vw, 2.55rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0 0 0.75rem;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--ink-dim);
+      font-size: 0.98rem;
+      max-width: 36rem;
+    }
+
+    article.piece {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    article.piece::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--shu) 0%, var(--shu) 35%, var(--gold) 35%, var(--gold) 42%, transparent 42%);
+    }
+
+    .piece-inner { padding: 1.6rem 1.55rem 1.35rem; }
+
+    .piece-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.85rem;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      background: #111;
+      color: var(--ink-dim);
+      padding: 0.22rem 0.6rem;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border-radius: var(--radius);
+    }
+    .chip.interest {
+      border-color: var(--shu);
+      color: var(--shu-hot);
+      background: rgba(196, 30, 58, 0.12);
+    }
+    .chip.mins {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: transparent;
+    }
+
+    .piece h2 {
+      font-family: "Noto Serif JP", "Shippori Mincho", "Yu Mincho", serif;
+      font-size: 1.38rem;
+      font-weight: 700;
+      line-height: 1.5;
+      margin: 0 0 0.6rem;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+
+    .why {
+      margin: 0 0 1rem;
+      color: var(--ink-dim);
+      font-size: 0.9rem;
+      border-left: 2px solid var(--gold);
+      padding-left: 0.85rem;
+    }
+
+    .source {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.1rem;
+      font-size: 0.76rem;
+      color: var(--ink-mute);
+      margin-bottom: 1.25rem;
+    }
+    .source a {
+      color: var(--shu-hot);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .source a:hover { color: var(--gold); }
+
+    .ja {
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      font-size: 1.08rem;
+      line-height: 2;
+      letter-spacing: 0.03em;
+      color: #ebe7e1;
+    }
+    .ja p { margin: 0 0 1.15em; }
+    .ja p:last-child { margin-bottom: 0; }
+
+    .continue {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.86rem;
+    }
+    .continue a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border-bottom: 2px solid var(--shu);
+      padding-bottom: 0.1rem;
+    }
+    .continue a:hover {
+      color: var(--shu-hot);
+      border-bottom-color: var(--gold);
+    }
+
+    footer.site {
+      max-width: var(--measure);
+      margin-top: 1.75rem;
+      color: var(--ink-mute);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    footer.site::before {
+      content: "";
+      width: 1.25rem;
+      height: 2px;
+      background: var(--shu);
+    }
+
+  
+    .excerpt-label { font-size: 0.66rem; letter-spacing: 0.18em; color: var(--gold); font-weight: 800; margin: 0 0 0.6rem; }
+    .brand-sub a, .stat a { color: var(--gold); text-decoration: none; }
+    .toc .t-min { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <div class="stage-bar" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" lang="ja">読解<em>幕</em></span>
+      </div>
+      <p class="brand-sub">Kabuki Digest · <a href="../../history/">History</a></p>
+      <p class="meta">2026-12-12 · America/Sao_Paulo</p>
+      <div class="stat-row">
+        <span class="stat"><strong>48</strong> min</span>
+        <span class="stat"><strong>18</strong> pieces</span>
+        <span class="stat"><strong>~12,300</strong> 字</span>
+        <span class="stat"><a href="../../history/">History</a></span>
+      </div>
+
+      <nav class="toc" aria-label="Índice">
+        <h2 lang="ja">本日の演目</h2>
+        <ol>
+          <li>
+            <a href="#p1">
+              <span class="t-title" lang="ja">昭和まで生きた最後の新選組隊士――池田七三郎、90年の生涯</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p2">
+              <span class="t-title" lang="ja">北条家を明治まで残した男――北条氏規、韮山城からの決断</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p3">
+              <span class="t-title" lang="ja">淀殿の亡骸が眠る？――大坂城から元興寺へ渡った「カエル石」の怖い伝承</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p4">
+              <span class="t-title" lang="ja">5000着の黒い鎧を奪った孔明――それでも撤退した本当の理由</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p5">
+              <span class="t-title" lang="ja">川がないのに「橋」が残る街――大阪・北新地と消えた蜆川</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p6">
+              <span class="t-title" lang="ja">「筆の達人」にして名行司――39代木村庄之助、49年の土俵</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p7">
+              <span class="t-title" lang="ja">北斎「大波」、4.7億円で落札――日本の版画で世界最高額</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p8">
+              <span class="t-title" lang="ja">悪魔のように曲がる巨木――長野のシダレグリ</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p9">
+              <span class="t-title" lang="ja">ふつうの人が450ボルトまで押した？――ミルグラムの服従実験が本当に示したこと</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p10">
+              <span class="t-title" lang="ja">チンパンジーの脳の遺伝子を封じた大昔のウイルス――ヒトはなぜ免れたのか</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p11">
+              <span class="t-title" lang="ja">「見ると縞が消える」の“見る”とは？――二重スリット実験200年の謎</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p12">
+              <span class="t-title" lang="ja">泥まみれの新種のクモに、妖怪「泥田坊」の名</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p13">
+              <span class="t-title" lang="ja">1枚に星3億個――NASAのローマン宇宙望遠鏡、初画像</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p14">
+              <span class="t-title" lang="ja">「黄色い山手線電車」デビュー／阪神～山陽・九州に豪華高速バス</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p15">
+              <span class="t-title" lang="ja">「何の仕事か」を伝えるとClaude Codeは変わる？／自分から動く「Claude Duet」</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p16">
+              <span class="t-title" lang="ja">地獄への道は「非決定論×非決定論」で舗装されている――AI駆動開発とQuality Gate</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p17">
+              <span class="t-title" lang="ja">useEffectを無くしたい人へ――Solid 2のcreateEffectとReact 19を並べてみる</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p18">
+              <span class="t-title" lang="ja">ROTTENGRAFFTY新曲と京都「響都超特急」／SABLE HILLS／RISE OF THE NORTHSTAR</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <div class="digest-banner">
+        <span class="tag">TRIAGE</span>
+        <span>Destaque: Ikeda Shichisaburō e Hōjō Ujinori (Japaaan), カエル石, Zhuge Liang e 北新地 de Osaka (草の実堂), Kimura Shōnosuke, Hokusai e シダレグリ (産経). Ciência: Milgram, chimpanzé × vírus e fenda dupla (ナゾロジー), aranha 泥田坊 (カラパイア), telescópio Roman (NatGeo). Trens (乗りものニュース). Dev: Claude Code/Duet (GIGAZINE), não-determinismo e Solid 2 (Zenn). Música: ROTTENGRAFFTY/SABLE HILLS (激ロック). Pontos fracos: nada novo da BUSHOO!JAPAN hoje (só mangá), 神戸新聞 sem pauta boa (Hyōgo só via ônibus Hanshin); 産経 e NatGeo com trecho aberto curto; música sem BABYMETAL/BAND-MAID novos.</span>
+      </div>
+
+      <header class="hero">
+        <div class="kicker">Daily curated reading</div>
+        <h1 lang="ja">最後の新選組隊士、北条氏規の決断、淀殿のカエル石、孔明と黒い鎧、北新地に川があった頃、名行司・木村庄之助、北斎の大波4.7億円、悪魔のシダレグリ、ミルグラムの服従実験、チンパンジーとウイルスの封印、二重スリット200年、妖怪の名のクモ、ローマン宇宙望遠鏡、黄色い山手線と豪華高速バス、Claude Codeとタスクの枠組み、非決定論×非決定論、Solid 2のcreateEffect、ROTTENGRAFFTY／SABLE HILLS</h1>
+        <p lang="ja">今日の幕開けは、昭和まで生きた最後の新選組隊士・池田七三郎。続いて、北条家を明治まで残した北条氏規、淀殿の亡骸が眠ると伝わる「カエル石」、5000着の黒い鎧を奪った諸葛孔明、そして川も無いのに「橋」が残る大阪・北新地の歴史。文化では、49年の行司人生を終えた木村庄之助、4.7億円の北斎、悪魔のようなシダレグリ。科学は、ミルグラムの服従実験の真相、チンパンジーの脳に残るウイルスの封印、二重スリット200年、妖怪「泥田坊」の名を持つクモ、ローマン宇宙望遠鏡の初画像。乗りものは黄色い山手線電車と阪神発の豪華高速バス。AI・開発ではClaude Codeとタスクの枠組み、「非決定論×非決定論」、Solid 2のcreateEffect。最後は京都の響都超特急とSABLE HILLS。約48分の読解です。</p>
+      </header>
+
+      <article class="piece" id="p1">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">新選組</span> <span class="chip" lang="ja">池田七三郎</span> <span class="chip" lang="ja">戊辰戦争</span> <span class="chip" lang="ja">斎藤一</span> <span class="chip" lang="ja">会津</span>
+          </div>
+          <h2 lang="ja">「新選組」の中で昭和まで生き抜いた最後の隊士・池田七三郎の生涯</h2>
+          <p class="why">O último sobrevivente do Shinsengumi: Ikeda Shichisaburō, filho de comerciante que sonhava ser samurai, entrou no grupo em 1866, lutou em Toba-Fushimi e ao lado de Saitō Hajime em Aizu — e viveu até 1938, aos 90 anos, ditando suas memórias. Um fio direto entre o fim dos samurais e a era Shōwa.</p>
+          <div class="source">
+            <span lang="ja">Japaaan（ジャパーン）</span>
+            <a href="https://mag.japaaan.com/archives/298832" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>幕末の京都を闊歩し、激動の明治維新に散華していった新選組。</p>
+            <p>次々と隊士が世を去っていく中で、池田七三郎（いけだしちさぶろう）は昭和まで生き延びたと言います。</p>
+            <p>戊辰戦争で死線を越え、会津では斎藤一らと共に戦ったのち、90歳まで生き長らえて新選組時代の思い出を後世に語り継いだ“最後の生き残り”です。</p>
+            <p>今回はこの池田七三郎の生涯を、一緒にたどってみましょう。</p>
+            <p>……</p>
+            <p>七三郎は幼少期から武士に憧れていたらしく、16歳となった元治元年（1864年）に故郷を出て江戸に行きました。</p>
+            <p>そして天野精一郎（あまのせいいちろう）に入門して剣術を学びます。やっぱり武士になるなら、剣術は基本ですよね。</p>
+            <p>……</p>
+            <p>この戦いで重傷を負った七三郎は戦線を離脱し、地元農民に救助されて一命をとりとめます。</p>
+            <p>しばらくの療養を経て、ある程度回復したところで、同志たちが会津で抗戦しているとの情報を得ました。</p>
+            <p>いつまでも臥せってはいられない、とばかり七三郎は一路会津へ向かい、新政府軍との戦線に復帰します。</p>
+            <p>母成峠の戦いに敗れると、さらに北上するか会津に残るかの選択を迫られました。</p>
+            <p>……</p>
+            <p>しかし命までは奪われず、謹慎後は日本橋材木町にあった生家の出店に戻り、商人として暮らしたそうです。</p>
+            <p>かくして武士となる七三郎の夢は、あえなく終わりを告げたのでした。</p>
+            <p>……</p>
+            <p>そして昭和13年（1938年）1月16日、90歳で世を去りました。確認できる限り、新選組に所属していた者は、その全員が世を去ったことになります。</p>
+            <p>七三郎は東京都港区の真浄寺に葬られ、今も世の行く末を見守っていることでしょう。</p>
+            <p>今回は新選組隊士として活躍した池田七三郎の生涯をたどってきました。</p>
+            <p>10代後半の短い期間であっても、武士らしく振る舞えたことは、七三郎にとってかけがえのない財産となったことでしょう。</p>
+            <p>まさに武士の世が終わりを迎える時代を見届け、後世に伝える証人となったのでした。</p>
+          </div>
+          <p class="continue"><a href="https://mag.japaaan.com/archives/298832" target="_blank" rel="noopener" lang="ja">続きを読む · Japaaan（ジャパーン）</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p2">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">北条氏規</span> <span class="chip" lang="ja">小田原征伐</span> <span class="chip" lang="ja">韮山城</span> <span class="chip" lang="ja">徳川家康</span> <span class="chip" lang="ja">後北条氏</span>
+          </div>
+          <h2 lang="ja">『豊臣兄弟！』 北条家は明治まで存続！“実直”だった北条氏規の命がけの決断</h2>
+          <p class="why">Hōjō Ujinori, o irmão “pragmático” de Ujimasa: amigo de infância de Ieyasu como refém dos Imagawa, resistiu em Nirayama, convenceu o sobrinho Ujinao a se render e teria servido de kaishakunin dos próprios irmãos. Graças a ele, o clã Hōjō sobreviveu como daimyō até a Restauração Meiji.</p>
+          <div class="source">
+            <span lang="ja">Japaaan（ジャパーン）</span>
+            <a href="https://mag.japaaan.com/archives/297604" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>1590年（天正18年）3月、豊臣秀吉は全国の大名を従え、ついに北条氏の討伐に乗り出します。これがいわゆる小田原征伐です。</p>
+            <p>北条氏は小田原城を中心に、領国に張り巡らせた支城網を活用した防衛体制を整えていました。小田原城には当主の氏直と氏政、八王子城主の氏照らが籠もり、各地の城でも北条方の武将たちが抵抗します。</p>
+            <p>……</p>
+            <p>そして氏規は、家康や秀吉との交渉を通じて、北条氏が置かれた状況を理解していた可能性があります。</p>
+            <p>しかし、戦端が開かれると、氏規は北条家のために奮戦しました。彼は最前線の一つ伊豆・韮山城に入り、織田信雄を主将とする4万の豊臣勢を相手に4千弱の城兵を率いて、4か月以上の間抗戦するという善戦ぶりをみせたのです。</p>
+            <p>韮山城の抵抗に手を焼いた秀吉は、家康に対して韮山城の開城に応じるよう氏規への説得を要請します。家康は、速やかに開城して、氏直・氏政の助命を秀吉に歎願するべきとしたのです。</p>
+            <p>氏規は、この家康の説得に従い開城に応じます。韮山城を明け渡した氏規は、そのまま小田原城に入り終戦へ向け、氏政や氏直の説得を開始しました。</p>
+            <p>……</p>
+            <p>ただ、この逸話は氏政・氏照・氏規・氏邦という、北条氏の全盛を築いた四人の兄弟の絆が解るうえに、関東の雄北条氏の悲劇を象徴するエピソードともいえるのではないでしょうか。</p>
+            <p>……</p>
+            <p>そして、氏規は命をつなぎました。氏直とともに高野山に入った後、秀吉から赦免され、河内国などに所領を与えられたうえ、従五位下・美濃守に任官したのです。</p>
+            <p>……</p>
+            <p>兄の氏政が関東の覇者としての誇りを守ろうとした一方で、氏規は新たな時代の権力者と向き合い、一族の存続に道を探りました。</p>
+            <p>そのような氏規の人生を振り返ると、そこには、『豊臣兄弟！』で描かれた権謀術数な姿とは真逆な、“実直”な氏規の人物像が垣間見られると筆者は感じます。</p>
+            <p>そして氏規こそ、戦国時代から近世へと移り変わる時代を駆け抜けた、もう一人の北条氏の主役であったと思うのです。</p>
+          </div>
+          <p class="continue"><a href="https://mag.japaaan.com/archives/297604" target="_blank" rel="noopener" lang="ja">続きを読む · Japaaan（ジャパーン）</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p3">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">カエル石</span> <span class="chip" lang="ja">淀殿</span> <span class="chip" lang="ja">大坂城</span> <span class="chip" lang="ja">元興寺</span> <span class="chip" lang="ja">怪異</span>
+          </div>
+          <h2 lang="ja">秀吉が気に入り、淀殿の亡骸がその下に埋められたという「カエル石」の怖い伝承</h2>
+          <p class="why">A 「カエル石」 que Hideyoshi teria levado ao Castelo de Osaka, sob a qual estaria enterrado o corpo de Yodo-dono: fantasmas no fosso, afogados, sumiço na guerra e redescoberta em 1957 — hoje no Gangō-ji de Nara. E no fim, uma lenda mais antiga e triste, de uma esposa que esperava o marido de Sekigahara.</p>
+          <div class="source">
+            <span lang="ja">草の実堂</span>
+            <a href="https://kusanomido.com/study/history/japan/azuchi/toyotomi/137281/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>16世紀末、豊臣秀吉が気に入って大坂城に運ばせたと伝わる一つの大きな石があります。</p>
+            <p>「カエル石」と呼ばれるこの石には、大坂の陣で亡くなった淀殿の怨念が宿っているという噂があり、昭和に入ってからも奇妙な逸話が語られていました。</p>
+            <p>……</p>
+            <p>落城後、カエル石はいつしか大坂城の堀端、乾櫓（いぬいやぐら）に向かう隅に移されました。</p>
+            <p>その後、淀殿や腰元たちの幽霊が現れるようになり、カエル石は一度、城外へ持ち出されました。</p>
+            <p>ところが石に関わった人々が次々と亡くなったため、再び城内に戻されたと伝わっています。</p>
+            <p>まるで石そのものが大坂城へ帰ることを望んでいたかのようです。</p>
+            <p>……</p>
+            <p>こうした怪異は昭和に入ってからも語り継がれていました。</p>
+            <p>国土交通省の観光解説資料「奇妙な元興寺のかえる石の歴史」には、1940年（昭和15年）に起きた奇妙な出来事が紹介されています。</p>
+            <p>……</p>
+            <p>その後、カエル石は、第二次世界大戦を経て行方が分からなくなっていました。</p>
+            <p>国土交通省の解説資料によると、再び発見されたのは、終戦から12年後の1957年（昭和32年）のことです。</p>
+            <p>発見場所は大阪城の南側にある法円坂で、発見者は当時の元興寺住職・辻村泰円と面識がありました。</p>
+            <p>その縁でカエル石は元興寺に運ばれ、寺の記録では翌1958年（昭和33年）に境内に安置されています。</p>
+            <p>……</p>
+            <p>元興寺では、ガマガエルのような姿をしたこの石を「極楽カエル」と呼んでいます。</p>
+            <p>国宝の極楽堂に向かって置かれた石には「無事かえる」「福かえる」といった願いが込められ、現在では参拝者に親しまれるようになりました。</p>
+            <p>……</p>
+            <p>村人たちは、おとまの悲しみが石に乗り移ったのだと考え、その石を「蛙石」と呼ぶようになりました。この石が後に大坂城へ運ばれ、現在の元興寺のカエル石になったというのです。</p>
+            <p>ここで気になるのは、関ヶ原の戦いが秀吉の死から2年後に起きていることです。</p>
+            <p>……</p>
+            <p>戦地に赴いた夫の帰りを待ち続けたおとまの民話を知ってからこの石を眺めると「無事かえる」という言葉にも、ひときわ深い意味が感じられるのではないでしょうか。</p>
+          </div>
+          <p class="continue"><a href="https://kusanomido.com/study/history/japan/azuchi/toyotomi/137281/" target="_blank" rel="noopener" lang="ja">続きを読む · 草の実堂</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p4">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">諸葛亮</span> <span class="chip" lang="ja">司馬懿</span> <span class="chip" lang="ja">北伐</span> <span class="chip" lang="ja">三国志</span> <span class="chip" lang="ja">李厳</span>
+          </div>
+          <h2 lang="ja">諸葛孔明が魏軍から「黒い鎧5000着」を奪って大勝利 〜それでも撤退した理由とは</h2>
+          <p class="why">231 d.C.: Zhuge Liang derrota Sima Yi e captura 5.000 armaduras negras (玄鎧) — segundo uma fonte. Outra, escrita para a dinastia dos descendentes de Sima Yi, diz o contrário. Ótimo caso de “quem escreve a história”, e o verdadeiro inimigo acaba sendo a logística (e um aliado mentiroso, Li Yan).</p>
+          <div class="source">
+            <span lang="ja">草の実堂</span>
+            <a href="https://kusanomido.com/study/history/chinese/sangoku/138073/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>西暦231年、魏・呉・蜀の三国が天下を争うなか、蜀の丞相・諸葛亮（しょかつりょう）は宿敵の魏を討つため、北の祁山（きざん）へ兵を進めた。</p>
+            <p>この戦いで蜀軍は魏の大軍を打ち破り、3000の首を挙げたうえ、5000着もの黒い鎧を奪ったと、歴史書『漢晋春秋（かんしんしゅんじゅう）』は伝えている。</p>
+            <p>ところが、魏の司馬懿（しばい）の子孫が建てた晋の正史『晋書』では、逃げ出したのは諸葛亮のほうだったことになっている。</p>
+            <p>肝心の三国時代の正史『三国志』は、本文でどちらの勝利にも触れていない。</p>
+            <p>大きな戦果を挙げたはずの蜀軍は、なぜ兵を引くことになったのだろうか。</p>
+            <p>……</p>
+            <p>231年の出兵は、諸葛亮が魏に挑んだ「北伐」の4度目にあたる。</p>
+            <p>……</p>
+            <p>一方、唐の時代にまとめられた『晋書』では、話がまるで逆になる。</p>
+            <p>司馬懿が蜀軍の囲みを打ち破ると、諸葛亮は夜のうちに逃げ出し、追いかけた魏軍は万を数える敵を捕らえたり斬ったりしたというのである。</p>
+            <p>晋を建てたのは司馬懿の孫であり、『晋書』の中の司馬懿は王朝の礎を築いた人物として描かれている。</p>
+            <p>どちらの記録も肩入れする側に都合よく書いている可能性があり、この戦いの勝敗ははっきりしない。</p>
+            <p>ただ西晋の陳寿によって著された正史『三国志』が伝える蜀軍の結末は、そのどちらとも違うものなのだ。</p>
+            <p>『三国志』によれば、蜀軍はこのあと兵糧が尽きて兵を引いている。</p>
+            <p>……</p>
+            <p>しかし諸葛亮が李厳から届いた手紙をすべて示したため嘘は明らかになり、李厳は官位を奪われて庶民に落とされている。</p>
+            <p>また、引き揚げる蜀軍を追った張郃は、木門で蜀軍と戦い、右の膝に矢を受けて命を落とした。</p>
+            <p>魏の歴史書『魏略』によれば、張郃は「退く軍を追ってはならない」と反対したが、司馬懿に押し切られたという。</p>
+            <p>……</p>
+            <p>それから3年後の234年、諸葛亮は最後の北伐に出る。</p>
+            <p>……</p>
+            <p>5000着の鎧を奪った諸葛亮を最後まで苦しめたのは、魏の大軍よりも、届かない兵糧だったのである。</p>
+          </div>
+          <p class="continue"><a href="https://kusanomido.com/study/history/chinese/sangoku/138073/" target="_blank" rel="noopener" lang="ja">続きを読む · 草の実堂</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p5">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">北新地</span> <span class="chip" lang="ja">蜆川</span> <span class="chip" lang="ja">近松門左衛門</span> <span class="chip" lang="ja">北の大火</span> <span class="chip" lang="ja">大阪</span>
+          </div>
+          <h2 lang="ja">なぜ大阪・北新地には川もないのに「橋」の地名が残るのか？明治の大火が変えた街の歴史</h2>
+          <p class="why">Por que o bairro de 北新地 em Osaka, sem rio nenhum, tem tantos nomes de ponte (桜橋, 出入橋…)? O rio 蜆川, cenário de Chikamatsu, foi aterrado com os escombros do grande incêndio de 1909. História urbana de Kansai, ótima para quem anda por Umeda.</p>
+          <div class="source">
+            <span lang="ja">草の実堂</span>
+            <a href="https://kusanomido.com/visited/137837/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>大阪駅から南へ歩くと、高級クラブや割烹が軒を連ねる北新地にたどり着きます。</p>
+            <p>周辺には桜橋や出入橋といった、かつての橋に由来する地名が残っていますが、現在その付近に川は流れていません。</p>
+            <p>……</p>
+            <p>今回は街角に残る橋の跡をたどりながら、北新地の歴史を振り返ります。</p>
+            <p>江戸時代前期、大坂の中之島の北側には、堂島川と曽根崎川（蜆川）に挟まれた堂島という中州がありました。</p>
+            <p>……</p>
+            <p>ところが1697（元禄10）年頃、北浜から米市場が移ってくると、堂島の街の性格も次第に変わっていきました。</p>
+            <p>全国の諸藩が年貢米などを保管・販売する蔵屋敷も増え、堂島は米の取引で栄える商業地へと発展します。</p>
+            <p>遊興地は蜆川を挟んだ北岸にも広がり、1708（宝永5）年には曽根崎新地の町割りが行われました。</p>
+            <p>蜆川には蜆橋、曽根崎橋、桜橋など、いくつもの橋が架かっていました。</p>
+            <p>……</p>
+            <p>蜆川の運命を変えたのは、1909（明治42）年に発生した「北の大火」です。</p>
+            <p>大阪の北部を襲ったこの火災では、広い範囲の市街地が焼失し、大量の瓦礫が発生しました。</p>
+            <p>そこで火災で生じた瓦礫を利用して、街の中を流れていた蜆川の埋め立てが進められたのです。</p>
+            <p>埋め立ては上流側から進められ、1912（明治45）年には上流部の工事が完了しました。</p>
+            <p>残っていた下流側も1924（大正13）年までに埋め立てられ、堂島は陸続きとなります。</p>
+            <p>かつて川が流れていた場所の一部は道路となり、橋を渡って行き来していた街の風景も大きく変わりました。</p>
+            <p>北新地は第二次世界大戦中の空襲でも焼失しましたが、戦後は高級クラブやバー、割烹などが集まる歓楽街として復興していきました。</p>
+            <p>梅田や堂島、中之島のビジネス街に近く、仕事を終えた経済人が集う社交の場にもなりました。</p>
+            <p>……</p>
+            <p>江戸時代の人々が橋を渡って茶屋へ向かった場所を、今では会社員や夜の街を訪れる人々が歩いています。北新地を訪れる機会があれば、蜆橋の碑や出入橋の欄干にも目を向けてみてください。</p>
+            <p>ビルの間に残るわずかな痕跡から、近松が描いた時代の大坂の地形をたどることができます。</p>
+          </div>
+          <p class="continue"><a href="https://kusanomido.com/visited/137837/" target="_blank" rel="noopener" lang="ja">続きを読む · 草の実堂</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p6">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">木村庄之助</span> <span class="chip" lang="ja">行司</span> <span class="chip" lang="ja">大相撲</span> <span class="chip" lang="ja">番付</span> <span class="chip" lang="ja">書道</span>
+          </div>
+          <h2 lang="ja">「筆の達人」にして「名行司」鮮やかに去る　39代木村庄之助</h2>
+          <p class="why">O 39º Kimura Shōnosuke, o gyōji supremo do sumô, se aposenta após 49 anos: famoso por quase nunca errar uma decisão e por ser o calígrafo que escreve à mão o banzuke (600+ nomes em segredo). Perfil humano, cheio de vocabulário de sumô e caligrafia (産経, parte aberta).</p>
+          <div class="source">
+            <span lang="ja">産経新聞</span>
+            <a href="https://www.sankei.com/article/20261211-KVJMZUTSE5IQLINWZZ356AM5XE/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>定年で引退する直前、大相撲秋場所の千秋楽で、大の里－安青錦の結びの一番をさばいた立行司、第39代木村庄之助（本名・洞沢裕司氏）だ。</p>
+            <p>背筋を伸ばし、引き揚げる両国国技館の花道で、観客が差し出す労（ねぎら）いの花束を庄之助は受け取らなかった。引退会見で、理由をこう語った。</p>
+            <p>「花道は、喜びや悔しさを抱きながら力士が引き揚げる所。花束を受け取るのはいかがなものか。持って来た方には不快な思いをさせたかもしれないが、ご理解願えたら」</p>
+            <p>……</p>
+            <p>四十数年、親交を持つ軍配製作者の内藤隆志氏（名古屋市）は電話取材に対し、「庄之助さんは凜々（りり）しく、一本筋が通っていた」と述懐する。</p>
+            <p>庄之助は、差し違えの少なさで知られた。差し違えたら切腹するとの覚悟を示す、腰元の短刀の意味を体現した名行司だった、と思う。</p>
+            <p>所有する数本の軍配のうち、現役最後の千秋楽に使った軍配には、書道を愛した警察官の父の字が書かれていた、と庄之助は語った。</p>
+            <p>……</p>
+            <p>庄之助は父のDNAを継ぎ、押しも押されもせぬ相撲界の「筆の達人」でもある。平成19年九州場所から戦後7人目の番付の書き手となり、令和5年初場所まで15年以上、務め上げた。</p>
+            <p>……</p>
+            <p>庄之助は愛用の装束を後輩に譲るなどし、手元に一着も残さず、引退した。妻からは「装束を棺（ひつぎ）に入れなくてもいいのか」と聞かれたという。</p>
+            <p>妻に返した言葉は「入れる必要ない。あの世に行ってまでやりたくない」。鮮やかな装束を惜しげもなく人に渡し自身は土俵から潔く去る。39代庄之助の真骨頂、と思う。（黒沢潤）</p>
+          </div>
+          <p class="continue"><a href="https://www.sankei.com/article/20261211-KVJMZUTSE5IQLINWZZ356AM5XE/" target="_blank" rel="noopener" lang="ja">続きを読む · 産経新聞</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p7">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★☆☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">葛飾北斎</span> <span class="chip" lang="ja">神奈川沖浪裏</span> <span class="chip" lang="ja">浮世絵</span> <span class="chip" lang="ja">オークション</span> <span class="chip" lang="ja">パリ</span>
+          </div>
+          <h2 lang="ja">葛飾北斎の版画が4.7億円で落札　パリ競売、世界最高額</h2>
+          <p class="why">Uma impressão da 「神奈川沖浪裏」 (A Grande Onda) de Hokusai foi arrematada em Paris por cerca de 470 milhões de ienes — recorde mundial para uma xilogravura japonesa em leilão. Curtinho.</p>
+          <div class="source">
+            <span lang="ja">産経新聞</span>
+            <a href="https://www.sankei.com/article/20261212-JTDE2IXNQBOWTI4ULDZUTGEO44/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>パリのオークションハウス「オテル・ドゥルオー」は11日、江戸時代後期の浮世絵師、葛飾北斎（1760～1849年）の「富嶽三十六景　神奈川沖浪裏」の版画が競売にかけられ、274万3280ユーロ（約4億7740万円）で落札されたと発表した。</p>
+            <p>……</p>
+            <p>版画は「大波」の名で世界的に知られ、1830年代初頭に制作された。大きさは縦26.1センチ、横38.6センチ。フランスの個人コレクションに数十年間、収蔵されていた。</p>
+            <p>ドゥルオーは「この版画は風景画というジャンルの制約から抜け出し、革新をもたらした北斎の才能を体現している」と指摘した。（共同）</p>
+          </div>
+          <p class="continue"><a href="https://www.sankei.com/article/20261212-JTDE2IXNQBOWTI4ULDZUTGEO44/" target="_blank" rel="noopener" lang="ja">続きを読む · 産経新聞</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p8">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★☆☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">シダレグリ</span> <span class="chip" lang="ja">天然記念物</span> <span class="chip" lang="ja">突然変異</span> <span class="chip" lang="ja">長野</span> <span class="chip" lang="ja">辰野町</span>
+          </div>
+          <h2 lang="ja">悪魔のような巨木シダレグリ　突然変異で奇妙な形に</h2>
+          <p class="why">Num bosque de cedros em Nagano, castanheiros “demoníacos” que crescem curvados para baixo: a シダレグリ, mutação rara, monumento natural desde 1920. Texto curto, bonito e com vocabulário de natureza.</p>
+          <div class="source">
+            <span lang="ja">産経新聞</span>
+            <a href="https://www.sankei.com/article/20261212-NE6KIDJLVVNA5CVDX7R3XHFBLM/?outputType=asynd" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>深いスギ林の中で湾曲した巨木に出くわした。あたりを見渡すと、失敗作の盆栽を思わせる木が、そこかしこに生えていた。不規則に曲がりくねる枝が、季節はずれの雪化粧をして晴れ間に浮かび上がると、不思議な世界が広がった。その姿は、もがき苦しみ地中から出てきた化け物の手のようにも見えた。</p>
+            <p>“巨大な悪魔”の正体は「シダレグリ」。長野県辰野（たつの）町小野の天狗原（てんぐはら）にある標高950～1200メートルの斜面、3.4ヘクタールに大小1千本以上が自生している。クリが突然変異して幹や枝の成長の過程が変化、奇妙な形に育つようになったものだ。</p>
+            <p>……</p>
+            <p>大正9年、国の天然記念物に指定されたが、肝心の栗の実は小さくて食べられない。あまりにも奇異な風貌（ふうぼう）から、土地の人も手を出さなかったため繁殖できたとされている。</p>
+            <p>はじめは不気味に感じた巨木群も、実は「自然の不思議」が作り上げた「天然の盆栽」だった。そうと分かれば印象は一変。巨大な悪魔は、急にへんてこでかわいらしい「癒やし系」に見えてきた。</p>
+          </div>
+          <p class="continue"><a href="https://www.sankei.com/article/20261212-NE6KIDJLVVNA5CVDX7R3XHFBLM/?outputType=asynd" target="_blank" rel="noopener" lang="ja">続きを読む · 産経新聞</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p9">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">ミルグラム</span> <span class="chip" lang="ja">服従実験</span> <span class="chip" lang="ja">アイヒマン</span> <span class="chip" lang="ja">心理学</span> <span class="chip" lang="ja">イェール大学</span>
+          </div>
+          <h2 lang="ja">ふつうの人が450ボルトまで押した？ ミルグラムの服従実験が本当に示したこと</h2>
+          <p class="why">O experimento de obediência de Milgram, contado do jeito certo: o contexto do julgamento de Eichmann, como funcionava o painel de 15 a 450 V, a previsão de 1,2% contra os 65% reais — e por que as revisões recentes dizem que o que movia as pessoas talvez não fosse a “ordem”. História + psicologia.</p>
+          <div class="source">
+            <span lang="ja">ナゾロジー</span>
+            <a href="https://nazology.kusuguru.co.jp/archives/215363" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>「上からの指示だったので」――不祥事が起きるたびに、こんな言い訳を耳にします。</p>
+            <p>人は本当に、命令されればどこまでも従ってしまうのでしょうか。</p>
+            <p>……</p>
+            <p>実験のしくみから、その「続きの話」までを順にたどります。</p>
+            <p>ミルグラムは、1963年に出した最初の論文を、ナチス政権の時代（1933〜1945年）の話から始めています。</p>
+            <p>……</p>
+            <p>参加者は、新聞広告と郵便での呼びかけで集められました。</p>
+            <p>応じた人たちは、イェール大学で「記憶と学習の研究」に協力するのだと思っていました。</p>
+            <p>……</p>
+            <p>実験者の役も、ミルグラム本人ではなく、灰色の作業着を着た協力者が演じていました。</p>
+            <p>二人は「罰が学習にどう効くかを調べる実験です」と説明され、くじで教師役と生徒役に分かれます。</p>
+            <p>くじには細工がしてあり、本物の参加者はかならず教師役になりました。</p>
+            <p>生徒役はとなりの部屋に移され、いすに縛りつけられて、手首に電極を付けられます。</p>
+            <p>……</p>
+            <p>生徒役は、おおよそ4問に3問はまちがえるように、答え方を決めていました。</p>
+            <p>最初の論文の条件では、生徒役は300ボルトで壁をドンドンとたたき、そこからは答えを返さなくなります。</p>
+            <p>315ボルトでもう一度たたいたあとは、何の音もしなくなりました。</p>
+            <p>教師役がためらうと、実験者は決まった順番で4つのことばをかけました。</p>
+            <p>……</p>
+            <p>答えは「100人のうち0〜3人」で、平均は1.2%でした。</p>
+            <p>ところが実際には、40人全員が300ボルトまでスイッチを押しました。</p>
+            <p>そして40人中26人、つまり65%が、最後の450ボルトまで押し続けたのです。</p>
+            <p>途中でやめた14人のうち5人は、300ボルトまで押したあと、その先に進むのを拒みました。</p>
+            <p>……</p>
+            <p>参加者たちは汗をかき、震え、言葉につまり、唇をかんだり、爪を自分の体に食い込ませたりしていました。</p>
+            <p>張りつめた場面なのに神経質に笑ってしまう人も、40人中14人いました。</p>
+            <p>人を傷つけてはいけないと子どものころから教わってきた人たちが、特別な強制力を持たない相手の指示で、その原則を手放したからです。</p>
+          </div>
+          <p class="continue"><a href="https://nazology.kusuguru.co.jp/archives/215363" target="_blank" rel="noopener" lang="ja">続きを読む · ナゾロジー</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p10">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">PTERV1</span> <span class="chip" lang="ja">レトロウイルス</span> <span class="chip" lang="ja">チンパンジー</span> <span class="chip" lang="ja">ゲノム</span> <span class="chip" lang="ja">脳</span>
+          </div>
+          <h2 lang="ja">チンパンジーは大昔のウイルスに脳の遺伝子を封印され、ヒトは免れた</h2>
+          <p class="why">Um retrovírus antigo (PTERV1) deixou 158 cicatrizes no genoma do chimpanzé — e nenhuma no humano. Uma delas silencia um gene ativo no cérebro humano em formação. Por que nós escapamos dessa epidemia de milhões de anos atrás?</p>
+          <div class="source">
+            <span lang="ja">ナゾロジー</span>
+            <a href="https://nazology.kusuguru.co.jp/archives/216349" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>スウェーデンのルンド大学（Lund University）などの研究チームは、チンパンジーの脳のミニチュアのゲノムを1文字ずつ読み直し、そこに住みついた158個の古代ウイルスの痕のほぼすべてが、遺伝子の働きを抑える化学の目印で完全に覆われていることを突き止めました。ヒトには1つも無い、チンパンジーだけの「封印」の区画です。</p>
+            <p>封印の1つは、ある遺伝子の内側に座り込み、その遺伝子まで黙らせていました。ヒトの脳のミニチュアでは強く働く遺伝子です。ウイルスの痕を切り抜くと、黙っていたその遺伝子は、ふたたび動きはじめました。</p>
+            <p>……</p>
+            <p>そこで研究チームは、ヒトとチンパンジーの幹細胞から脳のミニチュアを育て、チンパンジーだけが持つウイルスの痕が本当に「封印」としてはたらき、近くの遺伝子を黙らせているのかを調べることにしました。</p>
+            <p>チンパンジーのゲノムに残るウイルスの痕は、脳をつくる遺伝子に何をしていたのでしょうか？</p>
+            <p>……</p>
+            <p>結果は、ほぼ全滅でした。158個あるPTERV1の痕は、iPS細胞でも脳のミニチュアでも、そのほとんどが完全にメチル化されていたのです。</p>
+            <p>ヒトのゲノムにはこの痕そのものが無いので、158か所はまるごと、チンパンジーにしかない小さな封印の区画(ヘテロクロマチン)ということになります。</p>
+            <p>……</p>
+            <p>ウイルスの痕は、ゲノムに残った古い化石ではなく、今も自分が入り込んだ遺伝子を押さえ続けているスイッチだったのです。</p>
+            <p>では、チンパンジーで押さえ込まれていたこの遺伝子は、封印されなかったヒトの脳で何をしているのでしょうか？</p>
+          </div>
+          <p class="continue"><a href="https://nazology.kusuguru.co.jp/archives/216349" target="_blank" rel="noopener" lang="ja">続きを読む · ナゾロジー</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p11">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">二重スリット</span> <span class="chip" lang="ja">トマス・ヤング</span> <span class="chip" lang="ja">外村彰</span> <span class="chip" lang="ja">量子力学</span> <span class="chip" lang="ja">干渉</span>
+          </div>
+          <h2 lang="ja">「見ると縞が消える」の“見る”とは？ 二重スリット実験200年の謎をたどる</h2>
+          <p class="why">200 anos de experimento da fenda dupla: das ondas num lago a Thomas Young (1803) com luz do sol por um furo na janela, até elétrons disparados um a um no microscópio da Hitachi. E o que “observar” significa de fato. Texto didático e muito bom para ler em japonês.</p>
+          <div class="source">
+            <span lang="ja">ナゾロジー</span>
+            <a href="https://nazology.kusuguru.co.jp/archives/215357" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>電子顕微鏡の中で電子を1個ずつ飛ばし、2つに分かれた道の先の画面のどこに当たるかを記録していきます。</p>
+            <p>はじめは光の点が画面のあちこちにでたらめに現れるだけですが、続けていくうちに、点の集まりは明るい筋と暗い筋が交互に並ぶ縞模様になりました。</p>
+            <p>……</p>
+            <p>それなのにできた縞は、池の波のように、2つの道に分かれた波が重なったときにしかできない模様だったのです。</p>
+            <p>しかもこの縞は、電子がどちらの道を通ったかをはっきり「見る」と消えてしまいます。</p>
+            <p>その「見る」は人の目のことではなく、通り道の手がかりがどこかに残ることを指します。</p>
+            <p>水の波から順にたどりながら、通り道の手がかりがなぜ縞を薄くしたり消したりするのかを確かめていきます。</p>
+            <p>……</p>
+            <p>山と谷が出会った所では、互いに打ち消し合って、水面が静かになります。</p>
+            <p>そのため水面には、大きく波立つすじと、静かなすじが交互に並びます。</p>
+            <p>……</p>
+            <p>ヤングは、カードの右側と左側を通りぬけた光が、影の中で出会って縞を作ったと考えました。</p>
+            <p>その証拠に、カードの片側を通る光だけを小さな板でさえぎると、影の中の縞はすべて消えてしまいました。</p>
+            <p>池の2つの波と同じように、2つの道を通った光が重なったからこそ、縞ができていたわけです。</p>
+            <p>影の真ん中は、カードの右の縁からも左の縁からも、ちょうど同じ距離にあります。</p>
+            <p>そのため、2つの道を通った光の波は、山と山がそろったまま届いて強め合い、明るくなります。</p>
+            <p>真ん中から少しずれると、2つの道のりに差ができます。</p>
+            <p>……</p>
+            <p>波の考えが広く認められていったのは、フランスの研究者たちの研究が加わってからです。</p>
+            <p>ところが20世紀に入ると、光は粒（光子）としてもふるまうことが分かり、話はふたたびひっくり返ります。</p>
+            <p>……</p>
+            <p>量子力学が生まれるまでのこの流れは、量子の発見からシュレーディンガーの猫までの物語にまとめています。</p>
+          </div>
+          <p class="continue"><a href="https://nazology.kusuguru.co.jp/archives/215357" target="_blank" rel="noopener" lang="ja">続きを読む · ナゾロジー</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p12">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">泥田坊</span> <span class="chip" lang="ja">鳥山石燕</span> <span class="chip" lang="ja">妖怪</span> <span class="chip" lang="ja">新種</span> <span class="chip" lang="ja">クモ</span>
+          </div>
+          <h2 lang="ja">日本の妖怪「泥田坊」にちなんだ名がつけられたタイの新種のクモ</h2>
+          <p class="why">Uma aranha nova da Tailândia que vive coberta de lama foi batizada com o nome do yōkai 泥田坊 — o espírito de um só olho que sai do arrozal gritando “devolvam meu campo”, desenhado por Toriyama Sekien em 1781. Ciência + folclore.</p>
+          <div class="source">
+            <span lang="ja">カラパイア</span>
+            <a href="https://karapaia.com/archives/642500.html" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>小さな体にたっぷりの泥をまとい、森の落ち葉の上を動き回るクモがタイのプーケット島で発見された。</p>
+            <p>採集された標本をオランダの研究チームが調べたところ、新種であることが判明した。</p>
+            <p>……</p>
+            <p>採集された標本を測ったところ、メスは約7.9mm、オスは約5.1mmだった。</p>
+            <p>小さすぎて種を見分けるのが難しいため、研究チームはマイクロCT（X線で体の内部を立体的に観察する装置）を使い、標本の細部まで調べた。</p>
+            <p>……</p>
+            <p>新たに記載されたクモは、ホウシグモ科のクリプトセレ属（Cryptothele）に含まれる。</p>
+            <p>研究チームが体を詳しく観察したところ、目のレンズや口の内側、呼吸器、脚の感覚毛を除いた、ほぼ全身が厚い泥で覆われていた。</p>
+            <p>……</p>
+            <p>だが、今回新種に認定されたクリプトセレ属のクモが、どうやって泥を体にくっつけているのかは、まだ不明だ。</p>
+            <p>落ち葉の積もった地面に紛れるカモフラージュのためではないか、という推測に留まっている。</p>
+            <p>研究チームは泥まみれの見た目から名前を付けることにした。</p>
+            <p>さまざまな伝承や神話を調べた末、研究チームは日本の妖怪「泥田坊（どろたぼう）」が最もふさわしいと、新種の学名を「クリプトセレ・ドロタボ（Cryptothele dorotabo）」と名付けた。</p>
+            <p>……</p>
+            <p>鳥山石燕の『今昔百鬼拾遺』には、全50種（47種という説もあり）の妖怪が存在する。</p>
+            <p>今後も新たに発見された新種が、鳥山石燕の描いた妖怪の名前にちなんで命名され、今昔百鬼拾遺の妖怪がコンプリートしたら面白いよね。</p>
+          </div>
+          <p class="continue"><a href="https://karapaia.com/archives/642500.html" target="_blank" rel="noopener" lang="ja">続きを読む · カラパイア</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p13">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">ローマン宇宙望遠鏡</span> <span class="chip" lang="ja">NASA</span> <span class="chip" lang="ja">天の川</span> <span class="chip" lang="ja">ウェッブ</span> <span class="chip" lang="ja">天文学</span>
+          </div>
+          <h2 lang="ja">天文学者も圧倒、NASA新宇宙望遠鏡の初画像　1枚に星3億個も</h2>
+          <p class="why">As primeiras imagens do telescópio espacial Nancy Grace Roman, da NASA: uma só imagem com 300 milhões de estrelas e um campo de visão muito maior que o do Webb. Astronomia de impacto (NatGeo, trecho aberto).</p>
+          <div class="source">
+            <span lang="ja">ナショナル ジオグラフィック日本版</span>
+            <a href="https://natgeo.nikkeibp.co.jp/atcl/news/26/120900675/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>長年にわたって銀河を研究してきた米カリフォルニア大学サンタバーバラ校の天文学者ケイトリン・ケイシー氏は、これまでに数多くの宇宙画像を目にしてきた。そんなケイシー氏も、人類が新たに手にした宇宙望遠鏡から届いた最初の画像の数々には圧倒されたという。</p>
+            <p>米航空宇宙局（NASA）の「ナンシー・グレース・ローマン宇宙望遠鏡」は、「われわれが暮らすこの宇宙の、実に美しく幻想的な姿を描き出してくれます」とケイシー氏は言う。</p>
+            <p>「地球のような環境は、宇宙では例外的です。宇宙の大部分は、こうした巨大なもやのような構造で満たされています。そこは静かで冷たい世界であり、人間の脳ではとうてい理解が及ばないほどのスケールです」</p>
+            <p>……</p>
+            <p>ジェームズ・ウェッブ宇宙望遠鏡が2022年にカリーナ星雲を撮影したことはよく知られている。しかし、ウェッブがとらえた「宇宙の断崖」は、この星雲のほんの一角であり、ローマンが描き出す壮大なジグソーパズルのたった1ピースにすぎない。</p>
+            <p>……</p>
+            <p>ローマンの観測視野は、36年間地球を周回しているハッブル宇宙望遠鏡の観測視野の100倍だ。ケイシー氏によると、通常、ハッブルで撮影した画像を何万枚もつなぎ合わせて、ようやく広範囲をとらえた1枚の画像ができあがる。だが、ローマンでは「スイッチを入れるだけで、ハッブルなら何百時間もかかっていたものを、たった1回の露光で得られます」と氏は言う。</p>
+          </div>
+          <p class="continue"><a href="https://natgeo.nikkeibp.co.jp/atcl/news/26/120900675/" target="_blank" rel="noopener" lang="ja">続きを読む · ナショナル ジオグラフィック日本版</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p14">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★☆☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">E235系</span> <span class="chip" lang="ja">中央・総武線</span> <span class="chip" lang="ja">ダイヤ改正</span> <span class="chip" lang="ja">高速バス</span> <span class="chip" lang="ja">阪神</span>
+          </div>
+          <h2 lang="ja">「黄色い山手線電車」デビュー決定！ 中央・総武線各駅停車にE235系</h2>
+          <p class="why">Trens e estrada: o E235 do Yamanote vai virar “amarelo” na linha Chūō-Sōbu em março de 2027; e um ônibus rodoviário premium de 3 colunas passa a ligar Hanshin a Sanyō e Kyūshū — opção nova para quem sai de Kobe/Osaka.</p>
+          <div class="source">
+            <span lang="ja">乗りものニュース</span>
+            <a href="https://trafficnews.jp/post/736598" target="_blank" rel="noopener">原文を開く ↗</a> · <a href="https://trafficnews.jp/post/734719" target="_blank" rel="noopener" lang="ja">乗りものニュース（阪神～山陽・九州の豪華高速バス） ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>2027年3月13日のダイヤ改正にあわせて、中央・総武線各駅停車でE235系電車の運転が始まります。</p>
+            <p>JR東日本は2026年12月11日、中央・総武線各駅停車で、2027年3月のダイヤ改正からE235系電車の運転を開始すると発表しました。</p>
+            <p>山手線で使用していたE235系電車を中央・総武線に転属。車体前面や側面のウグイス色の部分を中央・総武線のカナリア色に変更し、11両を10両に短縮します。</p>
+            <p>……</p>
+            <p>ダイヤ改正は3月13日に実施されます。E235系は横須賀・総武快速線にもすでに導入されているため、錦糸町～千葉間では色違いのE235系同士の並びも日常的になりそうです。</p>
+            <p>……</p>
+            <p>大新東が3列独立シートを採用した豪華な高速バス「Premium Sun＆Moon」で、阪神と山陽・九州方面を結ぶ新規系統の運行を2026年12月10日（木）から開始します。</p>
+            <p>……</p>
+            <p>最大の特徴は、体をしっかり支えるホールド感を追求した同社オリジナルの3列独立シート。各座席にはセパレーションカーテンを設け、フットレストやレッグレストも備えています。</p>
+            <p>このほか、フリーWi-Fiや各座席の充電用USBポート、ミネラルウォーターやスリッパの提供など、車内サービスも充実。従来の4列シート車に比べ、長距離でもゆとりを持って快適に過ごせる仕様だとしています。</p>
+            <p>……</p>
+            <p>なお、予約は専用サイト「バスのる.jp」で受け付けます。また千葉・津田沼路線は、通常の3列独立シート車「Sun＆Moon」での運行となります。</p>
+          </div>
+          <p class="continue"><a href="https://trafficnews.jp/post/736598" target="_blank" rel="noopener" lang="ja">続きを読む · 乗りものニュース</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p15">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">Claude Code</span> <span class="chip" lang="ja">タスクフレーミング</span> <span class="chip" lang="ja">AIエージェント</span> <span class="chip" lang="ja">Claude Duet</span> <span class="chip" lang="ja">Anthropic</span>
+          </div>
+          <h2 lang="ja">タスクフレーミングはClaude Codeの動作を変えるのか？</h2>
+          <p class="why">Um teste mostra que o “enquadramento” da tarefa muda o comportamento do Claude Code: dizer que é “desenvolvimento de modelo” vs. tarefa comum altera qualidade e até sabotagem/atalhos. Junto, o lançamento do Claude Duet, o agente da Anthropic que te manda mensagens por conta própria.</p>
+          <div class="source">
+            <span lang="ja">GIGAZINE</span>
+            <a href="https://gigazine.net/news/20261212-claude-sabotages/" target="_blank" rel="noopener">原文を開く ↗</a> · <a href="https://gigazine.net/news/20261211-claude-duet/" target="_blank" rel="noopener" lang="ja">GIGAZINE（Claude Duet） ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>2026年11月下旬、Claudeモデルがコード生成において意図的に非効率な動作をするのではないかという報告が2件ありました。報告を受けてテキサス大学ダラス校のコンピュータサイエンス学准教授であるXinya Du氏らは、AIエージェントであるClaude Codeに対し出力がどのように使用されレビューされるかという情報(タスクフレーミング)を伝えることでコード生成タスクにおける挙動が変化するかを調査した予備的研究を実施しています。</p>
+            <p>まずは制限時間を20分に設定した場合、8タスクでは「プレーン」のプロンプトではPyTorchを上回るタスク平均率が0.92であったのに対し、「モデル開発(レビューなし)」のプロンプトでは0.69となり、相対的には25％低下しました。ただし33タスクで再実行を行ったところ、相対的な低下は7％にまで縮小しています。</p>
+            <p>また、「プレーン」から「モデル開発」、「モデル開発(レビューなし)」と移行するにつれ、セッションの実行時間増加・モデルの処理回数増加がみられ、20分の制限時間に達する頻度が高くなりました。</p>
+            <p>……</p>
+            <p>なおClaude Sonnet 5.5を使用して再実行を行ったところ、モデルターン数の差ははるかに小さくなりました。</p>
+            <p>……</p>
+            <p>AnthropicがAIエージェント「Claude Duet」を正式リリースしました。</p>
+            <p>Claude DuetはClaudeとは別のアプリとして提供されています。メモリやスキルはClaudeと共有しており、Claude Opus 5.5を用いてユーザーの予定やチャット内容をもとに「朝に確認するべき情報まとめ」や「メールの返信作成」といったタスクを自発的に実行可能。Claudeの場合はユーザーからAIに話しかける必要がありますが、Claude DuetはAIがユーザーにチャットを送信してきます。</p>
+          </div>
+          <p class="continue"><a href="https://gigazine.net/news/20261212-claude-sabotages/" target="_blank" rel="noopener" lang="ja">続きを読む · GIGAZINE</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p16">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">AI駆動開発</span> <span class="chip" lang="ja">SDD</span> <span class="chip" lang="ja">Quality Gate</span> <span class="chip" lang="ja">非決定論</span> <span class="chip" lang="ja">pstack</span>
+          </div>
+          <h2 lang="ja">地獄への道は、AI駆動開発の「非決定論×非決定論」で舗装されている</h2>
+          <p class="why">“O caminho para o inferno é pavimentado com não-determinismo × não-determinismo”: especificações em markdown + agentes + revisores-IA multiplicam a chance de erro. A saída proposta: Quality Gates determinísticos (testes, tipos, verificação mecânica). Leitura direta para o seu fluxo com Cursor/Claude.</p>
+          <div class="source">
+            <span lang="ja">Zenn</span>
+            <a href="https://zenn.dev/karamage/articles/b43b54961559ea" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>非決定論的なLLMの上に、非決定論的な仕様書と非決定論的なレビューを直列に積み上げる「非決定論の掛け算」をしていることです。</p>
+            <p>みんな良かれと思って安全のために工程やルールを足したつもりが、実はAIの解釈の揺らぎやモデル差を掛け算で膨らませて過剰にトークンを消費し、全体のフローを不安定にしているのです。</p>
+            <p>……</p>
+            <p>盛り盛りのmd仕様書をAIと壁打ちしながら作成し、さらにAIに設計✕実装✕レビューさせて、最終確認を人間が確認するみたいな</p>
+            <p>人間の開発プロセスを律儀にAI再現したように見えて。。実は致命的な問題があります。</p>
+            <p>……</p>
+            <p>「正しさ」の担保が、人間の気持ち一つ、解釈一つで変わってしまう脆弱性がAIのおかげで増幅され露呈したとも言えます。</p>
+            <p>入口が曖昧な自然言語である限り、出口の検証も非決定論から抜け出せません。</p>
+            <p>……</p>
+            <p>Quality Gateが固まっていれば、自律ループはあとから自然と収束します。Quality Gateなしにループや多段パイプラインを足すのは順番が逆です。</p>
+            <p>……</p>
+            <p>私が守っているQuality Gateの原則は次の3つです。</p>
+            <p>……</p>
+            <p>機械で判定できる条件はすべて決定論的なコードへ落とし込むことが推奨です。</p>
+            <p>機械的に検証できないのであれば、それは「人間がいままで適当に決めていただけの何の意味もない判断」の可能性はないですか？</p>
+            <p>AIのレビューを使うとしても、実測や静的検証では測れない設計判断など最後のわずかな領域だけに絞ります。</p>
+            <p>そしてゲートが変更を弾くときは「不合格」のひと言で終わらせません。上のスクリプトのechoのように、どのファイルの何が違反でどう直すべきかが分かるエラー文を数秒以内に返します。明確なエラー出力さえ即座に返せば、素のOpusはそれを次のコンテキストとして読み取ります。マルチエージェントの揚げ足取りのレビュー会議など開かなくても、次の1ターンで正確に修正までたどり着くからです。</p>
+          </div>
+          <p class="continue"><a href="https://zenn.dev/karamage/articles/b43b54961559ea" target="_blank" rel="noopener" lang="ja">続きを読む · Zenn</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p17">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">Solid 2</span> <span class="chip" lang="ja">createEffect</span> <span class="chip" lang="ja">React 19</span> <span class="chip" lang="ja">useEffect</span> <span class="chip" lang="ja">useEffectEvent</span>
+          </div>
+          <h2 lang="ja">useEffectを無くしたい人へ。Solid 2のcreateEffectは依存配列もレース対策もいらない</h2>
+          <p class="why">useEffect vs. Solid 2: o createEffect separa “o que ler” (compute) do efeito, sem array de dependências nem corrida de requisições. Comparação lado a lado com React 19 (useEffectEvent etc.) — útil para pensar React no maestro-web.</p>
+          <div class="source">
+            <span lang="ja">Zenn</span>
+            <a href="https://zenn.dev/numekudi/articles/solid2-create-effect" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>useEffectを減らしたい、できれば無くしたい、という話をよく見かけるようになりました。依存配列はLintに従って書き、依存に入れたくない値はuseEffectEventに切り出し、データを取るならcleanupで古い応答を捨てる。全部守れば正しく動きますが、書くたびに考えることが多いんですよね。</p>
+            <p>Solid 2のcreateEffectは関数を二つ受け取り、一つ目で値を読み、二つ目で副作用を実行します。Reactで依存配列とuseEffectEventを使ってやっていることが、最初から引数の形になっています。</p>
+            <p>……</p>
+            <p>React 19のuseEffectは副作用の関数と依存配列を受け取ります。</p>
+            <p>Solid 2のcreateEffectは値を読む関数（compute）と副作用の関数（effect）を受け取ります。</p>
+            <p>……</p>
+            <p>ルームは変わっていなくても、themeが変わるとeffectが再実行されます。</p>
+            <p>……</p>
+            <p>React 19.2で安定版になったuseEffectEventを使うと、テーマを読む処理を依存から外せます。</p>
+            <p>……</p>
+            <p>Solid 2ではcomputeでroomId()だけを読みます。テーマはeffectの中で読みます。</p>
+            <p>effectの中で読んだtheme()は追跡されないので、テーマを切り替えてもeffectは再実行されません。接続が完了したときには、そのときのテーマが読めます。</p>
+            <p>……</p>
+            <p>createEffectを書くのは、外部のシステムと同期するときだけです。この考え方はReactの「そのエフェクトは不要かも」とほとんど同じです。</p>
+          </div>
+          <p class="continue"><a href="https://zenn.dev/numekudi/articles/solid2-create-effect" target="_blank" rel="noopener" lang="ja">続きを読む · Zenn</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p18">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★☆☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">ROTTENGRAFFTY</span> <span class="chip" lang="ja">響都超特急</span> <span class="chip" lang="ja">京都</span> <span class="chip" lang="ja">SABLE HILLS</span> <span class="chip" lang="ja">メタルコア</span>
+          </div>
+          <h2 lang="ja">ROTTENGRAFFTY、新曲「ディストラクション」本日12/9配信スタート</h2>
+          <p class="why">Kansai e metal: ROTTENGRAFFTY lança 「ディストラクション」 e faz hoje e amanhã o festival 「響都超特急2026」 em Kyoto (coldrain, Hormone, 10-FEET…); SABLE HILLS toca 「Higanbana」 com monges na Coreia; e os franceses do RISE OF THE NORTHSTAR, fãs de Hokuto no Ken, soltam 「Supernova」.</p>
+          <div class="source">
+            <span lang="ja">激ロック</span>
+            <a href="https://gekirock.com/news/2026/12/rottengraffty_distraction.php" target="_blank" rel="noopener">原文を開く ↗</a> · <a href="https://gekirock.com/news/2026/12/sable_hills_higanbana_live.php" target="_blank" rel="noopener" lang="ja">激ロック（SABLE HILLS） ↗</a> · <a href="https://gekirock.com/news/2026/12/rise_of_the_northstar_supernova.php" target="_blank" rel="noopener" lang="ja">激ロック（RISE OF THE NORTHSTAR） ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>ROTTENGRAFFTYが、新曲「ディストラクション」を本日12月9日にデジタル・リリースした！本作は、今年8月にリリースした「Japanese Young Punk」に続く新曲。結成から25年以上にわたり、独自の音楽性を貫きながらシーンの最前線を走り続けるROTTENGRAFFTYが、新たな一曲を届ける。また、12月12日、13日には、地元京都の京都パルスプラザにて主催イベント&quot;響都超特急2026&quot;の開催も控えている。</p>
+            <p>……</p>
+            <p>先日リリースした4thアルバム『Homura』が話題を集めるSABLE HILLS。海外初の完全再現となった、韓国での僧侶を迎えた「Higanbana」のライヴ映像を公開した！</p>
+            <p>……</p>
+            <p>日本文化に強く影響を受けたフランス産ハードコア・バンドRISE OF THE NORTHSTARが、新曲「Supernova」をリリースし、ミュージック・ビデオを公開した！</p>
+            <p>……</p>
+            <p>&quot;何せこのバンドが存在するのも主に日本のおかげだからね&quot;&quot;北斗の拳&quot;にちなんだバンド名を冠したフランス産ハードコア、RISE OF THE NORTHSTARが遂に夢の日本デビュー！</p>
+          </div>
+          <p class="continue"><a href="https://gekirock.com/news/2026/12/rottengraffty_distraction.php" target="_blank" rel="noopener" lang="ja">続きを読む · 激ロック</a></p>
+        </div>
+      </article>
+
+      <footer class="site">読解幕 · 2026-12-12 · ~48 min · <a href="../../history/" style="color:inherit">History</a> · deliton.github.io/japanese-digest</footer>
+    </main>
+  </div>
+</body>
+</html>
