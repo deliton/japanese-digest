@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>読解幕 · 2026-12-13 · Japanese Digest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@400;600;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #0a0a0a;
+      --bg-2: #121212;
+      --bg-card: #161616;
+      --ink: #f5f5f5;
+      --ink-dim: #a8a29a;
+      --ink-mute: #6b6560;
+      --shu: #c41e3a;
+      --shu-hot: #e11d48;
+      --shu-deep: #8b1228;
+      --gold: #d4a017;
+      --gold-soft: #c9a227;
+      --white: #fafafa;
+      --line: #2a2a2a;
+      --line-hot: rgba(196, 30, 58, 0.45);
+      --measure: 42rem;
+      --radius: 4px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .stage-bar {
+      height: 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--shu) 0 48px,
+        var(--white) 48px 56px,
+        #111 56px 64px,
+        var(--gold) 64px 72px,
+        #111 72px 88px
+      );
+    }
+
+    .wrap {
+      width: min(100% - 2rem, 74rem);
+      margin: 0 auto;
+      padding: 2rem 0 4.5rem;
+      display: grid;
+      grid-template-columns: 15.5rem 1fr;
+      gap: 2.75rem;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .wrap { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 1.25rem; }
+      .sidebar { position: static !important; }
+    }
+
+    .sidebar { position: sticky; top: 1.25rem; }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 0.55rem;
+      margin: 0 0 0.35rem;
+    }
+    .brand-mark {
+      font-family: "Shippori Mincho", "Noto Serif JP", serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      line-height: 1;
+    }
+    .brand-mark em {
+      font-style: normal;
+      color: var(--shu);
+    }
+    .brand-sub {
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .meta {
+      color: var(--ink-mute);
+      font-size: 0.8rem;
+      margin: 0 0 1.25rem;
+    }
+
+    .stat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.35rem;
+    }
+    .stat {
+      border: 1px solid var(--line);
+      background: var(--bg-2);
+      padding: 0.32rem 0.65rem;
+      font-size: 0.72rem;
+      color: var(--ink-dim);
+      border-radius: var(--radius);
+    }
+    .stat strong { color: var(--white); font-weight: 700; }
+    .stat.hot {
+      border-color: var(--shu);
+      color: var(--shu-hot);
+      background: rgba(196, 30, 58, 0.1);
+    }
+
+    .toc {
+      border: 1px solid var(--line);
+      background: var(--bg-2);
+      padding: 0.85rem 0.9rem 0.95rem;
+      border-radius: var(--radius);
+    }
+    .toc h2 {
+      margin: 0 0 0.65rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      font-weight: 800;
+    }
+    .toc ol { list-style: none; margin: 0; padding: 0; }
+    .toc li { margin: 0; }
+    .toc a {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: var(--ink-dim);
+      font-size: 0.82rem;
+      padding: 0.38rem 0.2rem;
+      border-bottom: 1px solid transparent;
+    }
+    .toc a:hover { color: var(--white); border-bottom-color: var(--line-hot); }
+    .toc .t-title { font-weight: 600; }
+    .toc .t-min { color: var(--gold); font-size: 0.72rem; font-weight: 700; flex-shrink: 0; }
+
+    .main { max-width: var(--measure); }
+
+    .digest-banner {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      background: #141014;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--shu);
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.78rem;
+      color: var(--ink-dim);
+      line-height: 1.55;
+    }
+    .digest-banner .tag {
+      flex-shrink: 0;
+      background: var(--shu);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      padding: 0.28rem 0.5rem;
+      border-radius: var(--radius);
+    }
+
+    .hero {
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 4.5rem;
+      height: 2px;
+      background: var(--shu);
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--shu-hot);
+      font-weight: 800;
+      margin-bottom: 0.85rem;
+    }
+    .kicker::before {
+      content: "◆";
+      font-size: 0.55rem;
+      color: var(--gold);
+    }
+    .hero h1 {
+      font-family: "Shippori Mincho", "Noto Serif JP", serif;
+      font-size: clamp(1.85rem, 4vw, 2.55rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0 0 0.75rem;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--ink-dim);
+      font-size: 0.98rem;
+      max-width: 36rem;
+    }
+
+    article.piece {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    article.piece::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--shu) 0%, var(--shu) 35%, var(--gold) 35%, var(--gold) 42%, transparent 42%);
+    }
+
+    .piece-inner { padding: 1.6rem 1.55rem 1.35rem; }
+
+    .piece-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.85rem;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      background: #111;
+      color: var(--ink-dim);
+      padding: 0.22rem 0.6rem;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border-radius: var(--radius);
+    }
+    .chip.interest {
+      border-color: var(--shu);
+      color: var(--shu-hot);
+      background: rgba(196, 30, 58, 0.12);
+    }
+    .chip.mins {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: transparent;
+    }
+
+    .piece h2 {
+      font-family: "Noto Serif JP", "Shippori Mincho", "Yu Mincho", serif;
+      font-size: 1.38rem;
+      font-weight: 700;
+      line-height: 1.5;
+      margin: 0 0 0.6rem;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+
+    .why {
+      margin: 0 0 1rem;
+      color: var(--ink-dim);
+      font-size: 0.9rem;
+      border-left: 2px solid var(--gold);
+      padding-left: 0.85rem;
+    }
+
+    .source {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.1rem;
+      font-size: 0.76rem;
+      color: var(--ink-mute);
+      margin-bottom: 1.25rem;
+    }
+    .source a {
+      color: var(--shu-hot);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .source a:hover { color: var(--gold); }
+
+    .ja {
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      font-size: 1.08rem;
+      line-height: 2;
+      letter-spacing: 0.03em;
+      color: #ebe7e1;
+    }
+    .ja p { margin: 0 0 1.15em; }
+    .ja p:last-child { margin-bottom: 0; }
+
+    .continue {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.86rem;
+    }
+    .continue a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border-bottom: 2px solid var(--shu);
+      padding-bottom: 0.1rem;
+    }
+    .continue a:hover {
+      color: var(--shu-hot);
+      border-bottom-color: var(--gold);
+    }
+
+    footer.site {
+      max-width: var(--measure);
+      margin-top: 1.75rem;
+      color: var(--ink-mute);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    footer.site::before {
+      content: "";
+      width: 1.25rem;
+      height: 2px;
+      background: var(--shu);
+    }
+
+  
+    .excerpt-label { font-size: 0.66rem; letter-spacing: 0.18em; color: var(--gold); font-weight: 800; margin: 0 0 0.6rem; }
+    .brand-sub a, .stat a { color: var(--gold); text-decoration: none; }
+    .toc .t-min { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <div class="stage-bar" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" lang="ja">読解<em>幕</em></span>
+      </div>
+      <p class="brand-sub">Kabuki Digest · <a href="/japanese-digest/history/">History</a></p>
+      <p class="meta">2026-12-13 · America/Sao_Paulo</p>
+      <div class="stat-row">
+        <span class="stat"><strong>45</strong> min</span>
+        <span class="stat"><strong>15</strong> pieces</span>
+        <span class="stat"><strong>~11,000</strong> 字</span>
+        <span class="stat"><a href="/japanese-digest/history/">History</a></span>
+      </div>
+
+      <nav class="toc" aria-label="Índice">
+        <h2 lang="ja">本日の演目</h2>
+        <ol>
+          <li>
+            <a href="#p1">
+              <span class="t-title" lang="ja">討ち入り前夜に「47人で蕎麦」は創作？――史料に残る赤穂浪士の“最後の食事”</span>
+              <span class="t-min">4′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p2">
+              <span class="t-title" lang="ja">正史に名がないのに神になった歌人――柿本人麻呂とは何者か</span>
+              <span class="t-min">4′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p3">
+              <span class="t-title" lang="ja">片腕で千人斬り、自ら左腕を断った武士も――土屋昌恒と伊庭八郎</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p4">
+              <span class="t-title" lang="ja">身分を隠して潜入取材、不倫も自ら暴露――大正の女性記者・宮田文子</span>
+              <span class="t-min">4′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p5">
+              <span class="t-title" lang="ja">120品のうち10品しか食べない――西太后の食卓と、残った料理の行方</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p6">
+              <span class="t-title" lang="ja">政界を魅了した「芸の新橋」――吉田茂の妻・小りんと麻生和子</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p7">
+              <span class="t-title" lang="ja">ダークマターがついに見つかった？――地下1.5kmで、謎の衝突がたった1回</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p8">
+              <span class="t-title" lang="ja">生命の材料はどう結び付いたのか――小惑星ベンヌの砂が示した化学反応</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p9">
+              <span class="t-title" lang="ja">満月の前は眠りが遅くなる――人間の睡眠は「月の重力」と連動していた？</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p10">
+              <span class="t-title" lang="ja">メモした途端に忘れるのは、脳が「わざと」手放すから？</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p11">
+              <span class="t-title" lang="ja">ヒトとチンパンジーは本当に99%同じ？――「数え方」で変わる答え</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p12">
+              <span class="t-title" lang="ja">線路幅762mmのナローゲージ「四日市あすなろう鉄道」／チョコ色の山手線</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p13">
+              <span class="t-title" lang="ja">Claude Codeに「承認」と返した28件を振り返る</span>
+              <span class="t-min">4′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p14">
+              <span class="t-title" lang="ja">Grok Build（旧Cursor）の .cursor/rules と AGENTS.md・CLAUDE.md</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p15">
+              <span class="t-title" lang="ja">hide、没後28年を経ても愛される理由</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <div class="digest-banner">
+        <span class="tag">TRIAGE</span>
+        <span>Destaque: 忠臣蔵 e o samurai de um braço só (Japaaan), Hitomaro, Miyata Fumiko e Cixi (草の実堂), gueixas de Shinbashi e Bennu (産経). Ciência: matéria escura (NatGeo), lua e sono (カラパイア), memória e DNA 99% (ナゾロジー). Trens (乗りものニュース). Dev: Claude Code e Grok Build/AGENTS.md (Zenn). Música: hide (Real Sound). Pontos fracos: BUSHOO!JAPAN fora do ar no feed hoje; 神戸新聞 só com trechos pagos curtos (Hyōgo só via santuário de Hitomaro em Akashi); 産経 e NatGeo com trecho aberto curto; sem novidades de BABYMETAL/BAND-MAID.</span>
+      </div>
+
+      <header class="hero">
+        <div class="kicker">Daily curated reading</div>
+        <h1 lang="ja">忠臣蔵の「47人で蕎麦」は創作？、謎の歌聖・柿本人麻呂、片腕で戦った土屋昌恒と伊庭八郎、大正の女性記者・宮田文子、西太后の120品、芸の新橋と吉田茂、ダークマターの衝突1回、ベンヌの砂と生命の起源、月の重力と睡眠、メモすると忘れる脳、ヒトとチンパンジー99%の数え方、四日市あすなろう鉄道とチョコ色の山手線、Claude Codeへの「承認」28件、Grok Build（旧Cursor）とAGENTS.md、hide生誕62年</h1>
+        <p lang="ja">明日12月14日は赤穂浪士の討ち入りの日。今日の幕開けは、「47人で蕎麦」の名場面は本当かという問いから。続いて、正史に名を残さずに神となった柿本人麻呂、片腕で戦い抜いた二人の武士、潜入取材で名を上げた大正の女性記者・宮田文子、120品の料理を並べた西太后、そして政界を魅了した「芸の新橋」。科学は、地下1.5kmのダークマター候補、小惑星ベンヌの砂、月の重力と睡眠、メモした途端に忘れる脳、「99%同じ」の数え方。乗りものは線路幅762mmの四日市あすなろう鉄道とチョコ色の山手線。AI・開発ではClaude Codeへの短い「承認」とGrok Build（旧Cursor）のルール。最後は生誕62年のhide。約45分の読解です。</p>
+      </header>
+
+      <article class="piece" id="p1">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">4 min</span> <span class="chip" lang="ja">忠臣蔵</span> <span class="chip" lang="ja">赤穂浪士</span> <span class="chip" lang="ja">討ち入り</span> <span class="chip" lang="ja">吉良邸</span> <span class="chip" lang="ja">元禄</span>
+          </div>
+          <h2 lang="ja">12月14日は『忠臣蔵』討ち入り！赤穂浪士の「47人で蕎麦」は創作？史料に残る“最後の食事”</h2>
+          <p class="why">Amanhã (14/12) é o aniversário do ataque dos 47 rōnin de Akō. A cena clássica dos 47 comendo soba no andar de cima de uma loja antes do ataque? As fontes dizem outra coisa: nem eram 47, nem era loja de soba. O que eles realmente comeram, e como o teatro (Chikamatsu, 仮名手本忠臣蔵) criou o mito.</p>
+          <div class="source">
+            <span lang="ja">Japaaan（ジャパーン）</span>
+            <a href="https://mag.japaaan.com/archives/298895" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>12月14日は、赤穂浪士が吉良邸へ討ち入った日。年末の風物詩として親しまれてきた『忠臣蔵』のドラマでは、「討ち入りの前に47人が両国の蕎麦屋の二階に集まり、最後の蕎麦をすする」場面がおなじみです。</p>
+            <p>決戦を前にした浪士たちが蕎麦を囲む姿は、実に絵になります。ところが当時の史料を確かめてみると、この名場面は事実とは大きく異なっているのです。</p>
+            <p>47人全員でもなければ、場所も蕎麦屋の二階ではない。</p>
+            <p>討ち入り前日の12月13日から当日にかけて、浪士たちは実際にどこで、何を食べていたのでしょうか。史料に残る意外な記録をたどります。</p>
+            <p>……</p>
+            <p>一方、1703（元禄16）3月成立の『易水連袂録』には、「ウドン屋久兵衛」の店に浪士たちが集まり、うどんやそば切り、酒肴を口にしたという話が出てきます。</p>
+            <p>さらに、創作物である『正史実伝いろは文庫』にも、赤穂浪士24、25人が饂飩屋久兵衛の店に集まり、蕎麦きりを食べる場面が描かれています。</p>
+            <p>こうして見ると、浪士たちが蕎麦やうどんを囲んだという話そのものは、討ち入り直後から語られていたようです。ただし、早くから語られていたことと、それが史実であることは別の話です。後世の物語と実際の記録は、分けて考える必要があります。</p>
+            <p>もう一つ気になるのが、『泉岳寺書上』に登場する「手打ち蕎麦」という表現です。</p>
+            <p>……</p>
+            <p>では、実際に浪士たちは何を食べていたのでしょうか。記録から確認できるものは、大きく二つあります。</p>
+            <p>一つは、12月13日の夕方のことです。同志たちは酒肴を用意し、今生の暇乞いとして盃を交わしました。翌日の討ち入りを前にした、最後の別れの席だったと考えられます。もう一つは、討ち入り当日の12月14日です。</p>
+            <p>……</p>
+            <p>赤穂事件を題材にした芝居は、討ち入りの翌1703（元禄16）年、正月に上演された『傾城阿佐間曽我』が最初とされています。</p>
+            <p>その後、1706年（宝永3）年には近松門左衛門の『碁盤太平記』が上演され、さらに1748（寛延元）年には、あの『仮名手本忠臣蔵』が初演されて大入りとなりました。</p>
+            <p>……</p>
+            <p>歴史の面白さは、こうした物語と史実のわずかな食い違いを確かめていくところにもあるのではないでしょうか。</p>
+          </div>
+          <p class="continue"><a href="https://mag.japaaan.com/archives/298895" target="_blank" rel="noopener" lang="ja">続きを読む · Japaaan（ジャパーン）</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p2">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">4 min</span> <span class="chip" lang="ja">柿本人麻呂</span> <span class="chip" lang="ja">万葉集</span> <span class="chip" lang="ja">歌聖</span> <span class="chip" lang="ja">飛鳥</span> <span class="chip" lang="ja">柿本神社（明石）</span>
+          </div>
+          <h2 lang="ja">正史に名がないのに死後は神となった謎の歌人「柿本人麻呂」とは何者だったのか？</h2>
+          <p class="why">Kakinomoto no Hitomaro, o maior poeta do Man’yōshū, não aparece em nenhuma história oficial: não se sabe onde nasceu, nem quando morreu. Mesmo assim, virou “santo da poesia” e até divindade (com santuário em Akashi, Hyōgo). Poemas lindos com tradução para japonês moderno: ótimo para treinar leitura clássica.</p>
+          <div class="source">
+            <span lang="ja">草の実堂</span>
+            <a href="https://kusanomido.com/study/history/japan/asuka/137610/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>7世紀後半から8世紀初頭にかけて活躍した、『万葉集』を代表する歌人・柿本人麻呂（かきのもとのひとまろ）。</p>
+            <p>後世には「歌聖」と称えられ、和歌の神としても信仰されるようになった。</p>
+            <p>しかし、その生涯は驚くほど謎に包まれており、生まれた場所も具体的な経歴も、生没年さえ明らかではない。</p>
+            <p>宮廷で皇族の死を悼む壮大な歌を詠んだ人麻呂は、自らも遠く離れた土地で、妻を思いながら死を迎えたと伝えられている。</p>
+            <p>……</p>
+            <p>一方、その官位については、後世の記録と『万葉集』の記述に食い違いがある。</p>
+            <p>『古今和歌集』の仮名序では正三位という高い位を与えられているが、『万葉集』では、人麻呂の死を伝える題詞（歌の由来などを記した説明文）に「死」の字が用いられている。</p>
+            <p>……</p>
+            <p>『万葉集』には、人麻呂の作と明記された歌が長歌16首、短歌61首あり、異伝などを含めればさらに多くなる。</p>
+            <p>また「柿本人麻呂歌集」から採られたと記される歌も約370首あるが、そのすべてを人麻呂自身が詠んだとは限らない。</p>
+            <p>人麻呂の歌の特徴として第一に挙げられるのは、雄大で格調高い長歌である。長歌とは、五音と七音を繰り返し、最後を五・七・七で結ぶ形式の和歌だ。</p>
+            <p>なかでも高市皇子の挽歌（巻二・一九九）は、『万葉集』で最も長い歌として知られる。</p>
+            <p>……</p>
+            <p>「ささなみの　志賀の大わだ　淀むとも　昔の人に　またも逢はめやも」『万葉集』巻一・三一</p>
+            <p>―志賀の入り江の水は昔と変わらず淀んでいても、昔の人々に再び会うことはできないだろう―。</p>
+            <p>……</p>
+            <p>さらに約100年後に成立した『拾遺和歌集』には、人麻呂の作とされる歌が103首も収められた。</p>
+            <p>そこには『万葉集』では作者不明とされていた歌も含まれており、後世の歌人たちの間で人麻呂の名声がいかに高まっていたかが分かる。</p>
+            <p>……</p>
+            <p>「鴨山の　岩根しまける　我をかも　知らにと妹が　待ちつつあるらむ」『万葉集』巻二・二二三</p>
+            <p>―鴨山の岩を枕にして横たわっている私のことを知らず、妻は今も帰りを待っているのだろうか―。</p>
+            <p>これに続いて、人麻呂の妻と記される依羅娘子（よさみのおとめ）が、夫の死を悲しんで詠んだ二首が収められている。</p>
+            <p>「直の逢ひは　逢ひかつましじ　石川に　雲立ち渡れ　見つつ偲はむ」『万葉集』巻二・二二五</p>
+            <p>―もう直接会うことはできないだろう。石川に雲よ立ち渡っておくれ。その雲を眺めながら、あの人を偲ぼう―。</p>
+            <p>人麻呂は晩年、官人として石見に赴き、そこで亡くなったとも考えられている。</p>
+            <p>……</p>
+            <p>まるで濃い霧に包み込まれるように、謎に満ちた人麻呂の生涯。それでも残された歌からは、千年以上の時を隔てた私たちにも、その悲しみや愛情が伝わってくるのである。</p>
+          </div>
+          <p class="continue"><a href="https://kusanomido.com/study/history/japan/asuka/137610/" target="_blank" rel="noopener" lang="ja">続きを読む · 草の実堂</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p3">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">土屋昌恒</span> <span class="chip" lang="ja">武田勝頼</span> <span class="chip" lang="ja">伊庭八郎</span> <span class="chip" lang="ja">箱館戦争</span> <span class="chip" lang="ja">幕末</span>
+          </div>
+          <h2 lang="ja">片腕で千人斬り、自ら左腕を断った武士も…死の淵でも刃を置かなかったサムライ2人</h2>
+          <p class="why">Dois samurais que lutaram com um braço só: Tsuchiya Masatsune, que segurava um cipó num desfiladeiro enquanto lutava para dar tempo a Takeda Katsuyori de cometer seppuku (o “片手千人斬り”), e Iba Hachirō, que perdeu o braço esquerdo e seguiu lutando até Hakodate.</p>
+          <div class="source">
+            <span lang="ja">Japaaan（ジャパーン）</span>
+            <a href="https://mag.japaaan.com/archives/298669" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>刀を振るう武士にとって、片腕を封じられることは「死」を意味します。</p>
+            <p>それでも絶体絶命の窮地でなお退かず、主君や信念のために命を燃やし尽くした男たちがいました。</p>
+            <p>……</p>
+            <p>その後、天正10年(1582)の甲州征伐で織田軍によって武田軍が壊滅状態に陥り、家臣たちが相次いで離反していく中で昌恒は武田家当主、武田勝頼のもとにいました。</p>
+            <p>そして、敗色が濃厚となり勝頼が天目山にて自害を覚悟した際、昌恒は自害の時間を稼ぐため織田軍相手に奮戦します。</p>
+            <p>この時、昌恒は地の利を生かして狭い崖道に織田軍を迎え撃ち、自身は崖下へ落ちないように片手で蔓を掴んでいたので、もう片方の腕のみで戦いました。</p>
+            <p>昌恒の奮戦によって勝頼は邪魔されることなく自害を果たし、目的を達成した昌恒も勝頼の後を追うように最期を迎えました。</p>
+            <p>不安定かつ片手ながらも昌恒は千人の織田軍を崖下の川へ突き落したので、その川は3日間赤く染まったままだったそうです。</p>
+            <p>この功績によって、昌恒は『片手千人斬り』の異名と伝説を残しました。</p>
+            <p>……</p>
+            <p>慶応2年(1866)、八郎が以前に所属していた江戸幕府軍の部隊、奥詰隊が遊撃隊となると八郎も加入します。</p>
+            <p>そして慶応4年(1868)に鳥羽伏見の戦いが勃発すると遊撃隊は上洛し、新政府軍と戦いますが、敗れてしまったので江戸へ退却します。</p>
+            <p>……</p>
+            <p>主君のために戦った土屋昌恒と幕府軍の勝利のために戦った伊庭八郎の目的は違えど、戦わなければならない状況に置かれていたのは事実です。</p>
+            <p>そんな状況下で片腕となっても戦い続けた2人の生き方には目的を達成するまでは死んでも諦めてはならない折れることのない意志を感じとれました。</p>
+          </div>
+          <p class="continue"><a href="https://mag.japaaan.com/archives/298669" target="_blank" rel="noopener" lang="ja">続きを読む · Japaaan（ジャパーン）</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p4">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">4 min</span> <span class="chip" lang="ja">宮田文子</span> <span class="chip" lang="ja">大正</span> <span class="chip" lang="ja">婦人記者</span> <span class="chip" lang="ja">潜入取材</span> <span class="chip" lang="ja">パリ</span>
+          </div>
+          <h2 lang="ja">新聞社の重役との不倫を自ら暴露！大正時代に世間を騒がせた女性記者・宮田文子</h2>
+          <p class="why">Miyata Fumiko, repórter da era Taishō que fazia reportagens disfarçada em casas de chá e mansões, tentou ser atriz com Tsubouchi Shōyō, fugiu de um marido violento para Xangai e acabou em Paris, onde levou um tiro no rosto de um amante. A “vamp de Paris”: uma vida que parece romance.</p>
+          <div class="source">
+            <span lang="ja">草の実堂</span>
+            <a href="https://kusanomido.com/study/history/japan/shouwa/137011/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>女性の社会進出が目立つようになってきた明治後期から大正時代。</p>
+            <p>「良妻賢母」が女性の理想とされていた一方で、経済の発展に伴い、女性が家庭の外で働く機会も増えていきました。</p>
+            <p>……</p>
+            <p>取材する側でありながら、自らの人生も記事になりそうなほど波瀾万丈だった文子。その半生をたどってみましょう。</p>
+            <p>……</p>
+            <p>明治21年（1888）7月21日、文子は愛媛県松山市唐人町（現在の三番町）に生まれました。</p>
+            <p>……</p>
+            <p>するとこれが認められ、著名な貴婦人の自宅を訪問して記事を書く、という試験的な仕事を得ます。</p>
+            <p>ところが周囲からは「新聞社は誘惑が多い、早く嫁に行った方がいい」と猛反対され、すっかり記者になる意欲を失ってしまいました。</p>
+            <p>……</p>
+            <p>気落ちしていた文子が次に興味を持ったのは、婦人雑誌で特集されていた華やかな女優たちの世界でした。</p>
+            <p>文子は早速、人気女優の松井須磨子（まついすまこ）を訪ねます。</p>
+            <p>すると須磨子から「女優になるなら坪内逍遥（つぼうちしょうよう）の文芸協会に入るとよい」と勧められました。</p>
+            <p>……</p>
+            <p>正月早々、文子は逍遥が滞在していた熱海の別荘まで出向き、念願の入会を許されました。</p>
+            <p>……</p>
+            <p>その理由については、後に出版した自著でも詳しく語っていません。</p>
+            <p>その後は朝鮮で宿屋を始めようと釜山まで渡るなど、職を模索する日々が続きます。</p>
+            <p>東京に戻った文子は、中央新聞の婦人記者募集の広告を目にし、再び新聞記者の道を選びました。</p>
+            <p>大正2年（1913）、中央新聞に採用された文子は「なでしこ」の筆名で紙面に登場するようになりました。</p>
+            <p>……</p>
+            <p>こちらも好評を博し、文子は人気記者として脚光を浴びるようになります。</p>
+            <p>……</p>
+            <p>文子が体を張った潜入取材に乗り出した背景には、新聞社内での男女関係をめぐる騒動があったといいます。</p>
+            <p>……</p>
+            <p>現地では新聞記者として働いたり、化粧品や人形を売ったりして生計を立てながら、天津、大連、朝鮮の京城（現在のソウル）などを転々としました。</p>
+            <p>それでも夫の追跡は続き、数年間に及ぶ逃亡生活の末、警察の介入によって離婚が成立しました。</p>
+            <p>ようやく自由の身となった文子は帰国し、やがて小説家の武林無想庵（たけばやしむそうあん）と出会います。</p>
+            <p>大正9年（1920）、文子は無想庵と三度目の結婚をし、夫とともにかつて憧れたフランスへと渡りました。</p>
+            <p>しかし今度は、愛人に顔を銃撃されるという衝撃的な事件に巻き込まれます。</p>
+            <p>後に「パリの妖婦（ヴァンプ）」と呼ばれた文子の波瀾万丈な人生については、次回ご紹介しましょう。</p>
+          </div>
+          <p class="continue"><a href="https://kusanomido.com/study/history/japan/shouwa/137011/" target="_blank" rel="noopener" lang="ja">続きを読む · 草の実堂</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p5">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">西太后</span> <span class="chip" lang="ja">清朝</span> <span class="chip" lang="ja">宮廷料理</span> <span class="chip" lang="ja">義和団</span> <span class="chip" lang="ja">北京</span>
+          </div>
+          <h2 lang="ja">「贅沢すぎた西太后」料理120品のうち10品しか食べなかった 〜残りはどうなった？</h2>
+          <p class="why">A imperatriz viúva Cixi recebia 120 pratos por refeição e comia uns 10: ninguém podia saber seus favoritos, por medo de veneno. Para onde ia o resto (eunucos, damas da corte, o banquete de Ano-Novo com 500 eunucos em fila) e a fuga de Pequim em 1900, quando nem com prata se achava comida.</p>
+          <div class="source">
+            <span lang="ja">草の実堂</span>
+            <a href="https://kusanomido.com/study/history/chinese/shin/138418/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>今から120年ほど前、清朝末期の北京の宮廷では、食事のたびに豪華な料理が食卓を埋め尽くしていた。</p>
+            <p>食卓の主は、皇帝をもしのぐ権力を握っていた西太后（せいたいごう）である。</p>
+            <p>……</p>
+            <p>西太后に仕えた宮女・栄児（えいじ）の昔語りをまとめた『宮女談往録』によれば、西太后が何を好むのかは、実は料理人でさえ知らなかったという。</p>
+            <p>好物が知れ渡ると、その料理に毒を盛られる恐れがあったからである。</p>
+            <p>……</p>
+            <p>ところがしばらくして西太后が食卓に近づいてくると、皇后や女官たちは反射的に全員立ち上がってしまったという。</p>
+            <p>……</p>
+            <p>残った料理は、去勢されて宮廷に仕えた「宦官」たちにも分け与えられた。</p>
+            <p>なかでも宮女の栄児が「天下一の宴」と語ったのが、旧暦の元日の晩餐である。</p>
+            <p>この夜は、選び抜かれた500人の宦官が厨房から食堂まで一列に並び、灯籠の明かりのなかで次々と料理を送り届けた。</p>
+            <p>……</p>
+            <p>一方で、許しもなく残り物に手を出し、罰を受けた宦官たちもいる。</p>
+            <p>女官の徳齢によれば、ある日、西太后が女官たちに与えた菓子の残りを、宦官たちが勝手に食べてしまったことがあった。</p>
+            <p>……</p>
+            <p>もっとも宦官たちは、給料の何倍もの金をほかの手段で稼いでいる者が多く、この程度の罰は気にも留めなかったようである。</p>
+            <p>……</p>
+            <p>北京には、専門の者が宮中の食べ残しを集めて運び出し、貧しい人々に安く売っていたという話が伝わっている。</p>
+            <p>……</p>
+            <p>これは女官の徳齢が宮廷に招かれる3年前、1900年のことだ。</p>
+            <p>……</p>
+            <p>この年、西太后は外国人の排斥を掲げる義和団（ぎわだん）を後押しして列強に宣戦を布告した。</p>
+            <p>しかし8か国の連合軍に北京へ攻め込まれ、西太后は庶民の服に着替えて、都から逃げ出した。</p>
+            <p>沿道の町は敗残兵などに荒らされており、銀を出しても食べ物は手に入らなかった。</p>
+            <p>……</p>
+            <p>1902年1月、西太后はようやく北京へ戻ったが、その翌年、宮中に入った徳齢が目にした食卓には、およそ150種類もの料理が並んでいた。</p>
+            <p>飢えのつらさを身をもって知ったはずの西太后も、宮廷に戻れば昔の習わしどおり、食べきれるはずもないごちそうをふたたび残していたのである。</p>
+          </div>
+          <p class="continue"><a href="https://kusanomido.com/study/history/chinese/shin/138418/" target="_blank" rel="noopener" lang="ja">続きを読む · 草の実堂</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p6">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">新橋花柳界</span> <span class="chip" lang="ja">吉田茂</span> <span class="chip" lang="ja">芸者</span> <span class="chip" lang="ja">昭和</span> <span class="chip" lang="ja">麻生和子</span>
+          </div>
+          <h2 lang="ja">政界を魅了した「芸の新橋」　吉田茂元首相の妻・小りんと娘の麻生和子が触れた粋</h2>
+          <p class="why">O 花柳界 de Shinbashi, o salão secreto da política no Japão Shōwa: Yoshida Shigeru e sua companheira gueixa Korin, a filha Asō Kazuko, e a regra de nunca vazar uma conversa da お座敷. Vocabulário de artes tradicionais (立方・地方).</p>
+          <div class="source">
+            <span lang="ja">産経新聞</span>
+            <a href="https://www.sankei.com/article/20261210-N3HNMQPIW5MSRBUMMCGFCVMWXI/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>幕末に興り、明治時代に政財界の社交場として発展した新橋花柳界には、今も日本有数の料亭が集い、高い技芸を誇る芸者衆が「芸の新橋」の伝統をつないでいる。一見さんお断りの格式高いこの街は、林真理子さんが10月まで産経新聞に連載した小説「ファースト・ドーター、アンド…」の主人公、麻生和子が舞踊の手ほどきを受けた場所でもある。10代の頃から和子が触れた新橋の伝統と、その父である吉田茂元首相を支えた新橋芸者「小りん」の足跡を訪ねた。</p>
+            <p>……</p>
+            <p>新橋花柳界は東銀座から築地周辺に広がり、同組合には6軒の料亭と、踊りを担当する「立方（たちかた）」、唄・三味線を担う「地（じ）方（かた）」合わせて約40人の芸者衆が所属する。立方は花柳流、尾上流、西川流の3流派のいずれかに入門し、各家元の直弟子として指導を受ける。女性である芸者がりりしい「男役」を演じるのも新橋ならではの特色だ。</p>
+            <p>吉田茂らが夜な夜な集った昭和の全盛期、新橋は政財界のトップ層だけが利用を許される社交場だった。お座敷で交わされる会話を絶対に漏らさない秘密保持の姿勢が、信頼とブランドを築き上げた。</p>
+            <p>顧客の目も肥えていた。「宮沢喜一元首相はご自身も芸をなさっていたので、若い私たちが踊ると『あんたの踊りは踊りじゃない』とはっきり仰る。悔しさを糧に、お稽古に励んだ」と、小いくさんは振り返る。</p>
+          </div>
+          <p class="continue"><a href="https://www.sankei.com/article/20261210-N3HNMQPIW5MSRBUMMCGFCVMWXI/" target="_blank" rel="noopener" lang="ja">続きを読む · 産経新聞</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p7">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">ダークマター</span> <span class="chip" lang="ja">サンフォード地下研究施設</span> <span class="chip" lang="ja">素粒子</span> <span class="chip" lang="ja">宇宙</span> <span class="chip" lang="ja">LZ実験</span>
+          </div>
+          <h2 lang="ja">ダークマターがついに見つかった？ 地下1.5kmで謎の衝突が1回</h2>
+          <p class="why">Em 16/6/2023, a 1,5 km de profundidade em Dakota do Sul, uma única colisão misteriosa: talvez o melhor sinal até hoje de uma partícula WIMP de matéria escura (chance de acaso: ~0,5%). Pesquisadores animados, mas cautelosos (NatGeo, trecho aberto).</p>
+          <div class="source">
+            <span lang="ja">ナショナル ジオグラフィック日本版</span>
+            <a href="https://natgeo.nikkeibp.co.jp/atcl/news/26/090700495/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>2023年6月16日、深さ約1500mの地中で、正体の分からない何かがぶつかった。それは、ごくありふれた粒子どうしの衝突だった可能性もあった。けれども物理学者たちは、既知の現象だけでこれほどの衝突が偶然起こる確率は約0.5%にすぎず、かつて検出したことがないもの、すなわち謎のダークマター粒子によって起こった可能性があるという研究結果を発表した。査読前の論文は2026年9月に投稿された。</p>
+            <p>……</p>
+            <p>研究者たちは数十年にわたり、ダークマター粒子そのものを探す代わりに、それらが通常の物質に残す可能性のある痕跡（壁に映った影や砂の上の足跡のようなもの）を探し求めてきた。</p>
+            <p>米国サウスダコタ州のサンフォード地下研究施設で発生した今回の微小な衝突は、ダークマターが「弱く相互作用する重い粒子（WIMP）」から構成されていることを示す、これまでで最も有力な兆候かもしれない。</p>
+            <p>「私たちは興奮していますが、慎重でなければならないとも思っています」と、米スタンフォード大学の素粒子物理学者で、この研究に関わった多数の専門家の1人であるダニエル・アケリブ氏は語る。</p>
+            <p>過去にも他の実験で、ダークマター粒子の候補が示唆されたことはあったが、それらは最終的に実を結ばなかった。研究者がWIMPのシグナルを検証するためには、さらなるデータが必要となる。</p>
+            <p>……</p>
+            <p>ダークマターは1930年代には「見えない質量」としてその存在が推測され、1970年代には特異な粒子ではないかと考えられるようになった。ダークマターが宇宙の物質に占める割合は、目に見える宇宙に関する豊富な観測結果と、銀河を形作っていると思われる重力の見積もりから導かれた。</p>
+          </div>
+          <p class="continue"><a href="https://natgeo.nikkeibp.co.jp/atcl/news/26/090700495/" target="_blank" rel="noopener" lang="ja">続きを読む · ナショナル ジオグラフィック日本版</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p8">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">ベンヌ</span> <span class="chip" lang="ja">オシリス・レックス</span> <span class="chip" lang="ja">リン</span> <span class="chip" lang="ja">生命の起源</span> <span class="chip" lang="ja">小惑星</span>
+          </div>
+          <h2 lang="ja">生命の材料はどう結び付いたのか　小惑星ベンヌの砂が示した、生命誕生につながる化学反応</h2>
+          <p class="why">Grãos do asteroide Bennu mostram ligações de éster de fosfato (o mesmo tipo do esqueleto do DNA/RNA) formadas sem vida: a água do gelo derretido dissolveu os ingredientes e, ao secar, ajudou a juntá-los. Uma pista para a origem da vida, com a JAMSTEC no meio.</p>
+          <div class="source">
+            <span lang="ja">産経新聞</span>
+            <a href="https://www.sankei.com/article/20261213-XCODQ6ZDJRMZ3PRXX3TUYBCJBI/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>私たちの体をつくる分子は、生命がまだなかった時代に、どう生まれたのか。生命の起源に迫る手掛かりが、宇宙から届いた小惑星ベンヌの砂に残っていた。海洋研究開発機構（JAMSTEC）などの国際共同研究チームが、生物の働きなしに、遺伝情報を担う核酸などの分子にも使われる結合ができた証拠を見つけた。舞台は、氷と岩石でできた太古の天体。氷が解けて生まれた水が岩石から材料を溶かし出し、今度はその水が失われることで、分子の結び付きを助けた可能性が見えてきた。</p>
+            <p>……</p>
+            <p>たとえば、DNAやRNAでは糖とリン酸が交互につながり、長い鎖の骨格をつくる。この結合では、有機物の炭素とリンが酸素を間に挟んで結び付く。同じ種類の結合を持つ物質の仲間が「リン酸エステル」だ。こうした結合をつくることが、生命誕生への重要な段階となる。</p>
+            <p>……</p>
+            <p>有機物が生物の働きなしにもできることは分かっている。ベンヌでは既に、タンパク質の材料となるアミノ酸や糖などの有機物と、水に溶けやすいリン酸を含む鉱物が見つかっていた。それならば、両者が結び付いた分子もあるのではないか。平川氏はそう考えた。</p>
+          </div>
+          <p class="continue"><a href="https://www.sankei.com/article/20261213-XCODQ6ZDJRMZ3PRXX3TUYBCJBI/" target="_blank" rel="noopener" lang="ja">続きを読む · 産経新聞</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p9">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">月</span> <span class="chip" lang="ja">睡眠</span> <span class="chip" lang="ja">重力</span> <span class="chip" lang="ja">潮汐</span> <span class="chip" lang="ja">概月リズム</span>
+          </div>
+          <h2 lang="ja">人間の睡眠は月の重力と連動している。満月と新月は寝る時間が遅くなる</h2>
+          <p class="why">Por que dormimos mais tarde perto da lua cheia e também da lua nova (sem luar nenhum)? Um estudo com macacos titi na Amazônia (Brasil e Peru) sugere que a culpa é a força de maré da lua, não a luz. Curioso e com vocabulário científico útil.</p>
+          <div class="source">
+            <span lang="ja">カラパイア</span>
+            <a href="https://karapaia.com/archives/642698.html" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>月が人間の睡眠に影響を及ぼしている。満月が近づくと寝る時刻が遅くなることは以前から知られていたが、その原因については議論が続いていた。</p>
+            <p>これまでの研究では月の光が主な要因と言われていた。だが、月の見えない新月も寝るのが遅くなり、睡眠が短くなる理由が説明できなかった。</p>
+            <p>……</p>
+            <p>ただし同じ研究では、新月前の数日にも寝る時刻が遅くなり、睡眠が短くなっていたことも報告されている。</p>
+            <p>新月の夜は月が見えず暗いため、月明かりだけでは説明がつかない。研究チームは今後はさらに研究を進める必要があるとしていた。</p>
+            <p>……</p>
+            <p>月と太陽と地球が一直線に並ぶ新月と満月の頃は、月の潮汐力に太陽の潮汐力が重なって強まる。</p>
+            <p>研究チームは、満月だけじゃなく、月の光のない新月の頃にも寝る時刻が遅くなるのは、強まった月の潮汐力が関わっていると考えた。</p>
+            <p>……</p>
+            <p>対象となったティティ（Coppery titi）は、南米アマゾンのブラジルとペルーの木の上で昼に活動し、ペアと子供たちの家族で暮らすサルだ。</p>
+            <p>体重は1〜1.2kgで、ペアは起きているときも眠っているときも尾を絡め合う習性を持つ。</p>
+            <p>……</p>
+            <p>2016年に月が人に与える影響を科学的に検証した記事で紹介したように、かつては月が人体に及ぼす引力はほとんど無視できるほど小さいと考えられてきた。</p>
+            <p>実際に、月と太陽の引力による地上の重力の変化は、最大でも地球の重力全体の約400万分の1しかない。</p>
+            <p>……</p>
+            <p>というか、カラパイアでは満月速報を毎月お伝えしているのだが、満月の時に寝る時間が遅くなるかどうかは確認していなかった。</p>
+          </div>
+          <p class="continue"><a href="https://karapaia.com/archives/642698.html" target="_blank" rel="noopener" lang="ja">続きを読む · カラパイア</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p10">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">記憶</span> <span class="chip" lang="ja">グーグル効果</span> <span class="chip" lang="ja">認知オフロード</span> <span class="chip" lang="ja">fMRI</span> <span class="chip" lang="ja">UCL</span>
+          </div>
+          <h2 lang="ja">記憶を道具に任せると、脳は「わざと忘れる」ように手放していた</h2>
+          <p class="why">Por que você esquece a lista de compras assim que anota no celular? Um estudo da UCL com fMRI mostra que, ao confiar uma memória a algo externo, o cérebro age quase como se estivesse “esquecendo de propósito”. O efeito Google, explicado com um experimento elegante.</p>
+          <div class="source">
+            <span lang="ja">ナゾロジー</span>
+            <a href="https://nazology.kusuguru.co.jp/archives/217566" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>イギリスのユニバーシティ・カレッジ・ロンドン（UCL）で行われた研究により、覚えておくべき情報を外の手がかりに任せると、脳は「わざと忘れる」時とよく似た活動を示し、その情報の痕跡もテスト直前には脳活動から読み取れなくなることが分かりました。</p>
+            <p>メモや写真、デジタル機器に預けた情報を思い出しにくくなる現象は「グーグル効果」「デジタル健忘」とも呼ばれてきましたが、その時に脳の中で何が起きているのかは分かっていませんでした。</p>
+            <p>……</p>
+            <p>そこで研究者たちが注目したのが、「わざと忘れる」こと（意図的な忘却）です。</p>
+            <p>人は「これはもう覚えなくていい」と分かると、その情報を意図して手放すことができます。</p>
+            <p>記憶を道具に任せた時にも、脳の中でこれと似たことが起きているのではないか、というのです。</p>
+            <p>とはいえ、「覚えていなかった」という結果だけを見ても、原因の区別はつきません。</p>
+            <p>……</p>
+            <p>参加者はまず、5枚の画像を順に見ます。5枚は、すべて人の顔か、すべて風景です。</p>
+            <p>「覚える」の指示なら、この5枚がテストに出るかもしれず、答えは自力で思い出さなければいけません。</p>
+            <p>……</p>
+            <p>では、指示が出た直後の脳は、何をしていたのでしょうか。</p>
+            <p>「忘れる」と「覚える」の指示を比べると、「忘れる」の時に脳の左右の広い範囲で活動が高まっていました。</p>
+            <p>……</p>
+            <p>顔や風景を見て処理する時に働く領域などの一部では、「忘れる」の時のほうが「任せる」の時より強く活動していました。逆に「任せる」のほうが強く活動した領域は見つかりませんでした。</p>
+            <p>研究チームは、わざと忘れる時は見たものを積極的に抑えたり注意をそらしたりし、任せる時は情報がより自然に薄れていくのかもしれないと考えています。</p>
+          </div>
+          <p class="continue"><a href="https://nazology.kusuguru.co.jp/archives/217566" target="_blank" rel="noopener" lang="ja">続きを読む · ナゾロジー</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p11">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★☆☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">ゲノム</span> <span class="chip" lang="ja">DNA</span> <span class="chip" lang="ja">チンパンジー</span> <span class="chip" lang="ja">遺伝子</span> <span class="chip" lang="ja">ロザリンド・フランクリン</span>
+          </div>
+          <h2 lang="ja">ヒトとチンパンジーは本当に99%同じ？ DNA・遺伝子・ゲノムの「数え方」入門</h2>
+          <p class="why">“Humanos e chimpanzés têm 99% do DNA igual” — depende do que se conta. Uma introdução clara a DNA, genoma, cromossomo e gene (com a metáfora da estante de livros), e por que estudos de 2025 encontram de 1/8 a 1/4 sem correspondência direta.</p>
+          <div class="source">
+            <span lang="ja">ナゾロジー</span>
+            <a href="https://nazology.kusuguru.co.jp/archives/215369" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>「ヒトとチンパンジーはDNAが99%同じ」――理科の授業やテレビで、一度は聞いたことがある数字でしょう。</p>
+            <p>ところが2025年には、ヒトと類人猿のゲノムを端から端まで読んで比べた研究も出ました。</p>
+            <p>種の組み合わせによって、8分の1から4分の1ほどが、相手と1対1では並べられなかったといいます。</p>
+            <p>さらに「人間とバナナは60%同じ」という話まであります。</p>
+            <p>……</p>
+            <p>レシピのページは、本のあちこちにまばらに出てくるだけなのです。</p>
+            <p>残りの約98.5%にも、タンパク質ではなく「RNA」という分子そのものを作る遺伝子があります。</p>
+            <p>……</p>
+            <p>向かい合わせにできたら、そこで初めて1文字ずつ見比べて、違う所を数えられます。</p>
+            <p>たとえば「ATGCA」と「ATGTA」では、4文字目のCがTに置き換わっています。</p>
+            <p>それに対して「ATGCA」と「ATCA」では、Gが1文字抜けています。</p>
+            <p>この「入った・抜けた」は、1か所で何文字もまとめて増えたり減ったりすることもあります。</p>
+            <p>……</p>
+            <p>いっぽう、文字が入ったり抜けたりした場所も約500万か所あり、これも数に入れると、完全に一致するのは96%になります。</p>
+            <p>「99%」は、向かい合わせにできた部分を、1文字の置き換えだけで数えた数字だったのです。</p>
+          </div>
+          <p class="continue"><a href="https://nazology.kusuguru.co.jp/archives/215369" target="_blank" rel="noopener" lang="ja">続きを読む · ナゾロジー</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p12">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">四日市あすなろう鉄道</span> <span class="chip" lang="ja">ナローゲージ</span> <span class="chip" lang="ja">近鉄</span> <span class="chip" lang="ja">山手線</span> <span class="chip" lang="ja">ラッピング電車</span>
+          </div>
+          <h2 lang="ja">廃止危機だった「元近鉄の路線」に乗ってみた！ ピカピカ車両は満席続出、判明した利用実態</h2>
+          <p class="why">O 四日市あすなろう鉄道, uma das últimas linhas de bitola 762 mm do Japão (ex-Kintetsu), salvo da extinção pelo modelo 公有民営 e hoje com vagões lotados. E um trem da Yamanote cor de chocolate, homenageando os 100 anos do chocolate Meiji e os carros de 1911.</p>
+          <div class="source">
+            <span lang="ja">乗りものニュース</span>
+            <a href="https://trafficnews.jp/post/733944" target="_blank" rel="noopener">原文を開く ↗</a> · <a href="https://trafficnews.jp/post/736162" target="_blank" rel="noopener" lang="ja">乗りものニュース（山手線に「茶色い電車」） ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>三重県四日市市を走る珍しいナローゲージの「四日市あすなろう鉄道」。廃止の危機から公有民営方式で存続し、新車のように美しい車両が走るこの路線の魅力に迫ります。</p>
+            <p>……</p>
+            <p>こうした線路幅は「特殊狭軌（ナローゲージ）」と呼ばれ、現在、日本では三岐鉄道北勢線、四日市あすなろう鉄道、黒部峡谷鉄道の3社4路線しか残っていません。</p>
+            <p>……</p>
+            <p>そもそも、なぜ762mmという特殊な線路幅を採用したのでしょうか。明治末期から大正時代にかけて地方で盛んに造られた軽便鉄道は、建設費を抑えるために小型の車両を使用していました。そのため線路や橋などの設備も小規模で済むというメリットがあり、この鉄道もその一つでした。</p>
+            <p>……</p>
+            <p>車体は、山手線が通勤電車として活躍し始めた時代の車両を想起させる茶褐色にフルラッピングされます。これは、1911年から製造され、現在は鉄道博物館（埼玉県さいたま市）に保存・展示されている国の重要文化財“ナデ6110形”などを意識した色合いです。</p>
+            <p>車両側面には“明治ミルクチョコレート”のパッケージをモチーフにしたラッピングやイラストが施されます。ヘッドマークには“東京感動線”のロゴをあしらい、車体ドア横広告の一部には未来へ走り続ける想いを込めたメッセージなどが掲出されます。</p>
+            <p>車内は広告貸切電車（ADトレイン）として展開されます。“明治ミルクチョコレート”100年の歩みや、40名の漫画家によるこれまでの作品をもとにした100周年のお祝いオリジナル描き下ろしイラストなどが、1両目から連載開始順に掲出されます。</p>
+            <p>運行期間中であっても運休となる場合があるほか、運行期間は予告なく変更・中止となる場合があります。なお、走行位置は“JR東日本アプリ”内の列車走行位置から山手線を選択し、茶色に彩られたアイコンで確認できるとしています。</p>
+          </div>
+          <p class="continue"><a href="https://trafficnews.jp/post/733944" target="_blank" rel="noopener" lang="ja">続きを読む · 乗りものニュース</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p13">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">4 min</span> <span class="chip" lang="ja">Claude Code</span> <span class="chip" lang="ja">承認</span> <span class="chip" lang="ja">AIエージェント</span> <span class="chip" lang="ja">コードレビュー</span> <span class="chip" lang="ja">ワークフロー</span>
+          </div>
+          <h2 lang="ja">Claude Codeに「承認」と返した28件を振り返る</h2>
+          <p class="why">Um dev revisou as 28 vezes em que respondeu só “承認” (aprovado) ao Claude Code — e descobriu quantas vezes aprovou sem saber o quê. A solução: exigir que cada pergunta do agente seja autoexplicativa. Muito aplicável ao seu fluxo com Claude/Cursor.</p>
+          <div class="source">
+            <span lang="ja">Zenn</span>
+            <a href="https://zenn.dev/u_zero/articles/88857312c2ce4b" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>2026年10月16日の夕方、Claude Codeにこう打った。</p>
+            <p>Claudeが尋ねていたのは、PRに付いた、AIによる自動レビューの指摘の扱いだった。指摘のうち4件を、直さないか記録だけにとどめてよいか。どの指摘のことかは、47分前の報告に書いてある。報告のあともClaudeからの連絡は続いた。直前の2通には、直さないのが3件、記録だけが1件という数だけがあり、どちらも同じ行で終わっていた。</p>
+            <p>あなたの操作: 要（「推奨どおり」か、番号と指示で返信）</p>
+            <p>この日は複数のセッションを並行で動かしていた。聞き返す1分前には、別のセッションに「承認」と返している。</p>
+            <p>……</p>
+            <p>10月16日には、14時にも聞き返している。別のセッションのClaudeが、推奨の中身を本文に書かないまま「推奨どおり進めて」というボタンを出していた。</p>
+            <p>返事を軽くしたのは筆者自身である。判断の問いの出し方には、こう注文していた。</p>
+            <p>……</p>
+            <p>承認の先には別の歯止めがある。筆者のチームでは、PRは人がレビューし、インフラへの適用は人が手で行う。</p>
+            <p>……</p>
+            <p>同じ10月16日の18時過ぎ、筆者はClaudeにレビュー依頼を取り消させた。</p>
+            <p>ghのレビュー依頼をすぐ取り消しなさい。レビュー可能状態の認識が間違っています</p>
+            <p>ClaudeはPRを作った時点で、人のレビュアーを指定していた。結合テストはまだ終わっていない。筆者はそれをClaudeの認識違いとして叱った。</p>
+            <p>……</p>
+            <p>YAGNIに従い、シンプルな実装にすることを考えると無くした方が幸せなのではないかと思ったのですが、どう思いますか？</p>
+            <p>秋の発話。確認事項が12個に膨らんだとき、自分に聞く範囲をこう絞った。</p>
+            <p>……</p>
+            <p>10月の末に、Claudeへの決まりを変えた。人に答えを求める文は、その文だけで、何の件か、いまどの作業の途中か、誰が何をするのか、返事の言葉は何かが分かるように書く。「さっきの案のまま」のように前の連絡を指す言い方は使わせない。待機の連絡の1行にも、同じ決まりを当てている。</p>
+            <p>Claude Codeに任せる範囲を広げている人には、自分の短い返事を読み返すことを勧める。「OK」「承認」「進めて」のような返事を拾い、その直前にClaudeが書いた1通を読むだけでいい。</p>
+          </div>
+          <p class="continue"><a href="https://zenn.dev/u_zero/articles/88857312c2ce4b" target="_blank" rel="noopener" lang="ja">続きを読む · Zenn</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p14">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">Grok Build</span> <span class="chip" lang="ja">Cursor</span> <span class="chip" lang="ja">AGENTS.md</span> <span class="chip" lang="ja">CLAUDE.md</span> <span class="chip" lang="ja">Codex</span>
+          </div>
+          <h2 lang="ja">Grok Build（旧Cursor）の .cursor/rules は片付けるべき？</h2>
+          <p class="why">Cursor virou Grok Build: regras em .cursor/rules como .mdc são ignoradas pela TUI do terminal e .md puro pela janela Agents. A recomendação: centralizar tudo no AGENTS.md (Codex, Claude Code via CLAUDE.md, Copilot, Gemini). Útil para o AGENTS.md do maestro-web.</p>
+          <div class="source">
+            <span lang="ja">Zenn</span>
+            <a href="https://zenn.dev/holidai/articles/5db735f5cb4748" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>Grok Build（旧Cursor）で .cursor/rules/ に置いたルールは、形式によって片方の画面でしか読まれません。公式ドキュメントによると、 .mdcはターミナルのTerminal UIに読まれず、素の .mdはデスクトップアプリのAgents Windowに無視されます。両方の画面が読むと書かれているのはAGENTS.mdです。</p>
+            <p>……</p>
+            <p>ルールはリポジトリ直下のAGENTS.mdに書きます。多くのツールはそのまま読み、残りは小さなファイルか設定を1つ足すだけです。</p>
+            <p>公式ドキュメントによると、CodexはAGENTS.mdをそのまま読みます。</p>
+            <p>……</p>
+            <p>Copilotは、使う画面によって読むファイルが違います。対応表が公式にあります。</p>
+            <p>……</p>
+            <p>公式ドキュメントによると、既定のファイル名はGEMINI.mdです。settings.jsonでファイル名を変えたり、複数にしたりできます。</p>
+            <p>AGENTS.mdに最初に書く内容は、空欄を埋めるだけのテンプレートをGitHubで無料公開しています。この記事の内容をまとめた早見表（英語版・日本語版）と、記入例も入れています。</p>
+          </div>
+          <p class="continue"><a href="https://zenn.dev/holidai/articles/5db735f5cb4748" target="_blank" rel="noopener" lang="ja">続きを読む · Zenn</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p15">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">hide</span> <span class="chip" lang="ja">X JAPAN</span> <span class="chip" lang="ja">hide with Spread Beaver</span> <span class="chip" lang="ja">ロック</span> <span class="chip" lang="ja">未発表デモ</span>
+          </div>
+          <h2 lang="ja">hide、没後28年を経ても愛される理由</h2>
+          <p class="why">No dia em que hide (X JAPAN) faria 62 anos: por que ele segue amado 28 anos depois — hide Memorial Day, a volta do MIX LEMONeD JELLY após 9 anos, o anúncio do Budokan em 2/5/2027 com o hide with Spread Beaver e uma demo inédita de 1997.</p>
+          <div class="source">
+            <span lang="ja">Real Sound（リアルサウンド）</span>
+            <a href="https://realsound.jp/2026/12/post-2611634.html" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>2026年12月13日、生誕62年を迎えたhide。1998年の永眠から28年の歳月が経っても、彼のクリエイティビティがもたらす感動と驚き、その影響力は衰えることがない。多くの同年代、後輩アーティストは楽曲カバーなどを通じてhideへの敬意を表し、それが新しい出逢いを生んでもいる。</p>
+            <p>命日の5月2日には、恒例のイベントが今年も『hide Memorial Day 2026～Sing along Live “Hi-Ho!”～』と題して開催され、9月6日にはhide発案によるサーキットイベント『hide presents MIX LEMONeD JELLY 2026』が9年ぶりに復活を遂げた。</p>
+            <p>11月6日、福岡で迎えたツアーファイナルでは、2027年5月2日に開催されるトリビュートライブイベント『hide Memorial Day 2027 hide with Spread Beaver Sing along Live “Hi-Ho!”〜日本武道館』に出演することを告知し、ツアーで高めてきた熱と勢いを次の舞台へと繋げた。</p>
+            <p>……</p>
+            <p>2026年は、1997年に制作された未発表デモ音源「TECHNO POP (demo)」がhideの新曲として7月1日にリリースされる、というトピックもあった。この曲は前述のhide with Spread BeaverのZeppツアーの中で、ゲストの木村によって歌詞が書き足されていった。一公演ごとに曲が仕上がっていき、ファイナルでついに1コーラス分の歌詞が完成。</p>
+          </div>
+          <p class="continue"><a href="https://realsound.jp/2026/12/post-2611634.html" target="_blank" rel="noopener" lang="ja">続きを読む · Real Sound（リアルサウンド）</a></p>
+        </div>
+      </article>
+
+      <footer class="site">読解幕 · 2026-12-13 · ~45 min · <a href="/japanese-digest/history/" style="color:inherit">History</a> · deliton.github.io/japanese-digest</footer>
+    </main>
+  </div>
+</body>
+</html>
