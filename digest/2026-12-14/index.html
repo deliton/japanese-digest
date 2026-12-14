@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>読解幕 · 2026-12-14 · Japanese Digest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@400;600;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #0a0a0a;
+      --bg-2: #121212;
+      --bg-card: #161616;
+      --ink: #f5f5f5;
+      --ink-dim: #a8a29a;
+      --ink-mute: #6b6560;
+      --shu: #c41e3a;
+      --shu-hot: #e11d48;
+      --shu-deep: #8b1228;
+      --gold: #d4a017;
+      --gold-soft: #c9a227;
+      --white: #fafafa;
+      --line: #2a2a2a;
+      --line-hot: rgba(196, 30, 58, 0.45);
+      --measure: 42rem;
+      --radius: 4px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .stage-bar {
+      height: 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--shu) 0 48px,
+        var(--white) 48px 56px,
+        #111 56px 64px,
+        var(--gold) 64px 72px,
+        #111 72px 88px
+      );
+    }
+
+    .wrap {
+      width: min(100% - 2rem, 74rem);
+      margin: 0 auto;
+      padding: 2rem 0 4.5rem;
+      display: grid;
+      grid-template-columns: 15.5rem 1fr;
+      gap: 2.75rem;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .wrap { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 1.25rem; }
+      .sidebar { position: static !important; }
+    }
+
+    .sidebar { position: sticky; top: 1.25rem; }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 0.55rem;
+      margin: 0 0 0.35rem;
+    }
+    .brand-mark {
+      font-family: "Shippori Mincho", "Noto Serif JP", serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      line-height: 1;
+    }
+    .brand-mark em {
+      font-style: normal;
+      color: var(--shu);
+    }
+    .brand-sub {
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .meta {
+      color: var(--ink-mute);
+      font-size: 0.8rem;
+      margin: 0 0 1.25rem;
+    }
+
+    .stat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.35rem;
+    }
+    .stat {
+      border: 1px solid var(--line);
+      background: var(--bg-2);
+      padding: 0.32rem 0.65rem;
+      font-size: 0.72rem;
+      color: var(--ink-dim);
+      border-radius: var(--radius);
+    }
+    .stat strong { color: var(--white); font-weight: 700; }
+    .stat.hot {
+      border-color: var(--shu);
+      color: var(--shu-hot);
+      background: rgba(196, 30, 58, 0.1);
+    }
+
+    .toc {
+      border: 1px solid var(--line);
+      background: var(--bg-2);
+      padding: 0.85rem 0.9rem 0.95rem;
+      border-radius: var(--radius);
+    }
+    .toc h2 {
+      margin: 0 0 0.65rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      font-weight: 800;
+    }
+    .toc ol { list-style: none; margin: 0; padding: 0; }
+    .toc li { margin: 0; }
+    .toc a {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: var(--ink-dim);
+      font-size: 0.82rem;
+      padding: 0.38rem 0.2rem;
+      border-bottom: 1px solid transparent;
+    }
+    .toc a:hover { color: var(--white); border-bottom-color: var(--line-hot); }
+    .toc .t-title { font-weight: 600; }
+    .toc .t-min { color: var(--gold); font-size: 0.72rem; font-weight: 700; flex-shrink: 0; }
+
+    .main { max-width: var(--measure); }
+
+    .digest-banner {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      background: #141014;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--shu);
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.78rem;
+      color: var(--ink-dim);
+      line-height: 1.55;
+    }
+    .digest-banner .tag {
+      flex-shrink: 0;
+      background: var(--shu);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      padding: 0.28rem 0.5rem;
+      border-radius: var(--radius);
+    }
+
+    .hero {
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 4.5rem;
+      height: 2px;
+      background: var(--shu);
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--shu-hot);
+      font-weight: 800;
+      margin-bottom: 0.85rem;
+    }
+    .kicker::before {
+      content: "◆";
+      font-size: 0.55rem;
+      color: var(--gold);
+    }
+    .hero h1 {
+      font-family: "Shippori Mincho", "Noto Serif JP", serif;
+      font-size: clamp(1.85rem, 4vw, 2.55rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0 0 0.75rem;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--ink-dim);
+      font-size: 0.98rem;
+      max-width: 36rem;
+    }
+
+    article.piece {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    article.piece::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--shu) 0%, var(--shu) 35%, var(--gold) 35%, var(--gold) 42%, transparent 42%);
+    }
+
+    .piece-inner { padding: 1.6rem 1.55rem 1.35rem; }
+
+    .piece-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.85rem;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      background: #111;
+      color: var(--ink-dim);
+      padding: 0.22rem 0.6rem;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border-radius: var(--radius);
+    }
+    .chip.interest {
+      border-color: var(--shu);
+      color: var(--shu-hot);
+      background: rgba(196, 30, 58, 0.12);
+    }
+    .chip.mins {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: transparent;
+    }
+
+    .piece h2 {
+      font-family: "Noto Serif JP", "Shippori Mincho", "Yu Mincho", serif;
+      font-size: 1.38rem;
+      font-weight: 700;
+      line-height: 1.5;
+      margin: 0 0 0.6rem;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+
+    .why {
+      margin: 0 0 1rem;
+      color: var(--ink-dim);
+      font-size: 0.9rem;
+      border-left: 2px solid var(--gold);
+      padding-left: 0.85rem;
+    }
+
+    .source {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.1rem;
+      font-size: 0.76rem;
+      color: var(--ink-mute);
+      margin-bottom: 1.25rem;
+    }
+    .source a {
+      color: var(--shu-hot);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .source a:hover { color: var(--gold); }
+
+    .ja {
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      font-size: 1.08rem;
+      line-height: 2;
+      letter-spacing: 0.03em;
+      color: #ebe7e1;
+    }
+    .ja p { margin: 0 0 1.15em; }
+    .ja p:last-child { margin-bottom: 0; }
+
+    .continue {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.86rem;
+    }
+    .continue a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border-bottom: 2px solid var(--shu);
+      padding-bottom: 0.1rem;
+    }
+    .continue a:hover {
+      color: var(--shu-hot);
+      border-bottom-color: var(--gold);
+    }
+
+    footer.site {
+      max-width: var(--measure);
+      margin-top: 1.75rem;
+      color: var(--ink-mute);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    footer.site::before {
+      content: "";
+      width: 1.25rem;
+      height: 2px;
+      background: var(--shu);
+    }
+
+  
+    .excerpt-label { font-size: 0.66rem; letter-spacing: 0.18em; color: var(--gold); font-weight: 800; margin: 0 0 0.6rem; }
+    .brand-sub a, .stat a { color: var(--gold); text-decoration: none; }
+    .toc .t-min { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <div class="stage-bar" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" lang="ja">読解<em>幕</em></span>
+      </div>
+      <p class="brand-sub">Kabuki Digest · <a href="/japanese-digest/history/">History</a></p>
+      <p class="meta">2026-12-14 · America/Sao_Paulo</p>
+      <div class="stat-row">
+        <span class="stat"><strong>46</strong> min</span>
+        <span class="stat"><strong>14</strong> pieces</span>
+        <span class="stat"><strong>~10,800</strong> 字</span>
+        <span class="stat"><a href="/japanese-digest/history/">History</a></span>
+      </div>
+
+      <nav class="toc" aria-label="Índice">
+        <h2 lang="ja">本日の演目</h2>
+        <ol>
+          <li>
+            <a href="#p1">
+              <span class="t-title" lang="ja">秀吉と秀長は本当に仲が良かったのか――書状が語る豊臣兄弟</span>
+              <span class="t-min">5′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p2">
+              <span class="t-title" lang="ja">鬼娘、毒煙の怪獣、地震の「難獣」――幕末の浮世絵に現れた怪異</span>
+              <span class="t-min">5′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p3">
+              <span class="t-title" lang="ja">寺院7万、仏像30万体――仏教はなぜ日本に根づいたのか</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p4">
+              <span class="t-title" lang="ja">「お菓子なら頭から食べてしまいたい」――芥川・川端・太宰の恋文</span>
+              <span class="t-min">3′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p5">
+              <span class="t-title" lang="ja">ワシは26kgのヒヒを狩っていた――初期人類も空から狙われた？</span>
+              <span class="t-min">5′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p6">
+              <span class="t-title" lang="ja">金縛りはなぜ起きる？――「誰か」がいる夜、脳の中で起きていること</span>
+              <span class="t-min">4′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p7">
+              <span class="t-title" lang="ja">「完璧な時計」でもズレる？――時間そのものが揺らぐ可能性</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p8">
+              <span class="t-title" lang="ja">太陽は思ったより「銀持ち」だった</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p9">
+              <span class="t-title" lang="ja">ロダン「地獄の門」と松方コレクションの裏話／赤穂義士祭に4万人</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p10">
+              <span class="t-title" lang="ja">Googleが日本語の読みとアクセントを予測する「Mecari」を公開</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p11">
+              <span class="t-title" lang="ja">CLAUDE.mdに書いても守られない操作を、フックで止める</span>
+              <span class="t-min">4′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p12">
+              <span class="t-title" lang="ja">ADRをAIに書かせて読ませる――CLAUDE.md・AGENTS.mdとの役割分担</span>
+              <span class="t-min">5′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p13">
+              <span class="t-title" lang="ja">御年61歳のボンネットバス、譲ります――鳥取・岩美町</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+          <li>
+            <a href="#p14">
+              <span class="t-title" lang="ja">キズ来夢×DEZERT SORA「また春に会いましょう」は誕生日に</span>
+              <span class="t-min">2′</span>
+            </a>
+          </li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <div class="digest-banner">
+        <span class="tag">TRIAGE</span>
+        <span>Destaque: 豊臣兄弟 (BUSHOO!JAPAN), monstros do bakumatsu (草の実堂), budismo e cartas de amor (Japaaan). Ciência: águias e australopitecos (カラパイア), 金縛り, tempo e prata solar (ナゾロジー). Kobe/Hyōgo (神戸新聞). Japonês: Mecari (GIGAZINE). Dev: hooks do Claude Code e ADR (Zenn). Trens/ônibus (乗りものニュース). Música: キズ×DEZERT (激ロック). Pontos fracos: 神戸新聞 só com trechos pagos curtos; NatGeo e 産経 não carregaram hoje; nada novo de BABYMETAL/BAND-MAID/L’Arc.</span>
+      </div>
+
+      <header class="hero">
+        <div class="kicker">Daily curated reading</div>
+        <h1 lang="ja">秀吉と秀長は本当に仲が良かったのか、幕末の浮世絵の怪異、仏教が日本に根づいた1500年、芥川・川端・太宰の恋文、ヒヒを狩るワシと初期人類、金縛りの正体、時間そのものの揺らぎ、太陽の銀、松方コレクションのロダンと赤穂義士祭、Googleの日本語読み予測Mecari、Claude Codeのフック、ADRとAGENTS.md、61歳のボンネットバス、キズ×DEZERTのhideカバー</h1>
+        <p lang="ja">大河『豊臣兄弟！』が幕を閉じた翌朝。今日の幕開けは、書状から読み解く秀吉と秀長の本当の仲から。続いて、鬼娘や毒煙の怪獣が現れた幕末の浮世絵、寺院7万の国になるまでの仏教の1500年、そして芥川・川端・太宰が綴った恋文。科学は、ヒヒを狩るワシと空から狙われた初期人類、金縛りの正体、「完璧な時計」でもズレる時間、太陽の銀。神戸からはロダン「地獄の門」と松方幸次郎、赤穂からは義士祭。日本語学習にはGoogleのMecari。AI・開発ではClaude Codeのフックと、ADR×AGENTS.md。最後に61歳のボンネットバスと、hideの名曲を奏でるキズ×DEZERT。約46分の読解です。</p>
+      </header>
+
+      <article class="piece" id="p1">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">5 min</span> <span class="chip" lang="ja">豊臣秀長</span> <span class="chip" lang="ja">豊臣秀吉</span> <span class="chip" lang="ja">黒田官兵衛</span> <span class="chip" lang="ja">四国攻め</span> <span class="chip" lang="ja">九州攻め</span> <span class="chip" lang="ja">多聞院日記</span>
+          </div>
+          <h2 lang="ja">秀吉と秀長は本当に兄弟仲が良かったのか｜豊臣兄弟最終回史実解説</h2>
+          <p class="why">Final do taiga 『豊臣兄弟』 ontem: mas os irmãos Hideyoshi e Hidenaga eram mesmo tão unidos? Cartas reais respondem — Hideyoshi garantindo a Kuroda Kanbei “confio em você como no meu irmão Koichirō”, a campanha de Shikoku, o luto oficial decretado pela corte e o tesouro de ouro e prata achado no castelo de Kōriyama.</p>
+          <div class="source">
+            <span lang="ja">BUSHOO!JAPAN（武将ジャパン）</span>
+            <a href="https://bushoojapan.com/taiga/toyobro/2026/12/14/223724" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>豊臣秀長は、死後に自邸から大量の金銀が出てきたことで知られます。</p>
+            <p>史実では「奈良借（ならかし）」と呼ばれる金銭の貸し付けをはじめ、あらゆる蓄財で金を溜め込んでいたのでは？という観測があり、ドラマでは松永久秀の財宝をつなげる流れかな？と個人的には思っていました。</p>
+            <p>あるいは斬首された吉川平助が裏庭に埋めたというお金かな？とも思ったり。</p>
+            <p>ということで大河ドラマ『豊臣兄弟』最終回となる今回は、総括としてあらためて見ておきたいことがあります。</p>
+            <p>個人的に池松壮亮さんも仲野太賀さんも好きな役者さんであり、二人のしみじみトークだけは見どころあるんでは、と感じていました。</p>
+            <p>その大前提となる豊臣兄弟の仲――それが史実ではそうでもなかったよね！という話だったら嫌すぎるじゃないですか。</p>
+            <p>北条氏政の策「鶴松誘拐計画」を見抜いた秀長が京都で賊を退け、小田原合戦は終戦となり、ついに豊臣兄弟による天下統一が成る。</p>
+            <p>病の重くなった秀長は家臣や大名たちに後を託し、秀保と末（すえ）の婚儀の夜、兄と隠れた厠で静かに息を引き取る。</p>
+            <p>7年後、天国で再会した兄弟は松永久秀の地図を手に宝探しへ向かい、丘の上で夕日を眺めるのだった。</p>
+            <p>頭の中を一気に天正五年（1577年）まで戻してください。</p>
+            <p>……</p>
+            <p>そのコンセンサスがあるからこそ、上記のような文面となったのでしょう。</p>
+            <p>研究者の和田裕弘氏は著書『豊臣秀長』の中で、官兵衛への信頼を示す心情であると同時に、実弟・秀長を絶対的に信用している証にもなっていると指摘しています。</p>
+            <p>しかし、信頼の物差しとしてわざわざ弟の名を出すあたりに、この兄弟が普段からどれだけ仲良かったかがわかる文面となっています。</p>
+            <p>秀吉と秀長は、かといって単にナァナァな仲でもなかったことをうかがい知れる一件もあります。</p>
+            <p>天正十三年（1585年）、豊臣秀長は四国攻めの大将を任されました。</p>
+            <p>……</p>
+            <p>それを兄自身が別の相手へわざわざ書き送っているのですから、なんとも微笑ましい話とも言えましょうか。</p>
+            <p>もっとも秀吉は越中の佐々成政へ対応しなければならない状況もあって、結局、四国への出陣は取り止め、そのまま総指揮は秀長に委ねられました。</p>
+            <p>そして7月25日、長宗我部方から和議を求められた秀長は、土佐一国の領有を保証する約束で停戦に応じたのです。</p>
+            <p>ドラマではほとんど描かれなかった天正十五年（1587年）九州攻めでも、秀長の信頼が活きたような展開となります。</p>
+            <p>秀吉に次ぐ大軍勢を率いた秀長は、豊臣軍の先手大将を務め、島津側との降伏交渉にもあたりました。</p>
+            <p>……</p>
+            <p>その後も秀吉は、常に秀長の容態に気を遣い、甥の秀次を郡山に残すと、秀長の様子を逐次知らせるよう命じていました。</p>
+            <p>そして天正十九年（1591年）1月22日、北政所が祈祷を求めたまさにその日、秀長は周囲の願いもむなしく世を去ってしまいました。</p>
+            <p>弟の死から6日後の1月28日、秀吉の指示を受けた朝廷は「天下触穢（てんかしょくえ）」を発します。</p>
+            <p>秀吉にとって弟がどれほど大切な存在だったか、死後の対応からも窺えるでしょう。</p>
+            <p>気になるのは、秀長が世を去った後、居城の大和郡山城に残されていた大量の金銀です。</p>
+            <p>……</p>
+            <p>ドラマが一気に飛び越えた7年間に、秀吉の身にいったい何が起きたのか？</p>
+          </div>
+          <p class="continue"><a href="https://bushoojapan.com/taiga/toyobro/2026/12/14/223724" target="_blank" rel="noopener" lang="ja">続きを読む · BUSHOO!JAPAN（武将ジャパン）</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p2">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">5 min</span> <span class="chip" lang="ja">幕末</span> <span class="chip" lang="ja">浮世絵</span> <span class="chip" lang="ja">怪異</span> <span class="chip" lang="ja">安政の大地震</span> <span class="chip" lang="ja">アヘン戦争</span> <span class="chip" lang="ja">鯰絵</span>
+          </div>
+          <h2 lang="ja">安政の大地震で怪獣が出現！？幕末の浮世絵や書物に描かれた怪異の数々</h2>
+          <p class="why">Monstros do fim do Edo: uma “menina-oni” que comeria crianças em Edo (1867), um monstro de duas cabeças que soltava fumaça venenosa num livro proibido sobre a Guerra do Ópio (lido por Yoshida Shōin!), e o 難獣 do grande terremoto de Ansei — feito de telhas e ferramentas, sátira de quem lucrou com a reconstrução.</p>
+          <div class="source">
+            <span lang="ja">草の実堂</span>
+            <a href="https://kusanomido.com/study/history/japan/bakumatu/136443/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>幕末は、日本が近世から近代へと移り変わる大きな転換期であった。</p>
+            <p>外国船の来航によって長く続いた鎖国体制が揺らぎ、西洋の文化や思想が流入するなか、日本はやがて明治維新を迎えることとなる。</p>
+            <p>こうした時代の変化のなかでも、古くから日本人に親しまれてきた妖怪や怪異の話は盛んに語られていた。</p>
+            <p>当時の浮世絵や書物にも、世間を騒がせた怪異の噂や怪物の姿が数多く残されている。</p>
+            <p>今回は、幕末に描かれた奇怪な怪物の数々を紹介しよう。</p>
+            <p>……</p>
+            <p>大政奉還が行われる慶応3年（1867年）、江戸では本郷丸山付近に「鬼娘」が出没するという噂が広まっていた。</p>
+            <p>夜な夜な町に現れては幼い子供を襲って食べるという恐ろしい話で、同年2月には鬼娘を題材とした複数の浮世絵が出版されている。</p>
+            <p>歌川重丸（生没年不詳）の『鬼娘退治』には、鉄砲を持った男たちに囲まれた鬼娘の姿が描かれている。</p>
+            <p>頭には二本の角が生え、口には赤子をくわえているが、背後に目を向けると、尻尾が二股に分かれた巨大な猫の影が見える。</p>
+            <p>絵に添えられた文章によれば、鬼娘の乱暴に困り果てた人々がさる屋敷に助けを求め、町を巡回した鉄砲組が鬼娘を発見して撃ち留めたという。</p>
+            <p>娘を恐れる者がいる一方で、生け捕りにして両国で見世物にすれば儲かると考える者まで描かれている。</p>
+            <p>同じ頃、絵師の武田幾丸（生没年不詳）も鬼娘を題材にした作品を手がけている。</p>
+            <p>……</p>
+            <p>その一つ『鬼の一口ばなし』には、鬼退治で知られる鍾馗（しょうき）の絵を見せれば娘も正気に戻るだろう、という洒落まで添えられている。</p>
+            <p>実際に子供が襲われる事件が起きたかどうかは不明だが、恐ろしい噂が浮世絵となり、そこには江戸っ子らしい冗談まで盛り込まれていたのである。</p>
+            <p>ペリー来航から遡ること4年前、嘉永2年（1849年）に、学者の嶺田楓江（みねたふうこう、1817～1883年）が『海外新話』という書を刊行した。</p>
+            <p>……</p>
+            <p>その姿は二つの頭が上下に重なり、上の頭には二つ、下の頭には三つの目があった。手足にはそれぞれ四本の指と鋭い爪があり、頭頂部の大きな口からは青い煙を吐き出したとされる。</p>
+            <p>この煙に触れた者は命を落とし、犠牲者は数百人に及んだという。</p>
+            <p>『海外新話』は、清国の書物『夷匪犯疆録』を主な典拠としている。また、国立公文書館所蔵の『嘉永雑記』には、『海外新話』の怪獣を写した絵が残されている。</p>
+            <p>アヘン戦争を扱った書物に、毒煙で人々を苦しめる怪獣が登場するのは興味深い。</p>
+            <p>煙をアヘンと結びつけて読むこともできるが、怪獣が何を象徴していたのかは今も明らかにはなっていない。</p>
+            <p>……</p>
+            <p>このように幕末の怪異には、人々を恐れさせる話ばかりでなく、鬼を見世物にして儲けようとする冗談や、震災後の景気を皮肉るような絵もあった。</p>
+            <p>恐ろしい怪物の姿を借りながら、当時の人々は身近な世の中の変化まで描き出していたのだろう。</p>
+          </div>
+          <p class="continue"><a href="https://kusanomido.com/study/history/japan/bakumatu/136443/" target="_blank" rel="noopener" lang="ja">続きを読む · 草の実堂</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p3">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">仏教</span> <span class="chip" lang="ja">飛鳥</span> <span class="chip" lang="ja">奈良</span> <span class="chip" lang="ja">平安</span> <span class="chip" lang="ja">鎌倉新仏教</span> <span class="chip" lang="ja">廃仏毀釈</span>
+          </div>
+          <h2 lang="ja">日本に寺院は7万超、仏像は30万体以上！仏教が戦争や廃仏毀釈を経てなお日本人と結びついた理由</h2>
+          <p class="why">Por que o Japão tem 75 mil templos e mais de 300 mil estátuas budistas? Um passeio narrativo de 1.500 anos: a chegada em 538/552, a guerra Soga × Mononobe, Shōmu e o 鎮護国家, o medo do 末法, os novos budismos de Kamakura e a quase destruição no 廃仏毀釈 de Meiji.</p>
+          <div class="source">
+            <span lang="ja">Japaaan（ジャパーン）</span>
+            <a href="https://mag.japaaan.com/archives/299123" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>現在の日本の総人口は、約1億3千万人。そのうちの約8千5百万人（2013年現在）が、仏教を信じているとされ、これは全人口比率の70％弱という数字になります。</p>
+            <p>そして現在、日本国内には約7万5000の寺院、30万体以上の仏像が存在するとされるのです。</p>
+            <p>今回は、なぜ日本人の多くが仏教を信仰するのか、その歴史を踏まえながらひも解いていきます。</p>
+            <p>……</p>
+            <p>日本に仏教が伝来したのは、『日本書紀』によると、飛鳥時代の552年（欽明天皇13年）とされます。つまりいまから、約1500年前に正式に仏教が百済から伝わり、聖明王から釈迦仏の金銅像と経論ほかが献上されたというのです。</p>
+            <p>一方、『上宮聖徳法王帝説』や『元興寺伽藍縁起』では、538年（宣化天皇3年）に仏教が伝えられたとされます。</p>
+            <p>……</p>
+            <p>このような思想は、皇族・貴族階級を中心にひたすら来世の幸せを願う、「浄土信仰（浄土教）」を流行させます。</p>
+            <p>特に有力な貴族たちは、阿弥陀仏にすがり、極楽浄土に迎えられることを願って各地に阿弥陀堂を建てました。</p>
+            <p>その代表例が、藤原頼通が宇治に建てた平等院鳳凰堂であり、奥州藤原氏が平泉に建立した中尊寺金色堂でした。</p>
+            <p>……</p>
+            <p>鎌倉時代に入ると、仏教界に大きな変革が起こります。従来、国家や貴族が中心であった仏教が、次第に武士や民衆の救済のための教えとなっていったのです。</p>
+            <p>このような仏教を、鎌倉新仏教と称します。この鎌倉新仏教は、念仏宗（浄土宗・浄土真宗・時宗）、題目（日蓮宗）、禅宗（臨済宗・曹洞宗）の三つに分かれました。</p>
+            <p>……</p>
+            <p>しかし、ながらく日本人の心の中に根を下ろしていた仏教は、この危機を乗り越え、ふたたび日本社会に深く根を下ろし続けていくのです。</p>
+          </div>
+          <p class="continue"><a href="https://mag.japaaan.com/archives/299123" target="_blank" rel="noopener" lang="ja">続きを読む · Japaaan（ジャパーン）</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p4">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">3 min</span> <span class="chip" lang="ja">芥川龍之介</span> <span class="chip" lang="ja">川端康成</span> <span class="chip" lang="ja">太宰治</span> <span class="chip" lang="ja">恋文</span> <span class="chip" lang="ja">大正</span> <span class="chip" lang="ja">文豪</span>
+          </div>
+          <h2 lang="ja">文豪たちのラブレター！芥川龍之介や川端康成・太宰治が愛した女性に送った甘く真っ直ぐな恋文3選</h2>
+          <p class="why">Cartas de amor dos grandes escritores: Akutagawa aos 24 anos para a futura esposa de 17 (“se você fosse um doce, eu te comeria inteira”), a carta nunca enviada de Kawabata e a última folha do testamento de Dazai para a esposa. Ótimo para ler japonês de época (旧仮名).</p>
+          <div class="source">
+            <span lang="ja">Japaaan（ジャパーン）</span>
+            <a href="https://mag.japaaan.com/archives/298681" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>NHK連続テレビ小説『ブラッサム』で、実在した文豪をモデルとした人物が次々と登場し、改めて文豪たちの生涯や作品に大きな注目が集まっています。</p>
+            <p>先日の放送で没した秋山格之進のモデル・芥川龍之介をはじめ、いずれも日本近代文学を代表する文豪たちです。作品を読んだことがない人でも名前や代表作くらいは知っている、それほど彼らの文学が持つ力は大きいですよね。</p>
+            <p>小説の文章はたしかに洗練された名文ですが、素顔の文豪たちは普段いったい何を考え、どんな言葉を書いていたのでしょうか？</p>
+            <p>その人間味を知る手がかりのひとつが「手紙」です。今回はその中でも、文豪たちが愛した女性に宛てた恋文（ラブレター）を紹介しましょう。</p>
+            <p>……</p>
+            <p>ちょうど「羅生門」を発表した翌年の大正5年8月25日の朝、24歳の芥川龍之介は、後の妻となる17歳の少女・文に恋文を送っています。一部を抜粋してみましょう。</p>
+            <p>……</p>
+            <p>「人間失格」「走れメロス」「斜陽」などの名作で知られる作家・太宰治。幾度となく自殺を図ったことでも知られていますよね。太宰治の最期は、愛人であった山崎富栄との入水自殺でした。</p>
+            <p>……</p>
+            <p>太宰治は遺書を半紙9枚にしたためて遺していますが、その最後の9枚目には妻・美知子へ宛てた想いが綴られていました。</p>
+            <p>借金にまみれたり複数の愛人を持ったり、奥さんにとっていい夫だったかどうかはわかりませんが、この一文には太宰治の家族に対する愛情が感じられますね。</p>
+            <p>小説という完成された芸術の裏側で、恋に悩み、喜び、不器用なほど真っ直ぐに想いを綴った3人の文豪たち。普段の作品からはなかなか垣間見えない、人間味あふれる素顔が浮かび上がってきますね。</p>
+          </div>
+          <p class="continue"><a href="https://mag.japaaan.com/archives/298681" target="_blank" rel="noopener" lang="ja">続きを読む · Japaaan（ジャパーン）</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p5">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">5 min</span> <span class="chip" lang="ja">人類進化</span> <span class="chip" lang="ja">アウストラロピテクス</span> <span class="chip" lang="ja">タウング・チャイルド</span> <span class="chip" lang="ja">ワシ</span> <span class="chip" lang="ja">ヒヒ</span> <span class="chip" lang="ja">チャド</span>
+          </div>
+          <h2 lang="ja">ワシがヒヒの成体を狩っているのをアフリカで発見。初期人類も狙われていた可能性が浮上</h2>
+          <p class="why">Na Chade (Saara), crânios de babuínos de mais de 26 kg furados por garras: uma águia de 4 kg (コシジロイヌワシ) caçava presas seis vezes mais pesadas. Isso reabre o caso da Criança de Taung e sugere que até australopitecos adultos como Lucy eram presa do céu — e que isso pode ter moldado a linguagem.</p>
+          <div class="source">
+            <span lang="ja">カラパイア</span>
+            <a href="https://karapaia.com/archives/642467.html" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>アフリカ、サハラ砂漠の岩山に生息するワシは、自分の5倍以上も重い成体のヒヒを空から襲って仕留めていた。</p>
+            <p>英セント・アンドルーズ大学などの国際研究チームは、大型のヒヒの骨に、ワシの爪で貫かれたとみられる穴を発見した。</p>
+            <p>大型の霊長類はワシに狙われないと考えられていたが、そうじゃなかったのだ。</p>
+            <p>このヒヒと同じくらいの体格だった初期人類も、当時のワシに空から襲われていた可能性があるという。</p>
+            <p>この研究成果は『American Journal of Biological Anthropology』誌（2026年11月18日付）に掲載された。</p>
+            <p>……</p>
+            <p>エネディ高地には複数の猛禽類が暮らしているが、研究チームはアヌビスヒヒを狩っていた最有力候補としてコシジロイヌワシを挙げた。</p>
+            <p>タカ科のコシジロイヌワシは、全身ほぼ真っ黒で、飛ぶと背中から腰にかけて白いV字の模様が見える大型の猛禽類だ。</p>
+            <p>翼を広げると約2mにもなるが、体重はオスで3〜4.2kgほどしかない。</p>
+            <p>アフリカ南部や東部の岩山や崖に暮らし、多くの地域では岩場に住む小型の草食哺乳類、イワハイラックスが主食となっている。</p>
+            <p>狩りでは崖や山の斜面を回り込んで獲物に不意打ちをかけ2羽で協力することもある。巣は崖に作り、一生同じ相手とつがいになる。</p>
+            <p>……</p>
+            <p>約400万〜200万年前のアフリカには、猿人アウストラロピテクス属が暮らしていた。</p>
+            <p>230万〜280万年前のアウストラロピテクス・アフリカヌスの子供、タウング・チャイルドの頭骨には、猛禽類の爪による穴とひっかき傷が残っている。</p>
+            <p>ワシに狩られた証拠が見つかった初期人類は、今のところ体重約10kgのタウング・チャイルドだけで、大人の猿人はワシが狩るには重すぎると考えられてきた。</p>
+            <p>人類の祖先はその後、約200万〜250万年前に体が大きくなり、ワシに狙われなくなったとされている。</p>
+            <p>ところが今回、ワシが26kgを超えるヒヒを仕留めていたことがわかったのだ。</p>
+            <p>アウストラロピテクス属には、アヌビスヒヒと同じくらいの体重の個体もいた。</p>
+            <p>約320万年前のエチオピアに生きた有名なアウストラロピテクス・アファレンシスの化石「ルーシー」は小柄なメスで、推定体重は約28kgと大人のヒヒとほとんど変わらない。</p>
+            <p>ルーシーのような大人でも空からワシに狙われていた可能性が浮上した。</p>
+            <p>研究チームは、空の捕食者から身を守る必要があったことが、初期人類に結束の強い社会性のある群れをつくらせ、言葉の芽生えにつながったのではないかと考えている。</p>
+            <p>ワシが暮らす地域の霊長類は、ほかの種類のサルと一緒に群れを作って守りを固め、地上の捕食者か空の捕食者かに合わせて警戒の声を使い分けている。</p>
+            <p>ホベイター教授は、情報を組み合わせて具体的に伝えようとした最初の一歩が、言語が生まれる前の大切な段階になったと指摘している。</p>
+          </div>
+          <p class="continue"><a href="https://karapaia.com/archives/642467.html" target="_blank" rel="noopener" lang="ja">続きを読む · カラパイア</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p6">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">4 min</span> <span class="chip" lang="ja">金縛り</span> <span class="chip" lang="ja">睡眠麻痺</span> <span class="chip" lang="ja">レム睡眠</span> <span class="chip" lang="ja">脳</span> <span class="chip" lang="ja">夢魔</span>
+          </div>
+          <h2 lang="ja">金縛りはなぜ起きる？ 体が動かず「誰か」がいる気がする夜、脳の中で起きていること</h2>
+          <p class="why">Por que acontece o 金縛り, a paralisia do sono com a sensação de “alguém no quarto”? Da pintura O Pesadelo de Füssli ao “freio” do bulbo descoberto em Tsukuba e a um experimento de Waseda que provocou a paralisia em laboratório. Ciência clara e vocabulário útil de corpo e sono.</p>
+          <div class="source">
+            <span lang="ja">ナゾロジー</span>
+            <a href="https://nazology.kusuguru.co.jp/archives/215380" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>日本で「金縛り」と呼ばれるこの体験は、世界の各地で、昔から幽霊や悪霊のしわざとして語られてきました。</p>
+            <p>ところが日本の大学生を調べた調査では、およそ4割が少なくとも1回は経験していました。</p>
+            <p>医学では「睡眠麻痺（すいみんまひ）」と呼ばれ、眠りに入るときや目覚めるときに、体が一時的に動かなくなることを指します。</p>
+            <p>その正体は、夢を見ているときの体の仕組みが、目覚めたあとまで残ってしまう現象だと考えられています。</p>
+            <p>体が動かなくなるわけ、「誰か」を感じるわけ、起きやすい条件、そして相談したほうがよい場合までを順に見ていきます。</p>
+            <p>……</p>
+            <p>そして研究者たちは、その語られ方が、レム睡眠という眠りの仕組みとよく合うことに気づきました。</p>
+            <p>日本の「金縛り」も、医学でいう睡眠麻痺と同じものだと考えられています。</p>
+            <p>まずは、カギになるレム睡眠の中で、体に何が起きているのかを見ていきましょう。</p>
+            <p>……</p>
+            <p>眠っている間、脳は「ノンレム睡眠」と「レム睡眠」という2種類の眠りを行き来しています。</p>
+            <p>眠りに落ちてまず通るのはノンレム睡眠で、レム睡眠はそのあとにやってきます。</p>
+            <p>……</p>
+            <p>選ばれたのは、金縛りを2回以上経験したことがある健康な学生16人です。</p>
+            <p>ナルコレプシー（あとで説明する眠りの病気）の主な症状がない人だけを集めました。</p>
+            <p>参加者は睡眠の実験室で4晩眠り、毎晩1回、わざと起こされて1時間起きていました。</p>
+            <p>起こすのは、レム睡眠が終わり、ノンレム睡眠が40分続いたところです。</p>
+            <p>すると、もう一度眠ったとき、寝ついてすぐにレム睡眠が始まることが多くなりました。</p>
+            <p>……</p>
+            <p>もちろん、夜中に起こされて1時間起きているのは、この実験ならではの特別な条件です。</p>
+            <p>それでも、交代勤務や時差ぼけのように、眠りのリズムが乱れることはふだんの暮らしでも起こります。</p>
+            <p>イギリスの国民保健サービス（NHS）も、こうした乱れた眠りを、金縛りと関係のあるものとして挙げています。</p>
+            <p>研究者は、眠りが細切れになったり乱れたりすることを、金縛りの身近なきっかけの1つと見ています。</p>
+            <p>とはいえ、なぜ金縛りが起きるのか、その細かい理由まではまだはっきり分かっていない、ともNHSは書いています。</p>
+          </div>
+          <p class="continue"><a href="https://nazology.kusuguru.co.jp/archives/215380" target="_blank" rel="noopener" lang="ja">続きを読む · ナゾロジー</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p7">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">時間</span> <span class="chip" lang="ja">量子力学</span> <span class="chip" lang="ja">重力</span> <span class="chip" lang="ja">原子時計</span> <span class="chip" lang="ja">ペンローズ</span>
+          </div>
+          <h2 lang="ja">「完璧な時計」でもズレる？時間そのものが揺らぐ可能性</h2>
+          <p class="why">Mesmo um relógio perfeito poderia atrasar? Físicos italianos calculam que, se a mecânica quântica colapsa por causa da gravidade (modelos de Diósi–Penrose e CSL), o próprio tempo “tremula” — e relógios grandes sentem menos. Um japonês de divulgação científica muito bem escrito.</p>
+          <div class="source">
+            <span lang="ja">ナゾロジー</span>
+            <a href="https://nazology.kusuguru.co.jp/archives/217569" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>私たちの暮らしは、時計が示す「時間」を土台にしています。</p>
+            <p>衛星を使って位置を割り出すカーナビや、通信の仕組みの裏側で基準になっているのが、原子が持つきわめて安定した「揺れの速さ」を使って時間を刻む「原子時計」です。</p>
+            <p>最先端の原子時計は、重力の強さの違いで時間の進み方がわずかに変わる様子まで捉えられるほど正確です。</p>
+            <p>アインシュタインの一般相対性理論によると、重力が強い場所ほど時間はゆっくり進みます。これは実験でも確かめられている現象です。</p>
+            <p>では、技術を磨き続ければ、時計はどこまでも正確になれるのでしょうか？</p>
+            <p>……</p>
+            <p>さざ波の立つ水面を思い浮かべてください。小さな浮きは波1つごとに上下しますが、大きな船は多くの波をまとめて受けるので、ほとんど揺れません。</p>
+            <p>同じように、大きな時計は場所ごとにバラバラなブレを打ち消し合わせ、平均の時間を正確に測れます。その代わり、「どの場所の時間か」を細かく区別する力は失われます。</p>
+            <p>横軸は、時計の半径が「ぼかしの長さ」の何倍かを表し、右へ行くほど時計が大きくなります。縦軸は時間のブレの強さです。</p>
+            <p>青い線がDPモデルで左の目盛りを、橙の線がCSLモデルで右の目盛りを使っています。</p>
+            <p>2本の線はどちらも、時計が大きくなるにつれて下がっていきます。</p>
+            <p>ただし、青と橙は左右で目盛りの大きさがまったく違うため、線の高さを比べてどちらのブレが大きいかを読み取ることはできません。</p>
+            <p>では、このブレは実際にどれくらいの大きさになるのでしょうか？</p>
+          </div>
+          <p class="continue"><a href="https://nazology.kusuguru.co.jp/archives/217569" target="_blank" rel="noopener" lang="ja">続きを読む · ナゾロジー</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p8">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★☆☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">太陽</span> <span class="chip" lang="ja">銀</span> <span class="chip" lang="ja">元素</span> <span class="chip" lang="ja">隕石</span> <span class="chip" lang="ja">分光</span>
+          </div>
+          <h2 lang="ja">太陽は実は考えられていたよりずっと「銀持ち」だった</h2>
+          <p class="why">O Sol tem bem mais prata do que se pensava: o “desacordo” de 78% com os meteoritos caiu para ~15% quando a equipe de Uppsala refez as contas com átomos fora de equilíbrio. A analogia do estádio (contar a plateia pelo som dos aplausos) é ótima.</p>
+          <div class="source">
+            <span lang="ja">ナゾロジー</span>
+            <a href="https://nazology.kusuguru.co.jp/archives/216659" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>毎日私たちに届く太陽の光には、太陽が何でできているかを知る手がかりが刻まれています。</p>
+            <p>水素とヘリウムより重い炭素や鉄、銀などの元素は、すべて合わせても太陽の重さの1.5%にすぎません。</p>
+            <p>それでもこうした元素は、自分を生んだ宇宙の出来事の記録を今に残しています。</p>
+            <p>アクセサリーや電子機器に使われる銀も、もとをたどればそうした宇宙の出来事から生まれたものです。</p>
+            <p>ところが太陽に含まれる銀の量には、ある種の隕石に残る銀の量と食い違うという、長年の謎がありました。</p>
+            <p>……</p>
+            <p>この新しい値は、隕石とのずれも大きく縮めました。</p>
+            <p>隕石の銀が太陽より約78%多いという差は、約15%にまで小さくなったのです。</p>
+            <p>太陽の銀が少なく見えていた原因は、太陽そのものよりも、光の読み方の側にあったといえそうです。</p>
+          </div>
+          <p class="continue"><a href="https://nazology.kusuguru.co.jp/archives/216659" target="_blank" rel="noopener" lang="ja">続きを読む · ナゾロジー</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p9">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★☆☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">神戸</span> <span class="chip" lang="ja">松方幸次郎</span> <span class="chip" lang="ja">ロダン</span> <span class="chip" lang="ja">兵庫県立美術館</span> <span class="chip" lang="ja">赤穂義士祭</span> <span class="chip" lang="ja">忠臣蔵</span>
+          </div>
+          <h2 lang="ja">「地獄の門」3番目の鋳造か　松方のロダン収集、裏話明かす　国立西洋美術館課長が講演　県立美術館|文化</h2>
+          <p class="why">Kobe: palestra no Museu de Arte de Hyōgo sobre Matsukata Kōjirō (presidente da Kawasaki de Kobe) e o destino aventuroso da sua coleção de Rodin — a 地獄の門 talvez seja a 3ª fundição. E ontem (14/12), 40 mil pessoas no 赤穂義士祭 com Matsudaira Ken de Ōishi Kuranosuke. Trechos curtos (Kobe Shimbun é pago).</p>
+          <div class="source">
+            <span lang="ja">神戸新聞NEXT</span>
+            <a href="https://www.kobe-np.co.jp/news/culture/202612/0021131629.shtml" target="_blank" rel="noopener">原文を開く ↗</a> · <a href="https://www.kobe-np.co.jp/news/society/202612/0021136293.shtml" target="_blank" rel="noopener" lang="ja">赤穂義士祭、松平健さんが大石内蔵助役に ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>兵庫県立美術館（神戸市中央区脇浜海岸通１）で２７日まで開催中の「松方幸次郎×山村徳太郎　蒐集（しゅうしゅう）のパッション－ロダンを日本へ、具体を世界へ」に関連し、日本の西洋美術の礎を築いた松方幸次郎（１８６６～１９５０年）のコレクションを所蔵する国立西洋美術館（東京都）の陳岡（じんがおか）めぐみ学芸課長が講演した。松方によるロダン彫刻収集の背景や、コレクションがたどった数奇な運命について語った。</p>
+            <p>……</p>
+            <p>主君の無念を討ち入りで果たした四十七士をしのぶ「赤穂義士祭」が１４日、赤穂市で開かれた。</p>
+            <p>「忠臣蔵パレード」には俳優の松平健さんが大石内蔵助役で登場。陣太鼓をたたきながら義士を率いて勇ましく歩き、約４万人の観客を魅了した。松平さんは「エイエイオー」と勝ちどきを上げ、祭りを締めくくった。</p>
+          </div>
+          <p class="continue"><a href="https://www.kobe-np.co.jp/news/culture/202612/0021131629.shtml" target="_blank" rel="noopener" lang="ja">続きを読む · 神戸新聞NEXT</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p10">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">日本語</span> <span class="chip" lang="ja">アクセント</span> <span class="chip" lang="ja">Mecari</span> <span class="chip" lang="ja">点字</span> <span class="chip" lang="ja">工藤拓</span> <span class="chip" lang="ja">オープンソース</span>
+          </div>
+          <h2 lang="ja">Googleが日本語の発音予測ツール「Mecari」＆点字変換ツール「Tenji」をオープンソースで公開</h2>
+          <p class="why">Google abriu o Mecari, que prevê leitura e acento do japonês (acerta 和布刈神社 = めかりじんじゃ e 喜連瓜破 = きれうりわり!), e o Tenji, conversor para braile. Criado com Kudō Taku (o autor do MeCab). Ferramenta interessante para quem estuda leitura com Yomitan.</p>
+          <div class="source">
+            <span lang="ja">GIGAZINE</span>
+            <a href="https://gigazine.net/news/20261214-mecari-tenji-japanese-pronunciation-google/" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>MecariはC++でコーディングされた発音・アクセント予測ツールです。「Mecari」という名称は「和布刈(めかり)神社」に由来するとのこと。ブラウザ上で実行できるデモアプリが以下のリンク先で公開されています。Mecari — Japanese pronunciation &amp; pitch accent predictor</p>
+            <p>「Input」の欄に文章を入力すると、「Output」の欄にフリガナつきの文章が表示されます。「和布刈神社」にもしっかり「めかりじんじゃ」というフリガナが付きました。</p>
+            <p>「喜連瓜破IC」にも「きれうりわりインターチェンジ」という正しいフリガナが付いています。</p>
+            <p>……</p>
+            <p>TenjiもC++で書かれたライブラリで、日本語の文章を点字に変換できます。デモアプリは以下のリンク先で公開されています。Tenji — Japanese Text-to-Braille converter</p>
+            <p>文章を入力すると平仮名に変換されてから点字に変換されました。</p>
+            <p>……</p>
+            <p>2018年頃、mecariの初期プロトタイプ、学習アルゴリズムの構築、部分アノテーションの仕組みづくりを担当しました。その後の製品化やOSSへの展開はglebm氏の功績です。「和布刈(めかり)」という名前は現在も受け継がれています。TTS用でしたがIME学習データ用の読み推定もできるようになりなりました</p>
+          </div>
+          <p class="continue"><a href="https://gigazine.net/news/20261214-mecari-tenji-japanese-pronunciation-google/" target="_blank" rel="noopener" lang="ja">続きを読む · GIGAZINE</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p11">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★★</span> <span class="chip mins">4 min</span> <span class="chip" lang="ja">Claude Code</span> <span class="chip" lang="ja">フック</span> <span class="chip" lang="ja">CLAUDE.md</span> <span class="chip" lang="ja">permissions</span> <span class="chip" lang="ja">deny</span>
+          </div>
+          <h2 lang="ja">Claude Code のフックで、CLAUDE.md に書いても守られない操作を止める</h2>
+          <p class="why">O CLAUDE.md é contexto, não regra: o próprio Claude Code diz que, para bloquear algo de verdade, use permissions (deny/ask/allow) ou um hook PreToolUse. O autor explica o JSON linha por linha, exit code 2 e quando usar cada mecanismo. Direto aplicável ao seu setup no maestro-web.</p>
+          <div class="source">
+            <span lang="ja">Zenn</span>
+            <a href="https://zenn.dev/keihayama/articles/3cf5dbeb4a873a" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>CLAUDE.mdに書いた決まりは、Claudeが読む材料です。守らせる仕組みではありません。必ず止めたい操作は、設定ファイルにPreToolUseのフックを書いて止めます。ここでは、その設定ファイルの中身を1行ずつ読み、許可の決まりとの分け方も書きます。</p>
+            <p>……</p>
+            <p>私はCLAUDE.mdに「ブラウザは前に出さない」と書いていました。それでも作業の途中で、ブラウザの窓が前に出てきました。</p>
+            <p>公式の説明を読み直すと、理由ははっきりしていました。CLAUDE.mdは文脈として扱われ、強制される設定ではない、とあります。Claudeの判断に関わらず止めたいならPreToolUseフックを使う、とも書かれています。</p>
+            <p>CLAUDE.mdに書くだけでは止まらないので、フックで固定しました。道具を使う前（PreToolUse）に、手前にあるアプリを覚えておきます。使ったあと（PostToolUse）に、ブラウザを隠します。</p>
+            <p>……</p>
+            <p>止める仕組みは3つあります。私は次のように分けています。</p>
+            <p>公式は、許可の決まりはモデルではなくClaude Codeが守らせる、と書いています。一方で、Bash(rm *)は /bin/rmやbash -c &#x27;rm ...&#x27; には当たりません。決まりは「ふだんClaudeが書く形」を止めるもので、守りの壁そのものではないのです。</p>
+            <p>フックの側にも注意書きがあります。フックのifによる絞り込みは確実ではありません。固い禁止や許可は、フックでなく許可の仕組みで書くように、とあります。</p>
+            <p>なので私は、単純に止めたいものは許可の決まりに入れます。条件を見て止めたいもの、止めた理由を返したいものはフックにします。</p>
+            <p>フックはJSONの設定ファイルに書きます。入れ子は3段です。</p>
+            <p>公式の例をそのまま載せます。rm -rfを止める設定です。</p>
+            <p>……</p>
+            <p>Q. 台本が何も返さないと、その操作は許可されますか？A. されません。ふだんの許可の流れに戻り、必要なら確認が出ます。</p>
+            <p>Q. 設定ファイルを直したら、再起動が要りますか？A. 設定ファイルを直接直した分は、ふつうは自動で読み直されます。</p>
+          </div>
+          <p class="continue"><a href="https://zenn.dev/keihayama/articles/3cf5dbeb4a873a" target="_blank" rel="noopener" lang="ja">続きを読む · Zenn</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p12">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★★☆</span> <span class="chip mins">5 min</span> <span class="chip" lang="ja">ADR</span> <span class="chip" lang="ja">AGENTS.md</span> <span class="chip" lang="ja">CLAUDE.md</span> <span class="chip" lang="ja">設計判断</span> <span class="chip" lang="ja">チーム開発</span>
+          </div>
+          <h2 lang="ja">ADRをAIに書かせて読ませる：CLAUDE.md・AGENTS.md との役割の分け方</h2>
+          <p class="why">Times em que cada dev usa uma IA diferente geram implementações divergentes (DELETE × deleted_at). A proposta: deixar AGENTS.md/CLAUDE.md só com as regras atuais e guardar o porquê em ADRs em docs/adr/, que a IA escreve e também lê antes de trabalhar.</p>
+          <div class="source">
+            <span lang="ja">Zenn</span>
+            <a href="https://zenn.dev/aikyoju_lab/articles/aikyoju-2026-11-007" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>チーム内でメンバーごとに別々のAIコーディングツールを使っていて、実装方針がそろわずに困っている人。AGENTS.mdやCLAUDE.mdは用意したものの、設計を決めた経緯をどこに書くかは決めていない人。</p>
+            <p>……</p>
+            <p>設計判断の理由が消えてしまう問題に対して、私はADR（Architecture Decision Record。設計判断の記録）をAIに書かせ、書かせたADRを次の作業の前にAIに読ませています。項目の型は細かく決めず、決めているのは書かせる場面だけです。そうしてから、メンバーごとのAIが出す実装の方向がそろい、開発を別の人へ渡す作業も軽くなりました。</p>
+            <p>この記事では、そのやり方をリポジトリに落とすときの形として、docs/adr/ に1件ずつ置き、AGENTS.mdやCLAUDE.mdには現在のルールだけを短く書いて経緯はADRに寄せる置き方を勧めます。ディレクトリの切り方、指示書からADRへの導線、テンプレートは、公式の資料をもとにした一例です。最後に、AIにADRを起こさせるタイミングを書きます。</p>
+            <p>導入前のチームでは、開発者ごとに手元のAIツールがばらばらでした。ツールにはそれぞれ実装の癖や置いている前提があり、その差が成果物にそのまま表れていました。</p>
+            <p>例として架空のToDoアプリを考えます。「タスクを消せるようにして」と依頼したとき、一方のツールは行をDELETEで消し、もう一方はdeleted_atに日時を入れてレコードを残す（論理削除）、ということが起こりえます。単体で見ればどちらも妥当な実装です。困るのは同じコードベースで二つが混在した場合で、復元処理や集計処理の結果が合わなくなります。依頼文には削除の方式が書かれていないため、差が生まれていることに依頼者は気づきにくくなります。</p>
+            <p>……</p>
+            <p>起こしたADRは、次にそのリポジトリで作業するAIに読ませます。担当者やツールが入れ替わっても、作業前に同じ記録へ目を通すので、出発点がそろいます。</p>
+            <p>ただし、AIが書いた「理由」は、筋が通って見えても実際の経緯と食い違っている可能性があります。それが本当の理由かは、その場で決めた当事者しか確認できません。せめて「背景」と「捨てた案」の2項目は、人がひととおり確認しておくと安心です。</p>
+            <p>ADRを始めてから、決めた内容が記録として手元に残り、開発を別のメンバーへ渡すときの負担が軽くなりました。何より大きかったのは、冒頭の「メンバーごとにAIの判断が食い違う」問題が、設計意図と判断の履歴を書き残すことでそろったことです。後任者のAIも同じADRを読むため、引き継いだ直後に、以前見送った実装を再び提案される場面も起こりにくくなります。</p>
+            <p>AWSのガイダンスの導入ページは、意思決定でありがちな失敗パターンとして、根拠のないまま決めて同じテーマの議論を繰り返すこと、記録しないせいで決定そのものが忘れられることを挙げています。そのうえで、蓄積したADRが引き継ぎ資料として機能する、とも書いています。AIと開発していると、議論を蒸し返してくるのは人間だけではなくAIもです。ADRはそのAI側にも効いている、と私は実感しています。</p>
+          </div>
+          <p class="continue"><a href="https://zenn.dev/aikyoju_lab/articles/aikyoju-2026-11-007" target="_blank" rel="noopener" lang="ja">続きを読む · Zenn</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p13">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★☆☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">ボンネットバス</span> <span class="chip" lang="ja">いすゞ</span> <span class="chip" lang="ja">鳥取</span> <span class="chip" lang="ja">昭和40年</span> <span class="chip" lang="ja">無償譲渡</span>
+          </div>
+          <h2 lang="ja">ボンネットバス譲ります――御年61歳の名物車両 無償譲渡先を募集中 鳥取</h2>
+          <p class="why">Um ônibus “cara de focinho” Isuzu BXD30 de 1965 procura novo dono: a cidade de Iwami (Tottori) o doa de graça a prefeituras que o mantenham rodando ou exposto. Curto, simpático e cheio de vocabulário de transporte.</p>
+          <div class="source">
+            <span lang="ja">乗りものニュース</span>
+            <a href="https://trafficnews.jp/post/736337" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>鳥取県の自治体が約20年間にわたり運行してきたボンネットバス「いすゞBXD30」の無償譲渡先を募集しています。</p>
+            <p>鳥取県岩美町が2026年12月現在、所有するボンネットバスの譲渡先を募集しています。</p>
+            <p>……</p>
+            <p>その後、2006（平成18）年からは浦富海岸・鳥取砂丘エリア観光二次交通運行協議会がバスを運行。ボンネットバスを用いた観光ツアーも企画され、鳥取砂丘や、同町が舞台となったアニメ『Free』の聖地などを巡りました。</p>
+            <p>しかし車両の老朽化や交換部品の入手が困難となったこともあり、ことし秋をもって町は同車両の運行を終了。町は車両を無償で譲渡することを決定しました。対象は運行や展示などに活用することが可能な地方公共団体に限られます。</p>
+            <p>現在、車両は鳥取市内の日本交通で保管されているとのこと。車検の有効期限は2027年5月19日までで、11月29日には走行確認も実施しています。募集期間は2026年12月22日（火）まで（必着）。引渡しは来年3月頃を予定しています。</p>
+            <p>また譲渡条件として、所有権移転の日から5年間は売却や転売、解体をしないことや、譲渡された側の費用負担による引き取りや運搬、修繕、活用開始までに現行のラッピングを撤去することなどを定めています。</p>
+          </div>
+          <p class="continue"><a href="https://trafficnews.jp/post/736337" target="_blank" rel="noopener" lang="ja">続きを読む · 乗りものニュース</a></p>
+        </div>
+      </article>
+      <article class="piece" id="p14">
+        <div class="piece-inner">
+          <div class="piece-head">
+            <span class="chip interest">★★★☆☆</span> <span class="chip mins">2 min</span> <span class="chip" lang="ja">DEZERT</span> <span class="chip" lang="ja">キズ</span> <span class="chip" lang="ja">hide with Spread Beaver</span> <span class="chip" lang="ja">ヴィジュアル系</span>
+          </div>
+          <h2 lang="ja">来夢（キズ）＆SORA（DEZERT）4年目の&quot;また春に会いましょう&quot;は命日ではなく誕生日に、hide with Spread Beaver「DOUBT &#x27;97（MIXED LEMONed JELLY MIX）」カバー動画公開！</h2>
+          <p class="why">Raimu (キズ) e SORA (DEZERT) seguem o canal “また春に会いましょう。”: agora uma cover de “DOUBT ’97 (MIXED LEMONed JELLY MIX)” do hide with Spread Beaver — e o 5º ano do projeto será no aniversário do hide, não no dia da morte. Visual kei com raiz no X JAPAN.</p>
+          <div class="source">
+            <span lang="ja">激ロック</span>
+            <a href="https://gekirock.com/news/2026/12/sora_lime_hide_with_spread_beaver_doubt.php" target="_blank" rel="noopener">原文を開く ↗</a>
+          </div>
+          <p class="excerpt-label" lang="ja">原文抜粋（「……」は中略）</p>
+          <div class="ja" lang="ja">
+            <p>キズの来夢（Vo/Gt）とDEZERTのSORA（Dr）がYouTubeチャンネル&quot;また春に会いましょう。&quot;にて、hide with Spread Beaver「DOUBT &#x27;97（MIXED LEMONed JELLY MIX）」のカバー動画を公開した！DOUBT &#x27;97（MIXED LEMONed JELLY MIX）　カバー / また春に会いましょう。</p>
+            <p>また激ロックでは、DEZERTのセルフタイトル作『DEZERT』のリリースを記念した特設ページや、SORA（Dr）のコラム&quot;ロックって結局、なんなんだろね？&quot;が公開中！DEZERT『DEZERT』特集！！DEZERT SORAの&quot;ロックって結局、なんなんだろね？&quot;第2回</p>
+          </div>
+          <p class="continue"><a href="https://gekirock.com/news/2026/12/sora_lime_hide_with_spread_beaver_doubt.php" target="_blank" rel="noopener" lang="ja">続きを読む · 激ロック</a></p>
+        </div>
+      </article>
+
+      <footer class="site">読解幕 · 2026-12-14 · ~46 min · <a href="/japanese-digest/history/" style="color:inherit">History</a> · deliton.github.io/japanese-digest</footer>
+    </main>
+  </div>
+</body>
+</html>
